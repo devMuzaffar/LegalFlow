@@ -1,0 +1,62 @@
+<app-card bodyClass="p-3">
+  <div class="grid grid-cols-12 items-center gap-2">
+    <!-- Search -->
+    <div class="col-span-12 lg:col-span-7">
+      <p-iconfield class="w-full">
+        <p-inputicon class="pi pi-search" />
+        <input
+          pInputText
+          class="w-full"
+          [value]="query()"
+          (input)="onInput($event)"
+          placeholder="Search doc ID or detail"
+          aria-label="Search audit events"
+        />
+      </p-iconfield>
+    </div>
+
+    <!-- Action -->
+    <div class="col-span-6 lg:col-span-2">
+      <p-select
+        [fluid]="true"
+        [options]="actionOptions"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="action()"
+        (ngModelChange)="actionChange.emit($event)"
+        ariaLabel="Filter by action"
+      />
+    </div>
+
+    <!-- Actor role -->
+    <div class="col-span-6 lg:col-span-2">
+      <p-select
+        [fluid]="true"
+        [options]="roleOptions"
+        optionLabel="label"
+        optionValue="value"
+        [ngModel]="role()"
+        (ngModelChange)="roleChange.emit($event)"
+        ariaLabel="Filter by actor role"
+      />
+    </div>
+
+    <!-- Clear -->
+    <div class="col-span-12 lg:col-span-1">
+      <button
+        pButton
+        type="button"
+        [outlined]="true"
+        severity="secondary"
+        [fluid]="true"
+        pTooltip="Clear filters"
+        tooltipPosition="top"
+        [showDelay]="150"
+        aria-label="Clear filters"
+        (click)="clear.emit()"
+      >
+        Clear
+      </button>
+    </div>
+  </div>
+</app-card>

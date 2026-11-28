@@ -12,7 +12,6 @@
         <label for="doc-rows-select" class="text-muted-color">Rows</label>
         <p-select
           inputId="doc-rows-select"
-          size="small"
           [options]="rowsOptions"
           [ngModel]="rows()"
           (ngModelChange)="onRowsChange($event)"
@@ -110,7 +109,6 @@
       <button
         pButton
         type="button"
-        size="small"
         severity="secondary"
         [outlined]="true"
         (click)="resetFilters.emit()"

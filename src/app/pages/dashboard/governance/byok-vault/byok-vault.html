@@ -1,0 +1,58 @@
+<!-- Page Header -->
+<div>
+  <dashboard-page-header
+    title="BYOK AI Vault"
+    subtitle="Zero-knowledge client-side AES-256-GCM key vault for Bring-Your-Own-Key AI review."
+  >
+    <p-tag [value]="encryptionStatus()" [severity]="isEncrypted() ? 'success' : 'secondary'" />
+  </dashboard-page-header>
+</div>
+
+<!-- Zone 1: Vault KPIs -->
+<div class="sm:col-span-6 lg:col-span-4">
+  <app-governance-stat-card
+    title="Active Provider"
+    [value]="providerLabel()"
+    subtitle="Provider whose key seals AI pre-scan traffic"
+    icon="pi-cloud"
+    tone="sky"
+  />
+</div>
+
+<div class="sm:col-span-6 lg:col-span-4">
+  <app-governance-stat-card
+    title="Encryption Status"
+    [value]="isEncrypted() ? 'AES-256-GCM' : 'Demo Mode'"
+    [subtitle]="
+      isEncrypted()
+        ? 'Ciphertext sealed in the browser vault'
+        : 'No key sealed — mock provider active'
+    "
+    icon="pi-lock"
+    [tone]="isEncrypted() ? 'emerald' : 'amber'"
+    [badge]="isEncrypted() ? 'Active' : null"
+    [badgeSeverity]="isEncrypted() ? 'success' : 'secondary'"
+  />
+</div>
+
+<div class="sm:col-span-6 lg:col-span-4">
+  <app-governance-stat-card
+    title="Per-Doc AI Fee"
+    [value]="perDocFee"
+    subtitle="vs $0.15/doc legacy eDiscovery markup"
+    icon="pi-wallet"
+    tone="emerald"
+    badge="$0 surcharge"
+    badgeSeverity="success"
+  />
+</div>
+
+<!-- Zone 2: Key Configuration -->
+<div>
+  <app-byok-key-panel />
+</div>
+
+<!-- Zone 3: Token & Cost Telemetry -->
+<div>
+  <app-byok-telemetry [matterId]="matterId" [tokensM]="tokensM()" [vaultGb]="vaultGb" />
+</div>

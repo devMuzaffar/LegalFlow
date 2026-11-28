@@ -1,0 +1,88 @@
+<app-card
+  title="Write-Once Event Log"
+  subtitle="Append-only trail. Each row hashes its payload with the previous row's hash."
+>
+  <p-tag action [value]="countLabel()" severity="secondary" />
+
+  <button
+    action
+    pButton
+    type="button"
+    [outlined]="true"
+    severity="secondary"
+    (click)="exportJson.emit()"
+  >
+    <i class="pi pi-download text-xs"></i>
+    Export JSON
+  </button>
+
+  <p-table [value]="rows()" dataKey="id" [paginator]="true" [rows]="pageSize()">
+    <ng-template #header>
+      <tr>
+        <th>Timestamp</th>
+        <th>Actor Role</th>
+        <th>Action</th>
+        <th>Target</th>
+        <th>Detail</th>
+        <th>SHA-256 Hash</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-entry>
+      <tr class="hover:bg-surface-100!" [class]="isBroken(entry.id) ? 'bg-rose-50' : ''">
+        <td class="text-xs whitespace-nowrap tabular-nums">
+          {{ entry.timestamp | date: 'dd MMM HH:mm' }}
+        </td>
+
+        <td>
+          <p-tag
+            class="whitespace-nowrap"
+            [value]="entry.actorRole"
+            [severity]="roleTag(entry.actorRole)"
+          />
+        </td>
+
+        <td>
+          <p-tag
+            class="whitespace-nowrap"
+            [value]="label(entry.action)"
+            [severity]="severity(entry.action)"
+          />
+        </td>
+
+        <td class="font-mono text-xs font-semibold whitespace-nowrap">
+          {{ entry.docId }}
+        </td>
+
+        <td class="max-w-48 truncate text-xs" [pTooltip]="entry.detail">
+          {{ entry.detail }}
+        </td>
+
+        <td>
+          <div class="flex items-center gap-1">
+            <span
+              class="cursor-help font-mono text-[11px] whitespace-nowrap"
+              [pTooltip]="hashTooltip(entry)"
+              tooltipPosition="top"
+              [showDelay]="150"
+            >
+              {{ shortHash(entry.hash) }}
+            </span>
+
+            @if (isBroken(entry.id)) {
+              <p-tag value="TAMPERED" severity="danger" />
+            }
+          </div>
+        </td>
+      </tr>
+    </ng-template>
+
+    <ng-template #emptymessage>
+      <tr>
+        <td colspan="6" class="py-6 text-center text-xs">
+          No audit events match the selected filters.
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</app-card>

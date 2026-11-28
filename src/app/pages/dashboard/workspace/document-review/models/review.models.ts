@@ -58,28 +58,6 @@ export interface ReviewDocument {
     coding: DocumentCoding;
 }
 
-export type ReviewAuditAction =
-    | 'AI_CONFIRMED'
-    | 'AI_REVERSED'
-    | 'CODING_SAVED'
-    | 'PRIVILEGE_CODED'
-    | 'LEGAL_HOLD_ISSUED'
-    | 'LEGAL_HOLD_RELEASED'
-    | 'LEGAL_HOLD_REMINDER'
-    | 'PROCESSING_RETRIED'
-    | 'PRODUCTION_EXPORTED'
-    | 'PRIVILEGE_LOG_EXPORTED';
-
-export interface ReviewAuditEvent {
-    id: string;
-    timestamp: string;
-    actorRole: ReviewerRole;
-    action: ReviewAuditAction;
-    docId: string;
-    detail: string;
-    hash: string;
-}
-
 export interface ReviewFilters {
     query: string;
     mode: SearchMode;

@@ -1,0 +1,62 @@
+<!-- Page Header -->
+<div>
+  <dashboard-page-header
+    title="Immutable Audit Trail"
+    subtitle="Cryptographically hash-chained record of all review, legal hold and governance events."
+  >
+    <div class="flex flex-wrap items-center justify-end gap-2">
+      <button pButton type="button" (click)="onVerify()">
+        <i class="pi pi-check-circle text-xs"></i>
+        Verify Chain Integrity
+      </button>
+
+      <button pButton type="button" [outlined]="true" severity="danger" (click)="onTamper()">
+        <i class="pi pi-pencil text-xs"></i>
+        Simulate Tamper
+      </button>
+
+      @if (status() === 'BROKEN') {
+        <button pButton type="button" [outlined]="true" severity="secondary" (click)="onReset()">
+          <i class="pi pi-replay text-xs"></i>
+          Reset Chain
+        </button>
+      }
+    </div>
+  </dashboard-page-header>
+</div>
+
+<!-- Zone 1: Chain Integrity -->
+<div>
+  <app-audit-chain-banner
+    [status]="status()"
+    [verifiedCount]="verifiedCount()"
+    [total]="total()"
+    [brokenCount]="brokenIds().length"
+    [firstBrokenIndex]="firstBrokenIndex()"
+    [headHash]="headHash()"
+  />
+</div>
+
+<!-- Zone 2: Filters -->
+<div>
+  <app-audit-filters
+    [query]="query()"
+    [action]="action()"
+    [role]="role()"
+    (queryChange)="onQueryChange($event)"
+    (actionChange)="onActionChange($event)"
+    (roleChange)="onRoleChange($event)"
+    (clear)="onClearFilters()"
+  />
+</div>
+
+<!-- Zone 3: Write-Once Event Log -->
+<div>
+  <app-audit-log-table
+    [events]="filteredEvents()"
+    [brokenIds]="brokenIds()"
+    (exportJson)="onExport()"
+  />
+</div>
+
+<p-toast position="top-right" />

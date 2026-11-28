@@ -4,7 +4,7 @@
 >
   <span action class="text-muted-color text-xs">{{ rows().length }} matters</span>
 
-  <p-table [value]="rows()" dataKey="id" [showGridlines]="false">
+  <p-table [value]="rows()" dataKey="id">
     <ng-template #header>
       <tr>
         <th>Matter ID</th>
@@ -18,8 +18,8 @@
 
     <ng-template #body let-m>
       <tr
-        class="cursor-pointer transition-colors"
-        [class]="m.id === inspectedMatterId() ? 'bg-primary-50/70' : 'hover:bg-surface-50'"
+        class="hover:bg-surface-100! cursor-pointer transition-colors"
+        [class]="m.id === inspectedMatterId() ? 'bg-primary-50/70' : ''"
         (click)="inspect.emit(m.id)"
       >
         <td class="text-surface-900 font-mono text-xs font-semibold">{{ m.id }}</td>
@@ -44,9 +44,9 @@
             <button
               pButton
               type="button"
-              size="small"
               [outlined]="true"
               (click)="$event.stopPropagation(); switchActive.emit(m.id)"
+              size="small"
             >
               Switch Active
             </button>

@@ -1,21 +1,20 @@
 /*
    Review Store
 
-   Root-level signal store for the review queue. Holds documents and the
-   append-only audit trail, and exposes the mutations the inspector uses.
-   Overview reads `reversedCount` and `auditEvents` so both screens stay in sync.
+   Root-level signal store for the review queue. Holds documents and forwards
+   every mutation to the root AuditStore, which owns the hash-chained trail and
+   the active session role. Overview reads both so the screens stay in sync.
 */
 
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { AuditAction } from '../../../governance/audit-logs/models/audit.models';
+import { AuditStore } from '../../../governance/audit-logs/store/audit-store';
 import { MOCK_DOCUMENTS } from '../data/mock-documents.data';
 import {
     DocumentCoding,
-    ReviewAuditAction,
-    ReviewAuditEvent,
     ReviewDocument,
     ReviewerRole,
 } from '../models/review.models';
-import { mockSha256 } from '../utils/text-segments';
 
 // Helpers
 function cloneDocuments(): ReviewDocument[] {
@@ -27,24 +26,18 @@ function cloneDocuments(): ReviewDocument[] {
     }));
 }
 
-function nowIso(): string {
-    return new Date().toISOString();
-}
-
 @Injectable({ providedIn: 'root' })
 export class ReviewStore {
     // Vars
+    private readonly audit = inject(AuditStore);
     private readonly _documents = signal<ReviewDocument[]>(cloneDocuments());
-    private readonly _auditEvents = signal<ReviewAuditEvent[]>([]);
     private readonly _activeMatterId = signal('MTR-2026-01');
-    private readonly _activeRole = signal<ReviewerRole>('Lead Reviewer');
-    private sequence = 0;
 
     // Read
     readonly documents = this._documents.asReadonly();
-    readonly auditEvents = this._auditEvents.asReadonly();
+    readonly auditEvents = this.audit.events;
     readonly activeMatterId = this._activeMatterId.asReadonly();
-    readonly activeRole = this._activeRole.asReadonly();
+    readonly activeRole = this.audit.actorRole;
 
     readonly reversedCount = computed(() =>
         this._documents().reduce(
@@ -86,21 +79,21 @@ export class ReviewStore {
 
         this._documents.set(documents);
 
-        const action: ReviewAuditAction =
+        const action: AuditAction =
             coding.privilege !== 'NONE' ? 'PRIVILEGE_CODED' : 'CODING_SAVED';
 
         this.appendAudit(action, docId, `Coding saved · ${coding.responsiveness}`);
     }
 
     setRole(role: ReviewerRole): void {
-        this._activeRole.set(role);
+        this.audit.setActorRole(role);
     }
 
     setActiveMatter(matterId: string): void {
         this._activeMatterId.set(matterId);
     }
 
-    recordAuditEvent(action: ReviewAuditAction, docId: string, detail: string): void {
+    recordAuditEvent(action: AuditAction, docId: string, detail: string): void {
         this.appendAudit(action, docId, detail);
     }
 
@@ -127,17 +120,7 @@ export class ReviewStore {
         this._documents.set(documents);
     }
 
-    private appendAudit(action: ReviewAuditAction, docId: string, detail: string): void {
-        const event: ReviewAuditEvent = {
-            id: `EVT-${++this.sequence}`,
-            timestamp: nowIso(),
-            actorRole: this._activeRole(),
-            action,
-            docId,
-            detail,
-            hash: mockSha256(`${docId}:${action}:${this.sequence}`),
-        };
-
-        this._auditEvents.update((events) => [event, ...events]);
+    private appendAudit(action: AuditAction, docId: string, detail: string): void {
+        this.audit.append(action, docId, detail);
     }
 }

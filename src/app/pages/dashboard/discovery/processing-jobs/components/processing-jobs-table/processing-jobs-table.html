@@ -1,7 +1,9 @@
-<!-- Status Filter -->
-<div class="mb-3 ml-auto flex w-fit items-center justify-end">
+<app-card
+  title="Container Processing Ledger"
+  subtitle="Hover exception tags for OCR diagnostics; retry failed containers inline."
+>
   <p-selectbutton
-    size="small"
+    action
     [options]="filterOptions"
     optionLabel="label"
     optionValue="value"
@@ -10,13 +12,8 @@
     [allowEmpty]="false"
     ariaLabel="Filter processing jobs by status"
   />
-</div>
 
-<app-card
-  title="Container Processing Ledger"
-  subtitle="Hover exception tags for OCR diagnostics; retry failed containers inline."
->
-  <p-table [value]="rows()" dataKey="id" [showGridlines]="false">
+  <p-table [value]="rows()" dataKey="id">
     <ng-template #header>
       <tr>
         <th>Job ID</th>
@@ -31,7 +28,7 @@
     </ng-template>
 
     <ng-template #body let-j>
-      <tr [class]="j.status === 'EXCEPTION' ? 'bg-rose-50/50' : ''">
+      <tr class="hover:bg-surface-100!" [class]="j.status === 'EXCEPTION' ? 'bg-rose-50/50' : ''">
         <td>
           <div class="flex flex-col whitespace-nowrap">
             <span class="text-surface-900 font-mono text-xs font-semibold">{{ j.id }}</span>
@@ -108,7 +105,6 @@
             <button
               pButton
               type="button"
-              size="small"
               [text]="true"
               severity="warn"
               [iconOnly]="true"

@@ -1,0 +1,74 @@
+<app-card
+  title="Permission Matrix"
+  subtitle="Capabilities enforced per role. Auditors can verify chains but never alter records."
+>
+  <p-tag action [value]="grants() + ' grants'" severity="secondary" />
+
+  <p-table [value]="tableRows()" dataKey="code">
+    <ng-template #header>
+      <tr>
+        <th>Capability</th>
+        <th>Code</th>
+        <th>Category</th>
+        <th class="text-center">Matter Admin</th>
+        <th class="text-center">Lead Reviewer</th>
+        <th class="text-center">Compliance Auditor</th>
+      </tr>
+    </ng-template>
+
+    <ng-template #body let-row>
+      <tr class="hover:bg-surface-100!">
+        <td class="font-medium whitespace-nowrap">{{ row.capability }}</td>
+
+        <td class="font-mono text-[11px] whitespace-nowrap">{{ row.code }}</td>
+
+        <td>
+          <p-tag
+            class="whitespace-nowrap"
+            [value]="row.category"
+            [severity]="categorySeverity(row.category)"
+          />
+        </td>
+
+        <td class="text-center">
+          @if (row.matterAdmin) {
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
+              aria-label="Granted"
+            >
+              <i class="pi pi-check text-[10px]"></i>
+            </span>
+          } @else {
+            <span class="text-muted-color" aria-label="Denied">—</span>
+          }
+        </td>
+
+        <td class="text-center">
+          @if (row.leadReviewer) {
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
+              aria-label="Granted"
+            >
+              <i class="pi pi-check text-[10px]"></i>
+            </span>
+          } @else {
+            <span class="text-muted-color" aria-label="Denied">—</span>
+          }
+        </td>
+
+        <td class="text-center">
+          @if (row.complianceAuditor) {
+            <span
+              class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-emerald-100 text-emerald-700"
+              aria-label="Granted"
+            >
+              <i class="pi pi-check text-[10px]"></i>
+            </span>
+          } @else {
+            <span class="text-muted-color" aria-label="Denied">—</span>
+          }
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</app-card>

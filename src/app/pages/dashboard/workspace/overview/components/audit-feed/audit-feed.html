@@ -1,30 +1,49 @@
-<app-card title="Recent audit feed">
-  <a action routerLink="/audit-logs" class="text-xs font-medium text-primary hover:underline">
-    Audit logs →
-  </a>
-
-  <p-timeline [value]="events()" layout="vertical">
-    <ng-template #content let-entry>
-      <div class="flex flex-col gap-1 pb-2">
-        <div class="flex flex-wrap items-center gap-2">
-          <p-tag [value]="label(entry.action)" [severity]="severity(entry.action)" />
-          <span class="text-[10px] text-muted-color">{{ ago(entry.minutesAgo) }}</span>
-        </div>
-
-        <div class="flex items-center justify-between gap-2 text-[11px]">
-          <span class="font-mono text-surface-900">{{ entry.docId }}</span>
-          <span class="truncate text-muted-color">{{ entry.actorRole }}</span>
-        </div>
-
+<app-card title="Recent audit feed" subtitle="Newest sealed events from the immutable trail.">
+  <ol class="flex flex-col">
+    @for (entry of recent(); track entry.id) {
+      <li
+        class="border-surface flex items-start gap-3 border-b py-2.5 first:pt-0 last:border-b-0 last:pb-0"
+      >
         <span
-          class="truncate font-mono text-[10px] text-muted-color"
-          [pTooltip]="entry.sha256"
-          tooltipPosition="top"
-          [showDelay]="300"
+          class="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
+          [class]="tone(entry.action)"
         >
-          {{ shortHash(entry.sha256) }}
+          <i [class]="'pi text-[11px] ' + icon(entry.action)"></i>
         </span>
-      </div>
-    </ng-template>
-  </p-timeline>
+
+        <div class="flex min-w-0 flex-1 flex-col gap-0.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-surface-900 truncate text-xs font-medium">
+              {{ label(entry.action) }}
+            </span>
+            <span class="text-muted-color shrink-0 text-[11px] tabular-nums">
+              {{ ago(entry.minutesAgo) }}
+            </span>
+          </div>
+
+          <div class="flex items-center gap-1.5 text-[11px]">
+            <span
+              class="text-surface-900 cursor-help font-mono"
+              [pTooltip]="entry.sha256"
+              tooltipPosition="top"
+              [showDelay]="300"
+            >
+              {{ entry.docId }}
+            </span>
+            <span class="text-muted-color">·</span>
+            <span class="text-muted-color truncate">{{ entry.actorRole }}</span>
+          </div>
+        </div>
+      </li>
+    }
+  </ol>
+
+  @if (remaining() > 0) {
+    <a
+      routerLink="/audit-logs"
+      class="text-primary border-surface border-t pt-2.5 text-center text-xs font-medium hover:underline"
+    >
+      {{ remaining() }} older {{ remaining() === 1 ? 'event' : 'events' }} in the full trail
+    </a>
+  }
 </app-card>

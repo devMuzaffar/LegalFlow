@@ -66,7 +66,6 @@
                           <button
                             pButton
                             type="button"
-                            size="small"
                             severity="danger"
                             [disabled]="!canSubmitReversal()"
                             (click)="submitReversal()"
@@ -76,7 +75,6 @@
                           <button
                             pButton
                             type="button"
-                            size="small"
                             severity="secondary"
                             [text]="true"
                             (click)="cancelReversal()"
@@ -90,7 +88,6 @@
                         <button
                           pButton
                           type="button"
-                          size="small"
                           severity="success"
                           [outlined]="true"
                           (click)="confirm.emit(finding.id)"
@@ -101,7 +98,6 @@
                         <button
                           pButton
                           type="button"
-                          size="small"
                           severity="danger"
                           [outlined]="true"
                           (click)="startReversal(finding.id)"
@@ -164,7 +160,7 @@
               ></textarea>
             </div>
 
-            <button pButton type="button" size="small" [disabled]="!canSave()" (click)="onSave()">
+            <button pButton type="button" [disabled]="!canSave()" (click)="onSave()">
               <i class="pi pi-save"></i>
               Save Coding
             </button>

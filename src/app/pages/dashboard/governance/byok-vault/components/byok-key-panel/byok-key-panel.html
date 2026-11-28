@@ -1,0 +1,110 @@
+<app-card
+  title="Key Configuration"
+  subtitle="Keys never leave the browser in plaintext — Web Crypto seals them before storage."
+>
+  <div class="grid grid-cols-12 gap-4">
+    <!-- Left: configure -->
+    <div class="col-span-12 flex flex-col gap-4 lg:col-span-6">
+      <!-- Provider -->
+      <div class="flex flex-col gap-1">
+        <label for="byok-provider" class="text-surface-900 text-xs font-medium">
+          AI Provider
+        </label>
+        <p-select
+          inputId="byok-provider"
+          [fluid]="true"
+          [options]="providerOptions"
+          optionLabel="label"
+          optionValue="value"
+          [ngModel]="provider()"
+          (ngModelChange)="onProviderChange($event)"
+          ariaLabel="Select AI provider"
+        />
+      </div>
+
+      <!-- API key -->
+      <div class="flex flex-col gap-1">
+        <label for="byok-api-key" class="text-surface-900 text-xs font-medium"> API Key </label>
+        <p-password
+          inputId="byok-api-key"
+          [fluid]="true"
+          [toggleMask]="true"
+          [feedback]="false"
+          [placeholder]="isDemo() ? 'Demo mode — no key required' : placeholder()"
+          [disabled]="isDemo()"
+          [ngModel]="apiKey()"
+          (ngModelChange)="onKeyChange($event)"
+          autocomplete="off"
+          ariaLabel="AI provider API key"
+        />
+        <p class="text-muted-color text-[11px] leading-4">
+          Encrypted with AES-256-GCM before it touches storage. The plaintext never leaves this tab.
+        </p>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button pButton type="button" [disabled]="isDemo() || busy()" (click)="onSave()">
+          <i class="pi pi-lock text-xs"></i>
+          Encrypt &amp; Save to Vault
+        </button>
+
+        <button
+          pButton
+          type="button"
+          [outlined]="true"
+          severity="danger"
+          [disabled]="!isEncrypted()"
+          (click)="onPurge()"
+        >
+          <i class="pi pi-trash text-xs"></i>
+          Purge Key
+        </button>
+      </div>
+    </div>
+
+    <!-- Right: inspector -->
+    <div class="col-span-12 lg:col-span-6">
+      <div class="border-surface flex h-full flex-col rounded-xl border">
+        <!-- Status -->
+        <div class="border-surface flex items-center justify-between gap-2 border-b p-3">
+          <div class="flex min-w-0 items-center gap-2">
+            <span
+              class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full"
+              [class]="statusIconClass()"
+            >
+              <i [class]="'pi text-[11px] ' + statusIcon()"></i>
+            </span>
+            <div class="flex min-w-0 flex-col">
+              <p class="text-surface-900 text-xs font-medium">{{ statusTitle() }}</p>
+              <p class="text-muted-color truncate text-[11px]">{{ statusHint() }}</p>
+            </div>
+          </div>
+
+          <p-tag [value]="isEncrypted() ? 'Encrypted' : 'Demo'" [severity]="statusSeverity()" />
+        </div>
+
+        <!-- Receipt -->
+        <dl class="flex flex-1 flex-col px-3">
+          @for (row of rows(); track row.label) {
+            <div
+              class="border-surface flex items-center justify-between gap-3 border-b py-2 last:border-b-0"
+            >
+              <dt class="text-muted-color shrink-0 text-[11px]">{{ row.label }}</dt>
+              <dd
+                class="text-surface-900 min-w-0 truncate text-right font-mono text-[11px]"
+                [pTooltip]="row.value"
+                tooltipPosition="top"
+                [showDelay]="300"
+              >
+                {{ row.value }}
+              </dd>
+            </div>
+          }
+        </dl>
+      </div>
+    </div>
+  </div>
+</app-card>
+
+<p-toast position="top-right" />

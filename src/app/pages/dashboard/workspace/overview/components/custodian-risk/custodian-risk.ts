@@ -28,6 +28,11 @@ export class CustodianRisk {
     // Derived
     readonly rows = computed(() => [...this.custodians()]);
 
+    readonly countLabel = computed(() => {
+        const count = this.custodians().length;
+        return `${count} ${count === 1 ? 'custodian' : 'custodians'}`;
+    });
+
     // Helpers
     reviewPct(c: Custodian): number {
         return c.totalDocs ? Math.round((c.reviewed / c.totalDocs) * 100) : 0;

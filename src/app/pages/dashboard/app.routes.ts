@@ -15,4 +15,9 @@ export const dashboardRoutes: Routes = [
         path: '',
         loadChildren: () => import('./discovery/discovery.routes').then((m) => m.discoveryRoutes),
     },
+    {
+        path: '',
+        loadChildren: () =>
+            import('./governance/governance.routes').then((m) => m.governanceRoutes),
+    },
 ];

@@ -7,19 +7,9 @@
 */
 
 // Types
+import type { AuditAction } from '../../../governance/audit-logs/models/audit.models';
 
-export type AuditAction =
-    | 'AI_DECISION_REVERSED'
-    | 'PRIVILEGE_CODED'
-    | 'LEGAL_HOLD_ISSUED'
-    | 'LEGAL_HOLD_RELEASED'
-    | 'LEGAL_HOLD_REMINDER'
-    | 'PROCESSING_RETRIED'
-    | 'PRODUCTION_EXPORTED'
-    | 'PRIVILEGE_LOG_EXPORTED'
-    | 'AI_CONFIRMED'
-    | 'AI_REVERSED'
-    | 'CODING_SAVED';
+export type { AuditAction };
 
 export interface PipelineStep {
     label: string;
@@ -68,7 +58,6 @@ export interface Matter {
     fileTypes: readonly FileType[];
     pipeline: readonly PipelineStep[];
     custodians: readonly Custodian[];
-    audit: readonly AuditEntry[];
 }
 
 // Matters
@@ -108,48 +97,6 @@ const FINCORP: Matter = {
         { id: 'c-1030', name: 'Grace Lim', totalDocs: 640, piiCount: 25, privilegeCount: 11, reviewed: 112 },
         { id: 'c-1031', name: 'Tomás Rivera', totalDocs: 530, piiCount: 20, privilegeCount: 9, reviewed: 60 },
     ],
-    audit: [
-        {
-            id: 'a-1',
-            action: 'AI_DECISION_REVERSED',
-            actorRole: 'Lead Reviewer',
-            docId: 'DOC-44871',
-            minutesAgo: 12,
-            sha256: 'a3f9c2e14b7d08f5c6a1e9b3d4720f8c5ea6b1d9047c2f38a5b6e1c09d4f7a2b',
-        },
-        {
-            id: 'a-2',
-            action: 'PRIVILEGE_CODED',
-            actorRole: 'Lead Reviewer',
-            docId: 'DOC-44862',
-            minutesAgo: 34,
-            sha256: '7c1d8b4e2f9a03c65d7e1b8a4c2f90d3e6b5a17c8d4f2e09b3a6c1d57f8e2b4a',
-        },
-        {
-            id: 'a-3',
-            action: 'LEGAL_HOLD_ISSUED',
-            actorRole: 'Matter Admin',
-            docId: 'DOC-44790',
-            minutesAgo: 72,
-            sha256: 'e92b7d1a5c3f84e06b2d9a7c1e5f3b8d0a4c6e2f95b1d7c3a8e6f0b2c4d9a7e1',
-        },
-        {
-            id: 'a-4',
-            action: 'AI_DECISION_REVERSED',
-            actorRole: 'Compliance Auditor',
-            docId: 'DOC-44712',
-            minutesAgo: 125,
-            sha256: '4b8e2c6a1d9f37b05e3c7a9d2f6b4e8c0a1d5f7b9e3c6a2d8f0b4e6c1a7d9f3b',
-        },
-        {
-            id: 'a-5',
-            action: 'PRIVILEGE_CODED',
-            actorRole: 'Lead Reviewer',
-            docId: 'DOC-44688',
-            minutesAgo: 200,
-            sha256: 'c1a7f3e9b5d28c04a6e2b8d4f0c9a3e7b1d5f9c2a8e4b6d0f3a7c1e5b9d2f6a8',
-        },
-    ],
 };
 
 const HALCYON: Matter = {
@@ -187,24 +134,6 @@ const HALCYON: Matter = {
         { id: 'c-2016', name: 'Hana Petrova', totalDocs: 220, piiCount: 7, privilegeCount: 3, reviewed: 105 },
         { id: 'c-2017', name: 'Samir Aziz', totalDocs: 195, piiCount: 7, privilegeCount: 3, reviewed: 95 },
         { id: 'c-2018', name: 'Elena Marsh', totalDocs: 160, piiCount: 5, privilegeCount: 2, reviewed: 80 },
-    ],
-    audit: [
-        {
-            id: 'b-1',
-            action: 'PRIVILEGE_CODED',
-            actorRole: 'Lead Reviewer',
-            docId: 'DOC-11842',
-            minutesAgo: 25,
-            sha256: 'd4a8e2b6c1f70d35a9e7b3d1f5c8a2e6b0d4f8a1c5e9b3d7f0a4c8e2b6d1f5a9',
-        },
-        {
-            id: 'b-2',
-            action: 'LEGAL_HOLD_ISSUED',
-            actorRole: 'Matter Admin',
-            docId: 'DOC-11810',
-            minutesAgo: 90,
-            sha256: '2f6b0d4a8c1e5f9b3d7a0c4e8b2d6f1a5c9e3b7d0a4f8c2e6b1d5f9a3c7e0b4d',
-        },
     ],
 };
 

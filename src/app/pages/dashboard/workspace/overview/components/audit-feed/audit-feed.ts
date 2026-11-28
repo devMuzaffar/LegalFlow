@@ -1,21 +1,23 @@
 /*
    Audit Feed
 
-   Recent immutable audit trail rendered as a vertical timeline. Shows the
-   action, actor role, document ID and a truncated SHA-256 hash.
+   Compact list of the most recent immutable audit events. Each row pairs a
+   tone-coded action icon with the target, actor and relative time; the full
+   SHA-256 hash sits in a tooltip on the target.
 */
 
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
-import { Tag } from 'primeng/tag';
-import { Timeline } from 'primeng/timeline';
 import { Tooltip } from 'primeng/tooltip';
 import { AppCard } from '../../../../components/app-card/app-card';
 import { AuditEntry } from '../../data/matters';
 
+// Constants
+const VISIBLE_EVENTS = 6;
+
 @Component({
     selector: 'app-audit-feed',
-    imports: [AppCard, Timeline, Tag, RouterLink, Tooltip],
+    imports: [AppCard, RouterLink, Tooltip],
     templateUrl: './audit-feed.html',
     host: { class: 'block' },
 })
@@ -25,6 +27,10 @@ export class AuditFeed {
 
     // Derived
     readonly events = computed(() => [...this.entries()]);
+
+    readonly recent = computed(() => this.events().slice(0, VISIBLE_EVENTS));
+
+    readonly remaining = computed(() => Math.max(0, this.events().length - VISIBLE_EVENTS));
 
     // Helpers
     shortHash(sha256: string): string {
@@ -38,10 +44,53 @@ export class AuditFeed {
         return m ? `${h}h ${m}m ago` : `${h}h ago`;
     }
 
+    icon(action: AuditEntry['action']): string {
+        switch (action) {
+            case 'AI_CONFIRMED':
+                return 'pi-check-circle';
+            case 'AI_REVERSED':
+                return 'pi-undo';
+            case 'PRIVILEGE_CODED':
+                return 'pi-lock';
+            case 'CODING_SAVED':
+                return 'pi-save';
+            case 'LEGAL_HOLD_ISSUED':
+                return 'pi-shield';
+            case 'LEGAL_HOLD_RELEASED':
+                return 'pi-unlock';
+            case 'LEGAL_HOLD_REMINDER':
+                return 'pi-bell';
+            case 'PROCESSING_RETRIED':
+                return 'pi-refresh';
+            case 'PRODUCTION_EXPORTED':
+            case 'PRIVILEGE_LOG_EXPORTED':
+                return 'pi-download';
+            case 'BYOK_KEY_UPDATED':
+                return 'pi-key';
+            case 'BYOK_KEY_PURGED':
+                return 'pi-trash';
+        }
+    }
+
+    tone(action: AuditEntry['action']): string {
+        switch (action) {
+            case 'AI_CONFIRMED':
+            case 'BYOK_KEY_UPDATED':
+                return 'bg-emerald-50 text-emerald-700';
+            case 'AI_REVERSED':
+            case 'BYOK_KEY_PURGED':
+            case 'LEGAL_HOLD_RELEASED':
+                return 'bg-rose-50 text-rose-700';
+            case 'LEGAL_HOLD_ISSUED':
+            case 'LEGAL_HOLD_REMINDER':
+                return 'bg-amber-50 text-amber-700';
+            default:
+                return 'bg-sky-50 text-sky-700';
+        }
+    }
+
     label(action: AuditEntry['action']): string {
         switch (action) {
-            case 'AI_DECISION_REVERSED':
-                return 'AI reversed';
             case 'AI_REVERSED':
                 return 'Reviewer reversed';
             case 'AI_CONFIRMED':
@@ -62,12 +111,15 @@ export class AuditFeed {
                 return 'Manifest exported';
             case 'PRIVILEGE_LOG_EXPORTED':
                 return 'Privilege log CSV';
+            case 'BYOK_KEY_UPDATED':
+                return 'BYOK key sealed';
+            case 'BYOK_KEY_PURGED':
+                return 'BYOK key purged';
         }
     }
 
     severity(action: AuditEntry['action']): 'danger' | 'info' | 'warn' {
         switch (action) {
-            case 'AI_DECISION_REVERSED':
             case 'AI_REVERSED':
             case 'LEGAL_HOLD_RELEASED':
                 return 'danger';
@@ -77,9 +129,11 @@ export class AuditFeed {
             case 'PROCESSING_RETRIED':
             case 'PRODUCTION_EXPORTED':
             case 'PRIVILEGE_LOG_EXPORTED':
+            case 'BYOK_KEY_UPDATED':
                 return 'info';
             case 'LEGAL_HOLD_ISSUED':
             case 'LEGAL_HOLD_REMINDER':
+            case 'BYOK_KEY_PURGED':
                 return 'warn';
         }
     }

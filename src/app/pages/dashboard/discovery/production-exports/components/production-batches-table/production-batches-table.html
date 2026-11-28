@@ -4,13 +4,13 @@
 >
   <p-tag action [value]="rows().length + ' batches'" severity="secondary" />
 
-  <p-table [value]="rows()" dataKey="id" [showGridlines]="false">
+  <p-table [value]="rows()" dataKey="id">
     <ng-template #header>
       <tr>
         <th>Batch ID</th>
         <th>Date</th>
         <th>Production</th>
-        <th>Bates Range</th>
+        <th>Bates</th>
         <th>Format</th>
         <th class="text-right">Docs</th>
         <th>Status</th>
@@ -19,7 +19,7 @@
     </ng-template>
 
     <ng-template #body let-b>
-      <tr>
+      <tr class="hover:bg-surface-100!">
         <td class="text-surface-900 font-mono text-xs font-semibold whitespace-nowrap">
           {{ b.id }}
         </td>
@@ -38,11 +38,10 @@
         </td>
 
         <td>
-          <span
-            class="bg-surface-100 text-surface-900 inline-block rounded-md px-2 py-0.5 font-mono text-xs whitespace-nowrap"
-          >
-            {{ b.batesStart }}–{{ b.batesEnd }}
-          </span>
+          <div class="flex flex-col font-mono text-[11px] whitespace-nowrap">
+            <span class="text-surface-900 font-medium">{{ b.batesStart }}</span>
+            <span class="text-muted-color">{{ b.batesEnd }}</span>
+          </div>
         </td>
 
         <td class="text-muted-color text-xs">{{ b.format }}</td>
@@ -69,7 +68,6 @@
             <button
               pButton
               type="button"
-              size="small"
               [text]="true"
               severity="secondary"
               [iconOnly]="true"
@@ -85,7 +83,6 @@
             <button
               pButton
               type="button"
-              size="small"
               [text]="true"
               severity="secondary"
               [iconOnly]="true"
@@ -135,9 +132,9 @@
       <button
         pButton
         type="button"
-        size="small"
         [disabled]="batch.status === 'DRAFT'"
         (click)="onExportManifest(batch.id)"
+        size="small"
       >
         <i class="pi pi-download text-xs"></i>
         Export JSON

@@ -1,0 +1,67 @@
+<app-card title="Chain Integrity" [subtitle]="summary()">
+  <div action class="flex items-center gap-2">
+    <p-tag [value]="statusLabel()" [severity]="statusSeverity()" />
+  </div>
+
+  <div class="grid grid-cols-12 gap-3">
+    <!-- Events -->
+    <div class="col-span-12 sm:col-span-4">
+      <div class="border-surface flex flex-col gap-1 rounded-xl border p-3">
+        <div class="flex items-center gap-1.5">
+          <i class="pi pi-database text-muted-color text-[11px]"></i>
+          <span class="text-muted-color text-[11px]">Events Sealed</span>
+        </div>
+        <p class="text-surface-900 text-2xl leading-none font-semibold tabular-nums">
+          {{ total() }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Verified -->
+    <div class="col-span-6 sm:col-span-4">
+      <div class="border-surface flex flex-col gap-1 rounded-xl border p-3">
+        <div class="flex items-center gap-1.5">
+          <i class="pi pi-check-circle text-[11px]" [class]="verifiedIconClass()"></i>
+          <span class="text-muted-color text-[11px]">Verified</span>
+        </div>
+        <p class="text-2xl leading-none font-semibold tabular-nums" [class]="verifiedValueClass()">
+          {{ verifiedCount() }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Broken -->
+    <div class="col-span-6 sm:col-span-4">
+      <div class="border-surface flex flex-col gap-1 rounded-xl border p-3">
+        <div class="flex items-center gap-1.5">
+          <i class="pi pi-exclamation-triangle text-[11px]" [class]="brokenIconClass()"></i>
+          <span class="text-muted-color text-[11px]">Broken</span>
+        </div>
+        <p class="text-2xl leading-none font-semibold tabular-nums" [class]="brokenValueClass()">
+          {{ brokenCount() }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Digest -->
+    <div class="col-span-12">
+      <div
+        class="border-surface bg-surface-50 flex flex-wrap items-center justify-between gap-2 rounded-xl border p-3"
+      >
+        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+          <i class="pi pi-lock text-muted-color text-[11px]"></i>
+          <span class="text-muted-color">Digest</span>
+          <span class="text-surface-900">SHA-256</span>
+          <span class="text-muted-color">·</span>
+          <span class="text-muted-color">Chained</span>
+          <span class="text-surface-900">genesis → latest</span>
+        </div>
+
+        <div class="flex items-center gap-2 font-mono text-[11px]">
+          <span class="text-muted-color">Head</span>
+          <span class="text-surface-900">{{ headHash() }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</app-card>

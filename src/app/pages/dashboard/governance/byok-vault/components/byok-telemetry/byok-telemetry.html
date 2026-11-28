@@ -1,0 +1,37 @@
+<app-card
+  title="Token &amp; Cost Telemetry"
+  [subtitle]="'AI usage for ' + matterId() + ' under your own provider contract.'"
+>
+  <span action class="text-muted-color text-xs">$0 vendor surcharge</span>
+
+  <div class="grid grid-cols-12 gap-4">
+    <div class="col-span-12 sm:col-span-4">
+      <div class="border-surface flex flex-col gap-1 rounded-xl border p-3">
+        <p class="text-2xl leading-none font-semibold tabular-nums">{{ tokensM() }}M</p>
+        <p class="text-muted-color text-xs">AI tokens consumed</p>
+      </div>
+    </div>
+
+    <div class="col-span-12 sm:col-span-4">
+      <div class="border-surface flex flex-col gap-1 rounded-xl border p-3">
+        <p class="text-2xl leading-none font-semibold tabular-nums">{{ vaultGb() }} GB</p>
+        <p class="text-muted-color text-xs">Encrypted vault footprint</p>
+      </div>
+    </div>
+
+    <div class="col-span-12 sm:col-span-4">
+      <div class="border-surface flex flex-col gap-1 rounded-xl border p-3">
+        <p class="text-2xl leading-none font-semibold tabular-nums">$0.00</p>
+        <p class="text-muted-color text-xs">Legacy markup would bill $0.15 / doc</p>
+      </div>
+    </div>
+
+    <div class="col-span-12 flex flex-col gap-2">
+      <div class="flex items-center justify-between">
+        <p class="text-muted-color text-xs">Monthly token cap · {{ tokenBudgetM() }}M</p>
+        <p class="text-surface-900 text-xs font-medium tabular-nums">{{ budgetPct() }}%</p>
+      </div>
+      <p-progressbar [value]="budgetPct()" [showValue]="false" [style]="{ height: '6px' }" />
+    </div>
+  </div>
+</app-card>

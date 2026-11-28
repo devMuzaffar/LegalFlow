@@ -1,7 +1,7 @@
 <app-card title="Custodian risk breakdown">
-  <span action class="text-xs text-muted-color">{{ custodians().length }} custodians</span>
+  <p-tag action [value]="countLabel()" severity="secondary" />
 
-  <p-table [value]="rows()" dataKey="id" [showGridlines]="false">
+  <p-table [value]="rows()" dataKey="id">
     <ng-template #header>
       <tr>
         <th pSortableColumn="name">Custodian</th>
@@ -9,13 +9,13 @@
         <th class="text-right">PII/PHI</th>
         <th class="text-right">Priv.</th>
         <th>Review</th>
-        <th></th>
+        <th class="text-right">Actions</th>
       </tr>
     </ng-template>
 
     <ng-template #body let-c>
-      <tr>
-        <td class="font-medium text-surface-900">{{ c.name }}</td>
+      <tr class="hover:bg-surface-100!">
+        <td class="text-surface-900 font-medium">{{ c.name }}</td>
         <td class="text-right tabular-nums">{{ c.totalDocs | number }}</td>
         <td class="text-right">
           <p-tag [value]="(c.piiCount | number) ?? ''" severity="warn" />
@@ -31,7 +31,7 @@
               [showValue]="false"
               [style]="{ height: '4px' }"
             />
-            <span class="w-7 text-right tabular-nums text-[11px] text-muted-color">
+            <span class="text-muted-color w-7 text-right text-[11px] tabular-nums">
               {{ reviewPct(c) }}%
             </span>
           </div>
@@ -39,7 +39,6 @@
         <td class="text-right">
           <a
             pButton
-            size="small"
             [text]="true"
             severity="secondary"
             routerLink="/document-review"
