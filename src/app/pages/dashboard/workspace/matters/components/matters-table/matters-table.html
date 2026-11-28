@@ -2,7 +2,7 @@
   title="Matters Directory"
   subtitle="Click any matter row to inspect its custodian preservation holds below."
 >
-  <span action class="text-muted-color text-xs">{{ rows().length }} matters</span>
+  <p-tag action [value]="countLabel()" severity="secondary" />
 
   <p-table [value]="rows()" dataKey="id">
     <ng-template #header>

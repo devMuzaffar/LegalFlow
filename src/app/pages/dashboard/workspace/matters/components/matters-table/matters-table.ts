@@ -33,6 +33,11 @@ export class MattersTable {
     // Derived
     readonly rows = computed(() => [...this.matters()]);
 
+    readonly countLabel = computed(() => {
+        const count = this.rows().length;
+        return `${count} ${count === 1 ? 'matter' : 'matters'}`;
+    });
+
     // Helpers
     statusLabel(status: MatterStatus): string {
         switch (status) {
