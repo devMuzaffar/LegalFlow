@@ -67,21 +67,23 @@
 </p-sidebar-content>
 
 <!-- Sidebar Footer: user profile row -->
-<p-sidebar-footer>
+<p-sidebar-footer class="pb-0!">
   <p-sidebar-menu>
     <p-sidebar-menu-item>
       <!-- Button: user row (avatar + name) -->
-      <button pSidebarMenuButton class="px-2! py-3!">
+      <button pSidebarMenuButton class="px-2!" (click)="userMenu.toggle($event)">
         <div class="relative shrink-0">
           <p-avatar label="AK" shape="circle" class="size-7! text-xs font-semibold" />
         </div>
         <div class="flex flex-col text-left leading-tight">
           <span class="text-surface-900 text-xs font-semibold">Asif Khan</span>
-          <span class="text-muted-color text-[10px]">Lead Review Counsel</span>
+          <span class="text-muted-color text-[10px]">{{ activeRole() }}</span>
         </div>
+        <svg data-p-icon="chevron-down" class="ml-auto"></svg>
       </button>
     </p-sidebar-menu-item>
   </p-sidebar-menu>
+  <p-menu #userMenu [model]="userMenuItems()" [popup]="true" appendTo="body" />
 </p-sidebar-footer>
 
 <!-- Rail: thin drag/resize handle on the sidebar edge -->
