@@ -12,7 +12,6 @@
       [ngModel]="activeMatterId()"
       (ngModelChange)="onMatterChange($event)"
       placeholder="Select matter"
-      ariaLabel="Active matter"
     />
   </dashboard-page-header>
 </div>
@@ -60,7 +59,7 @@
   <app-pipeline-strip [steps]="matter().pipeline" />
 </div>
 
-<!-- ── Zone 4: 60 / 40 action split─────────────────────────── -->
+<!-- â”€â”€ Zone 4: 60 / 40 action splitâ”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€â”€ -->
 <div class="lg:col-span-8">
   <app-custodian-risk [custodians]="matter().custodians" />
 </div>

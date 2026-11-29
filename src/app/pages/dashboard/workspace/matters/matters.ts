@@ -19,7 +19,7 @@ import { MattersStore } from './store/matters-store';
 })
 export class Matters {
     // Vars
-    private readonly store = inject(MattersStore);
+    readonly store = inject(MattersStore);
 
     readonly matters = this.store.matters;
     readonly activeMatterId = this.store.activeMatterId;

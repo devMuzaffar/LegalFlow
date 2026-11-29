@@ -10,7 +10,6 @@
           [value]="query()"
           (input)="onInput($event)"
           placeholder="Search doc ID or detail"
-          aria-label="Search audit events"
         />
       </p-iconfield>
     </div>
@@ -24,7 +23,6 @@
         optionValue="value"
         [ngModel]="action()"
         (ngModelChange)="actionChange.emit($event)"
-        ariaLabel="Filter by action"
       />
     </div>
 
@@ -37,7 +35,6 @@
         optionValue="value"
         [ngModel]="role()"
         (ngModelChange)="roleChange.emit($event)"
-        ariaLabel="Filter by actor role"
       />
     </div>
 
@@ -52,7 +49,6 @@
         pTooltip="Clear filters"
         tooltipPosition="top"
         [showDelay]="150"
-        aria-label="Clear filters"
         (click)="clear.emit()"
       >
         Clear

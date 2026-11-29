@@ -41,7 +41,7 @@ export interface DemoRole {
 })
 export class Login {
   // Vars
-  private readonly router = inject(Router);
+  readonly router = inject(Router);
 
   email = '';
   password = '';

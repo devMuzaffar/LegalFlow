@@ -44,7 +44,7 @@ import { FALLBACK_MATTER, MATTERS } from './data/matters';
 })
 export class Overview {
     // Vars
-    private readonly reviewStore = inject(ReviewStore);
+    readonly reviewStore = inject(ReviewStore);
 
     readonly activeMatterId = this.reviewStore.activeMatterId;
     readonly matterOptions = MATTERS.map((m) => ({ label: `${m.id} — ${m.name}`, value: m.id }));

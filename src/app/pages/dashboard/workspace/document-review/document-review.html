@@ -19,11 +19,6 @@
     <span class="text-muted-color text-xs">{{ corpusSize() | number }} corpus</span>
   </div>
   <div class="flex items-center gap-2">
-    <span class="text-muted-color hidden items-center gap-1 text-xs sm:inline-flex">
-      <kbd class="border-surface-200 bg-surface-100 rounded border px-1.5 py-0.5 font-mono text-[10px]">J</kbd>
-      <kbd class="border-surface-200 bg-surface-100 rounded border px-1.5 py-0.5 font-mono text-[10px]">K</kbd>
-      <span>to step</span>
-    </span>
     <p-tag [value]="filteredDocuments().length + ' matching filter'" severity="info" />
   </div>
 </div>
@@ -42,7 +37,7 @@
       <!-- Evidence Reader -->
       <p-splitter-panel>
         <app-evidence-reader-pane [document]="selectedDocument()" [showRedactions]="showRedactions()"
-          (redactionChange)="onRedactionChange($event)" (prev)="onStep(-1)" (next)="onStep(1)" />
+          (redactionChange)="onRedactionChange($event)" />
       </p-splitter-panel>
 
       <p-splitter-panel>

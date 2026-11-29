@@ -30,8 +30,8 @@ import { actionLabel } from './utils/audit-label.util';
 })
 export class AuditLogs {
     // Vars
-    private readonly store = inject(AuditStore);
-    private readonly messages = inject(MessageService);
+    readonly store = inject(AuditStore);
+    readonly messages = inject(MessageService);
 
     readonly query = signal('');
     readonly action = signal<'ALL' | AuditAction>('ALL');

@@ -23,7 +23,7 @@ import { ProductionsStore } from '../../store/productions-store';
 })
 export class PrivilegeLogTable {
     // Vars
-    private readonly store = inject(ProductionsStore);
+    readonly store = inject(ProductionsStore);
 
     readonly entries = this.store.privilegeLog;
 

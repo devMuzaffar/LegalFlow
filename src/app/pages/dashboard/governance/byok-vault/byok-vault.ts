@@ -21,8 +21,8 @@ import { ByokVaultStore } from './store/byok-vault-store';
 })
 export class ByokVault {
     // Vars
-    private readonly store = inject(ByokVaultStore);
-    private readonly matter = FALLBACK_MATTER;
+    readonly store = inject(ByokVaultStore);
+    readonly matter = FALLBACK_MATTER;
 
     readonly providerLabel = this.store.providerLabel;
     readonly encryptionStatus = this.store.encryptionStatus;

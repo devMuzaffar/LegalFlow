@@ -18,7 +18,6 @@
           optionValue="value"
           [ngModel]="provider()"
           (ngModelChange)="onProviderChange($event)"
-          ariaLabel="Select AI provider"
         />
       </div>
 
@@ -35,7 +34,6 @@
           [ngModel]="apiKey()"
           (ngModelChange)="onKeyChange($event)"
           autocomplete="off"
-          ariaLabel="AI provider API key"
         />
         <p class="text-muted-color text-[11px] leading-4">
           Encrypted with AES-256-GCM before it touches storage. The plaintext never leaves this tab.

@@ -20,7 +20,7 @@ import { ProcessingStore } from './store/processing-store';
 })
 export class ProcessingJobs {
     // Vars
-    private readonly store = inject(ProcessingStore);
+    readonly store = inject(ProcessingStore);
 
     readonly activeMatterId = this.store.activeMatterId;
 

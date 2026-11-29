@@ -10,7 +10,6 @@
     [ngModel]="ackFilter()"
     (ngModelChange)="ackFilterChange.emit($event)"
     [allowEmpty]="false"
-    ariaLabel="Filter custodians by acknowledgment status"
   />
 
   <p-table [value]="rows()" dataKey="id">

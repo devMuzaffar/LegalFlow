@@ -42,8 +42,8 @@ const PROVIDER_LABEL: Record<ByokProvider, string> = {
 })
 export class ByokKeyPanel {
     // Vars
-    private readonly store = inject(ByokVaultStore);
-    private readonly messages = inject(MessageService);
+    readonly store = inject(ByokVaultStore);
+    readonly messages = inject(MessageService);
 
     readonly provider = this.store.provider;
     readonly entry = this.store.entry;

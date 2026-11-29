@@ -12,7 +12,6 @@
             [value]="query()"
             (input)="onInput($event)"
             placeholder='Search documents — try "breach AND account"'
-            aria-label="Search documents"
           />
         </p-iconfield>
       </div>
@@ -26,7 +25,6 @@
           optionValue="value"
           [ngModel]="mode()"
           (ngModelChange)="onModeChange($event)"
-          ariaLabel="Search mode"
         />
       </div>
 
@@ -39,7 +37,6 @@
           optionValue="value"
           [ngModel]="filter()"
           (ngModelChange)="onFilterChange($event)"
-          ariaLabel="Filter documents"
         />
       </div>
 
@@ -60,7 +57,6 @@
               severity="secondary"
               class="h-5! w-5! p-0!"
               (click)="clearCustodian.emit()"
-              aria-label="Clear custodian filter"
             >
               <i class="pi pi-times text-[11px]"></i>
             </button>

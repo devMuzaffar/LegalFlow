@@ -10,7 +10,6 @@
     [ngModel]="statusFilter()"
     (ngModelChange)="statusFilter.set($event)"
     [allowEmpty]="false"
-    ariaLabel="Filter processing jobs by status"
   />
 
   <p-table [value]="rows()" dataKey="id">
@@ -111,7 +110,6 @@
               pTooltip="Retry OCR"
               tooltipPosition="top"
               [showDelay]="150"
-              aria-label="Retry OCR"
               (click)="onRetryOcr(j.id)"
             >
               <i class="pi pi-refresh text-xs"></i>

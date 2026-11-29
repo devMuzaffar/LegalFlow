@@ -26,7 +26,7 @@ import { ProductionsStore } from './store/productions-store';
 })
 export class ProductionExports {
     // Vars
-    private readonly store = inject(ProductionsStore);
+    readonly store = inject(ProductionsStore);
 
     readonly activeMatterId = this.store.activeMatterId;
 

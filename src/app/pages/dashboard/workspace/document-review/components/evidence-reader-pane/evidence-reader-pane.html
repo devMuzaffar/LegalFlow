@@ -19,35 +19,6 @@
             SHA-256 {{ shortHash(doc.checksum) }}
           </span>
         </div>
-
-        <div class="flex items-center gap-1">
-          <button
-            pButton
-            type="button"
-            severity="secondary"
-            [text]="true"
-            [iconOnly]="true"
-            (click)="prev.emit()"
-            pTooltip="Previous (K)"
-            tooltipPosition="bottom"
-            aria-label="Previous document"
-          >
-            <i class="pi pi-angle-left"></i>
-          </button>
-          <button
-            pButton
-            type="button"
-            severity="secondary"
-            [text]="true"
-            [iconOnly]="true"
-            (click)="next.emit()"
-            pTooltip="Next (J)"
-            tooltipPosition="bottom"
-            aria-label="Next document"
-          >
-            <i class="pi pi-angle-right"></i>
-          </button>
-        </div>
       </div>
 
       <div class="mt-2 flex items-center gap-2">
@@ -74,7 +45,6 @@
                 [label]="initials(thread.message.sender)"
                 shape="circle"
                 class="bg-primary-100! text-primary-700! size-7! shrink-0 text-xs! font-semibold"
-                [ariaLabel]="thread.message.sender"
               />
               <div class="min-w-0 flex-1">
                 <div class="flex items-center justify-between gap-1 text-xs">

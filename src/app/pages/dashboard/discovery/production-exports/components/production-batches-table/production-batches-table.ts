@@ -25,7 +25,7 @@ import { ProductionsStore } from '../../store/productions-store';
 })
 export class ProductionBatchesTable {
     // Vars
-    private readonly store = inject(ProductionsStore);
+    readonly store = inject(ProductionsStore);
 
     readonly batches = this.store.batches;
 

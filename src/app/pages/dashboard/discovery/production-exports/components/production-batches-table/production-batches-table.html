@@ -75,7 +75,6 @@
               pTooltip="Preview manifest"
               tooltipPosition="top"
               [showDelay]="150"
-              aria-label="Preview batch manifest"
               (click)="openPreview(b)"
             >
               <i class="pi pi-eye text-xs"></i>
@@ -91,7 +90,6 @@
               tooltipPosition="top"
               [showDelay]="150"
               [disabled]="b.status === 'DRAFT'"
-              aria-label="Export JSON manifest"
               (click)="onExportManifest(b.id)"
             >
               <i class="pi pi-download text-xs"></i>

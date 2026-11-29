@@ -57,19 +57,18 @@ const SYNONYMS: Record<string, string[]> = {
     templateUrl: './document-review.html',
     host: {
         class: 'block',
-        '(document:keydown)': 'onKeydown($event)',
     },
 })
 export class DocumentReview {
     // Vars
-    private readonly route = inject(ActivatedRoute);
-    private readonly router = inject(Router);
-    private readonly store = inject(ReviewStore);
+    readonly route = inject(ActivatedRoute);
+    readonly router = inject(Router);
+    readonly store = inject(ReviewStore);
 
     readonly pageSize = signal(PAGE_SIZE);
     readonly role = this.store.activeRole;
 
-    private readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
+    readonly params = toSignal(this.route.queryParamMap, { requireSync: true });
 
     // Derived
     readonly filters = computed(() => {
@@ -226,16 +225,6 @@ export class DocumentReview {
         this.viewerState.update((state) => ({ ...state, showRedactions: value }));
     }
 
-    onStep(delta: number): void {
-        const docs = this.filteredDocuments();
-        const index = docs.findIndex((doc) => doc.id === this.selectedDocId());
-        const target = docs[index + delta];
-
-        if (target) {
-            this.syncUrl({ docId: target.id });
-        }
-    }
-
     onConfirm(findingId: string): void {
         const doc = this.selectedDocument();
 
@@ -260,31 +249,8 @@ export class DocumentReview {
         }
     }
 
-    onKeydown(event: KeyboardEvent): void {
-        // Focus guard: never hijack typing or modifier combos
-        if (event.ctrlKey || event.metaKey || event.altKey) {
-            return;
-        }
-
-        const target = event.target as HTMLElement | null;
-
-        if (target?.closest('input, textarea, select, [contenteditable="true"], p-select')) {
-            return;
-        }
-
-        const key = event.key.toLowerCase();
-
-        if (key === 'j') {
-            this.onStep(1);
-        }
-
-        if (key === 'k') {
-            this.onStep(-1);
-        }
-    }
-
     // Helpers
-    private syncUrl(patch: Record<string, string | null>): void {
+    syncUrl(patch: Record<string, string | null>): void {
         this.router.navigate([], {
             relativeTo: this.route,
             queryParams: patch,
@@ -294,19 +260,19 @@ export class DocumentReview {
     }
 
     /** Accepts either the custodian id (`c-1024`) or a name slug (`sarah-chen`). */
-    private matchesCustodian(doc: ReviewDocument, key: string): boolean {
+    matchesCustodian(doc: ReviewDocument, key: string): boolean {
         const slug = doc.custodianName.toLowerCase().replace(/\s+/g, '-');
 
         return doc.custodianId === key || slug === key;
     }
 
-    private haystack(doc: ReviewDocument): string {
+    haystack(doc: ReviewDocument): string {
         return [doc.subject, doc.custodianName, ...doc.messages.map((m) => m.body)]
             .join(' ')
             .toLowerCase();
     }
 
-    private matchesBoolean(doc: ReviewDocument, query: string): boolean {
+    matchesBoolean(doc: ReviewDocument, query: string): boolean {
         const tokens = query.match(/AND|OR|NOT|\S+/gi) ?? [];
         const haystack = this.haystack(doc);
 
@@ -337,7 +303,7 @@ export class DocumentReview {
         return result ?? true;
     }
 
-    private matchesSemantic(doc: ReviewDocument, query: string): boolean {
+    matchesSemantic(doc: ReviewDocument, query: string): boolean {
         const haystack = this.haystack(doc);
         const terms = query
             .toLowerCase()

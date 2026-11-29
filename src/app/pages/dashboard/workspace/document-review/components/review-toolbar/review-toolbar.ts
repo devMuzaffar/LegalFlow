@@ -23,8 +23,8 @@ import { FilterChip, SearchMode } from '../../models/review.models';
 })
 export class ReviewToolbar {
     // Vars
-    private readonly destroyRef = inject(DestroyRef);
-    private timer?: ReturnType<typeof setTimeout>;
+    readonly destroyRef = inject(DestroyRef);
+    timer?: ReturnType<typeof setTimeout>;
 
     readonly query = input<string>('');
     readonly mode = input<SearchMode>('semantic');

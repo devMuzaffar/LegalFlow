@@ -19,7 +19,7 @@ import { ReviewStore } from '../../../pages/dashboard/workspace/document-review/
 })
 export class Header {
   // Vars
-  private readonly reviewStore = inject(ReviewStore);
+  readonly reviewStore = inject(ReviewStore);
 
   readonly role = this.reviewStore.activeRole;
 }

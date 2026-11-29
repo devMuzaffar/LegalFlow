@@ -23,7 +23,7 @@ import { AppRole } from './models/rbac.models';
 })
 export class AccessControl {
     // Vars
-    private readonly audit = inject(AuditStore);
+    readonly audit = inject(AuditStore);
 
     readonly roleCards = ROLE_CARDS;
     readonly permissions = PERMISSION_MATRIX;

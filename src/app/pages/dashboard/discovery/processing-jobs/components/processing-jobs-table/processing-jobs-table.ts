@@ -37,7 +37,7 @@ import { ProcessingStore } from '../../store/processing-store';
 })
 export class ProcessingJobsTable {
     // Vars
-    private readonly store = inject(ProcessingStore);
+    readonly store = inject(ProcessingStore);
 
     readonly statusFilter = signal<JobStatusFilter>('ALL');
 

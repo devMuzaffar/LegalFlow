@@ -9,7 +9,6 @@ import { DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Avatar } from 'primeng/avatar';
-import { ButtonDirective } from 'primeng/button';
 import { ToggleSwitch } from 'primeng/toggleswitch';
 import { Tooltip } from 'primeng/tooltip';
 import { MockAIFinding, ReviewDocument } from '../../models/review.models';
@@ -17,7 +16,7 @@ import { buildSegments } from '../../utils/text-segments';
 
 @Component({
     selector: 'app-evidence-reader-pane',
-    imports: [FormsModule, DatePipe, Avatar, ButtonDirective, ToggleSwitch, Tooltip],
+    imports: [FormsModule, DatePipe, Avatar, ToggleSwitch, Tooltip],
     templateUrl: './evidence-reader-pane.html',
     host: { class: 'flex h-full min-h-0 flex-col' },
 })
@@ -27,8 +26,6 @@ export class EvidenceReaderPane {
     readonly showRedactions = input<boolean>(false);
 
     readonly redactionChange = output<boolean>();
-    readonly prev = output<void>();
-    readonly next = output<void>();
 
     // Derived
     readonly threads = computed(() => {
