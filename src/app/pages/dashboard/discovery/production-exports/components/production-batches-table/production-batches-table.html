@@ -38,10 +38,11 @@
         </td>
 
         <td>
-          <div class="flex flex-col font-mono text-[11px] whitespace-nowrap">
-            <span class="text-surface-900 font-medium">{{ b.batesStart }}</span>
-            <span class="text-muted-color">{{ b.batesEnd }}</span>
-          </div>
+          <span class="border-surface-200/80 bg-surface-100 text-surface-900 inline-flex items-center gap-1 rounded border px-2 py-0.5 font-mono text-[11px] font-medium whitespace-nowrap">
+            <span>{{ b.batesStart }}</span>
+            <span class="text-muted-color">→</span>
+            <span>{{ b.batesEnd }}</span>
+          </span>
         </td>
 
         <td class="text-muted-color text-xs">{{ b.format }}</td>

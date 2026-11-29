@@ -5,6 +5,7 @@
    selection. All state lives in the root ReviewStore.
 */
 
+import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
@@ -26,7 +27,7 @@ import {
 import { ReviewStore } from './store/review-store';
 
 // Constants
-const PAGE_SIZE = 10;
+const PAGE_SIZE = 5;
 
 /** Token/synonym expansion for the honestly-labelled semantic demo. */
 const SYNONYMS: Record<string, string[]> = {
@@ -42,6 +43,7 @@ const SYNONYMS: Record<string, string[]> = {
 @Component({
     selector: 'app-document-review',
     imports: [
+        DecimalPipe,
         Splitter,
         SplitterPanel,
         DashboardPageHeader,

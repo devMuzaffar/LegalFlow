@@ -1,76 +1,53 @@
 <!-- Page Header -->
 <div>
-  <dashboard-page-header
-    title="Review & Search Workspace"
-    subtitle="Coding, AI reversals and the evidence thread reader."
-  />
+  <dashboard-page-header title="Review & Search Workspace"
+    subtitle="Coding, AI reversals and the evidence thread reader." />
 </div>
 
 <!-- Toolbar -->
 <div>
-  <app-review-toolbar
-    [query]="filters().query"
-    [mode]="filters().mode"
-    [filter]="filters().filter"
-    [custodianName]="custodianName()"
-    (queryChange)="onQueryChange($event)"
-    (modeChange)="onModeChange($event)"
-    (filterChange)="onFilterChange($event)"
-    (clearCustodian)="onClearCustodian()"
-  />
+  <app-review-toolbar [query]="filters().query" [mode]="filters().mode" [filter]="filters().filter"
+    [custodianName]="custodianName()" (queryChange)="onQueryChange($event)" (modeChange)="onModeChange($event)"
+    (filterChange)="onFilterChange($event)" (clearCustodian)="onClearCustodian()" />
 </div>
 
 <!-- Queue Scope -->
-<div class="flex items-center justify-between gap-2">
-  <h2 class="font-medium">Documents</h2>
-  <p-tag
-    [value]="'Sample Queue · ' + filteredDocuments().length + ' of ' + corpusSize()"
-    severity="info"
-  />
+<div class="flex items-center justify-between gap-2 px-0.5">
+  <div class="flex items-center gap-2">
+    <h2 class="text-surface-900 text-sm font-semibold tracking-tight">Evidence Documents</h2>
+    <span class="text-muted-color text-xs">·</span>
+    <span class="text-muted-color text-xs">{{ corpusSize() | number }} corpus</span>
+  </div>
+  <div class="flex items-center gap-2">
+    <span class="text-muted-color hidden items-center gap-1 text-xs sm:inline-flex">
+      <kbd class="border-surface-200 bg-surface-100 rounded border px-1.5 py-0.5 font-mono text-[10px]">J</kbd>
+      <kbd class="border-surface-200 bg-surface-100 rounded border px-1.5 py-0.5 font-mono text-[10px]">K</kbd>
+      <span>to step</span>
+    </span>
+    <p-tag [value]="filteredDocuments().length + ' matching filter'" severity="info" />
+  </div>
 </div>
 
 <!-- Three-pane workspace -->
 <div>
   <app-card bodyClass="p-0">
-    <p-splitter
-      [panelSizes]="[28, 47, 25]"
-      [minSizes]="[20, 35, 20]"
-      [style]="{ height: 'calc(100vh - 20rem)' }"
-      class="min-h-96 overflow-hidden"
-    >
+    <p-splitter [panelSizes]="[28, 47, 25]" [minSizes]="[20, 35, 20]" [gutterSize]="1" class="min-h-96 overflow-hidden">
       <!-- Document List -->
       <p-splitter-panel>
-        <app-document-list-pane
-          [documents]="pagedDocuments()"
-          [selectedId]="selectedDocId()"
-          [first]="first()"
-          [total]="filteredDocuments().length"
-          [rows]="pageSize()"
-          (select)="onSelect($event)"
-          (pageChange)="onPageChange($event)"
-          (resetFilters)="onResetFilters()"
-        />
+        <app-document-list-pane [documents]="pagedDocuments()" [selectedId]="selectedDocId()" [first]="first()"
+          [total]="filteredDocuments().length" [rows]="pageSize()" (select)="onSelect($event)"
+          (pageChange)="onPageChange($event)" (resetFilters)="onResetFilters()" />
       </p-splitter-panel>
 
       <!-- Evidence Reader -->
       <p-splitter-panel>
-        <app-evidence-reader-pane
-          [document]="selectedDocument()"
-          [showRedactions]="showRedactions()"
-          (redactionChange)="onRedactionChange($event)"
-          (prev)="onStep(-1)"
-          (next)="onStep(1)"
-        />
+        <app-evidence-reader-pane [document]="selectedDocument()" [showRedactions]="showRedactions()"
+          (redactionChange)="onRedactionChange($event)" (prev)="onStep(-1)" (next)="onStep(1)" />
       </p-splitter-panel>
 
       <p-splitter-panel>
-        <app-review-inspector-pane
-          [document]="selectedDocument()"
-          [role]="role()"
-          (confirm)="onConfirm($event)"
-          (reverse)="onReverse($event)"
-          (saveCoding)="onSaveCoding($event)"
-        />
+        <app-review-inspector-pane [document]="selectedDocument()" [role]="role()" (confirm)="onConfirm($event)"
+          (reverse)="onReverse($event)" (saveCoding)="onSaveCoding($event)" />
       </p-splitter-panel>
     </p-splitter>
   </app-card>

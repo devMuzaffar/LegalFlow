@@ -18,11 +18,20 @@
 
     <ng-template #body let-m>
       <tr
-        class="hover:bg-surface-100! cursor-pointer transition-colors"
-        [class]="m.id === inspectedMatterId() ? 'bg-primary-50/70' : ''"
+        [class]="
+          'hover:bg-surface-100! cursor-pointer transition-colors ' +
+          (m.id === inspectedMatterId() ? 'bg-primary-50/80 font-medium' : '')
+        "
         (click)="inspect.emit(m.id)"
       >
-        <td class="text-surface-900 font-mono text-xs font-semibold">{{ m.id }}</td>
+        <td class="text-surface-900 font-mono text-xs font-semibold">
+          <div class="flex items-center gap-2">
+            @if (m.id === inspectedMatterId()) {
+              <span class="bg-primary size-1.5 shrink-0 rounded-full"></span>
+            }
+            <span>{{ m.id }}</span>
+          </div>
+        </td>
         <td>
           <div class="flex flex-col">
             <span class="text-surface-900 font-medium">{{ m.name }}</span>

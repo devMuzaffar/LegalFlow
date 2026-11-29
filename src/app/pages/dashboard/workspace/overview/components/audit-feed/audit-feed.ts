@@ -8,6 +8,7 @@
 
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ButtonDirective } from 'primeng/button';
 import { Tooltip } from 'primeng/tooltip';
 import { AppCard } from '../../../../components/app-card/app-card';
 import { AuditEntry } from '../../data/matters';
@@ -17,7 +18,7 @@ const VISIBLE_EVENTS = 6;
 
 @Component({
     selector: 'app-audit-feed',
-    imports: [AppCard, RouterLink, Tooltip],
+    imports: [AppCard, RouterLink, ButtonDirective, Tooltip],
     templateUrl: './audit-feed.html',
     host: { class: 'block' },
 })
@@ -29,8 +30,6 @@ export class AuditFeed {
     readonly events = computed(() => [...this.entries()]);
 
     readonly recent = computed(() => this.events().slice(0, VISIBLE_EVENTS));
-
-    readonly remaining = computed(() => Math.max(0, this.events().length - VISIBLE_EVENTS));
 
     // Helpers
     shortHash(sha256: string): string {

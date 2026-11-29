@@ -9,10 +9,6 @@ import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
 
-/**
- * Aura with p-card's radius aligned to `content.borderRadius` (6px), so cards
- * match the `rounded-border` used by the dashboard widgets.
- */
 const LegalFlowPreset = definePreset(Aura, {
   components: {
     card: {
@@ -23,8 +19,8 @@ const LegalFlowPreset = definePreset(Aura, {
     tag: {
       root: {
         borderRadius: '{border.radius.md}',
-      }
-    }
+      },
+    },
   },
 });
 

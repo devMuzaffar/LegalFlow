@@ -1,11 +1,11 @@
 /*
    Matter Context Strip
 
-   Active matter context: title, ID, legal hold pill and the primary CTA back
-   into the review queue. The matter switcher lives in the page header's
-   action slot.
+   Active matter context: title, ID, legal hold pill, volume stats and the
+   primary CTA back into the review queue.
 */
 
+import { DecimalPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
@@ -15,7 +15,7 @@ import { Matter } from '../../data/matters';
 
 @Component({
     selector: 'app-matter-context-strip',
-    imports: [RouterLink, ButtonDirective, Tag, AppCard],
+    imports: [RouterLink, ButtonDirective, Tag, AppCard, DecimalPipe],
     templateUrl: './matter-context-strip.html',
     host: { class: 'block' },
 })

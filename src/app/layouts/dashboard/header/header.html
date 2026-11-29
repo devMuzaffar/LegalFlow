@@ -1,6 +1,21 @@
-<header class="flex h-12 items-center gap-2 border-b border-surface px-4">
+<header class="border-surface bg-surface-0 flex h-12 shrink-0 items-center justify-between border-b px-4">
   <!-- Collapse Button -->
-  <button pButton pSidebarTrigger target="dashboard-sidebar" severity="secondary" text size="small">
-    <svg data-p-icon="sidebar"></svg>
+  <button
+    pButton
+    pSidebarTrigger
+    target="dashboard-sidebar"
+    severity="secondary"
+    [text]="true"
+    size="small"
+    class="h-8! w-8! p-0!"
+    aria-label="Toggle Navigation Sidebar"
+  >
+    <svg data-p-icon="sidebar" class="size-4"></svg>
   </button>
+
+  <!-- Reviewer Role -->
+  <div class="border-surface bg-surface-50 text-surface-700 flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium">
+    <i class="pi pi-user text-muted-color text-[11px]"></i>
+    <span>{{ role() }}</span>
+  </div>
 </header>

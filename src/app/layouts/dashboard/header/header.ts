@@ -1,14 +1,15 @@
 /*
    Header
 
-   Dashboard top bar. Hosts the sidebar trigger, which resolves its target
-   through the surrounding `p-sidebar-layout`.
+   Dashboard top bar. Hosts the sidebar trigger and the active reviewer role
+   badge.
 */
 
-import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { Sidebar } from '@primeicons/angular/sidebar';
 import { ButtonModule } from 'primeng/button';
 import { SidebarModule } from 'primeng/sidebar';
+import { ReviewStore } from '../../../pages/dashboard/workspace/document-review/store/review-store';
 
 @Component({
   selector: 'app-header',
@@ -16,4 +17,9 @@ import { SidebarModule } from 'primeng/sidebar';
   templateUrl: './header.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class Header { }
+export class Header {
+  // Vars
+  private readonly reviewStore = inject(ReviewStore);
+
+  readonly role = this.reviewStore.activeRole;
+}

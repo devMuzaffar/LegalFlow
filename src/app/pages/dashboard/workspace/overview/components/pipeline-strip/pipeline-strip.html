@@ -1,36 +1,48 @@
-<app-card title="Automated processing pipeline">
-  <a action routerLink="/processing-jobs" class="text-xs font-medium text-primary hover:underline">
-    View processing jobs →
+<app-card title="Automated Processing Pipeline" subtitle="End-to-end evidence normalization and pre-scan workflow.">
+  <a action routerLink="/processing-jobs" class="text-primary inline-flex items-center gap-1 text-xs font-semibold hover:underline">
+    <span>View processing jobs</span>
+    <i class="pi pi-arrow-right text-[10px]"></i>
   </a>
 
   <div class="flex items-center justify-between gap-2">
-    <p-tag [value]="done() + '/' + steps().length + ' complete'" severity="secondary" />
+    <p-tag [value]="done() + '/' + steps().length + ' stages complete'" severity="secondary" />
     <p-tag [value]="'Overall ' + overallPct() + '%'" severity="info" />
   </div>
 
-  <ol class="flex flex-wrap gap-2">
+  <ol class="flex flex-wrap gap-2.5">
     @for (step of steps(); track step.label; let i = $index) {
       <li
-        class="min-w-36 flex-1 rounded-border bg-surface-50 p-2.5"
+        class="border-surface-200/80 bg-surface-50/70 hover:bg-surface-100/80 min-w-36 flex-1 cursor-help rounded-lg border p-2.5 transition-colors"
         [pTooltip]="step.detail"
         tooltipPosition="top"
-        [showDelay]="300"
+        [showDelay]="200"
       >
-        <div class="flex items-center gap-1.5">
-          <p-tag [value]="'' + (i + 1)" [severity]="isComplete(step) ? 'success' : 'info'" />
-          <span class="truncate text-[11px] font-medium text-surface-900">{{ step.label }}</span>
+        <div class="flex items-center justify-between gap-1.5">
+          <div class="flex min-w-0 items-center gap-1.5">
+            <span
+              class="flex size-4.5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold"
+              [class]="isComplete(step) ? 'bg-emerald-100 text-emerald-800' : 'bg-primary-100 text-primary-800'"
+            >
+              {{ i + 1 }}
+            </span>
+            <span class="text-surface-900 truncate text-xs font-semibold">{{ step.label }}</span>
+          </div>
+          @if (isComplete(step)) {
+            <i class="pi pi-check shrink-0 text-[10px] text-emerald-600"></i>
+          }
         </div>
 
         <p-progressbar
-          class="mt-2 block"
+          class="mt-2.5 block"
           [value]="step.progress"
           [showValue]="false"
           [style]="{ height: '4px' }"
         />
 
-        <span class="mt-1 block text-[10px] text-muted-color">
-          {{ step.progress }}% · {{ isComplete(step) ? 'complete' : 'running' }}
-        </span>
+        <div class="text-muted-color mt-1.5 flex items-center justify-between text-[10px]">
+          <span>{{ isComplete(step) ? 'Complete' : 'Processing' }}</span>
+          <span class="font-medium tabular-nums">{{ step.progress }}%</span>
+        </div>
       </li>
     }
   </ol>
