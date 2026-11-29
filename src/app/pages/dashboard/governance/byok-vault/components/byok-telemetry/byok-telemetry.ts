@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
 import { ProgressBar } from 'primeng/progressbar';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 
 @Component({
     selector: 'app-byok-telemetry',

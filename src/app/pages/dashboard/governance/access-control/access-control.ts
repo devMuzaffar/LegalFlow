@@ -8,8 +8,8 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { SelectButton } from 'primeng/selectbutton';
-import { DashboardPageHeader } from '../../components/dashboard-page-header/dashboard-page-header';
-import { AuditStore } from '../audit-logs/store/audit-store';
+import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
+import { AuditStore } from '@app/stores/audit-store';
 import { AccessRoleCard, PermissionMatrix } from './components';
 import { PERMISSION_MATRIX } from './data/rbac-matrix.data';
 import { ROLE_CARDS } from './data/role-cards.data';

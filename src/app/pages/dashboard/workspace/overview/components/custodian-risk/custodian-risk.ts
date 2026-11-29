@@ -12,7 +12,7 @@ import { ButtonDirective } from 'primeng/button';
 import { ProgressBar } from 'primeng/progressbar';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { Custodian } from '../../data/matters';
 
 @Component({

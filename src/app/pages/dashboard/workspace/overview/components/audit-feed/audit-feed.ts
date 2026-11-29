@@ -10,7 +10,7 @@ import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { ButtonDirective } from 'primeng/button';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { AuditEntry } from '../../data/matters';
 
 // Constants

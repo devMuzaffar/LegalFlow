@@ -7,8 +7,8 @@
 
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Tag } from 'primeng/tag';
-import { DashboardPageHeader } from '../../components/dashboard-page-header/dashboard-page-header';
-import { FALLBACK_MATTER } from '../../workspace/overview/data/matters';
+import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
+import { FALLBACK_MATTER } from '@app/pages/dashboard/workspace/overview/data/matters';
 import { ByokKeyPanel, ByokTelemetry } from './components';
 import { GovernanceStatCard } from './components/governance-stat-card/governance-stat-card';
 import { ByokVaultStore } from './store/byok-vault-store';

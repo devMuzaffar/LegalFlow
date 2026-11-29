@@ -11,7 +11,7 @@ import { ButtonDirective } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { AuditEvent } from '../../models/audit.models';
 import { actionLabel, actionSeverity, roleSeverity } from '../../utils/audit-label.util';
 

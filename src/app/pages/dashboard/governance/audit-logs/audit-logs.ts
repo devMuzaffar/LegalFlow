@@ -10,15 +10,15 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
 import { Toast } from 'primeng/toast';
-import { DashboardPageHeader } from '../../components/dashboard-page-header/dashboard-page-header';
-import { downloadTextFile } from '../../discovery/utils/download';
+import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
+import { downloadTextFile } from '@app/pages/dashboard/discovery/utils/download';
 import { AuditChainBanner, AuditFilters, AuditLogTable } from './components';
 import {
     AuditAction,
     AuditActorRole,
     ChainVerification,
 } from './models/audit.models';
-import { AuditStore } from './store/audit-store';
+import { AuditStore } from '@app/stores/audit-store';
 import { actionLabel } from './utils/audit-label.util';
 
 @Component({

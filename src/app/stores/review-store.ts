@@ -7,14 +7,14 @@
 */
 
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { AuditAction } from '../../../governance/audit-logs/models/audit.models';
-import { AuditStore } from '../../../governance/audit-logs/store/audit-store';
-import { MOCK_DOCUMENTS } from '../data/mock-documents.data';
+import { AuditAction } from '../pages/dashboard/governance/audit-logs/models/audit.models';
+import { AuditStore } from '@app/stores/audit-store';
+import { MOCK_DOCUMENTS } from '../pages/dashboard/workspace/document-review/data/mock-documents.data';
 import {
     DocumentCoding,
     ReviewDocument,
     ReviewerRole,
-} from '../models/review.models';
+} from '../pages/dashboard/workspace/document-review/models/review.models';
 
 // Helpers
 function cloneDocuments(): ReviewDocument[] {

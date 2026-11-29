@@ -12,9 +12,9 @@ import { Drawer } from 'primeng/drawer';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { ProductionBatch, ProductionStatus } from '../../models/productions.models';
-import { ProductionsStore } from '../../store/productions-store';
+import { ProductionsStore } from '@app/stores/productions-store';
 
 @Component({
     selector: 'app-production-batches-table',

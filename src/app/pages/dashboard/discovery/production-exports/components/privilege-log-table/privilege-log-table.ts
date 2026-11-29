@@ -10,9 +10,9 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { ButtonDirective } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { PrivilegeType } from '../../models/productions.models';
-import { ProductionsStore } from '../../store/productions-store';
+import { ProductionsStore } from '@app/stores/productions-store';
 
 @Component({
     selector: 'app-privilege-log-table',

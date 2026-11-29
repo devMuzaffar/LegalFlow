@@ -7,10 +7,8 @@
 
 // Imports
 import { Component, computed, inject } from '@angular/core';
-import { FormsModule } from '@angular/forms';
-import { Select } from 'primeng/select';
-import { DashboardPageHeader } from '../../components/dashboard-page-header/dashboard-page-header';
-import { ReviewStore } from '../document-review/store/review-store';
+import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
+import { ReviewStore } from '@app/stores/review-store';
 import {
     AuditFeed,
     CustodianRisk,
@@ -27,8 +25,6 @@ import { FALLBACK_MATTER, MATTERS } from './data/matters';
 @Component({
     selector: 'app-overview',
     imports: [
-        FormsModule,
-        Select,
         DashboardPageHeader,
         MatterContextStrip,
         KpiIngestion,
@@ -47,7 +43,6 @@ export class Overview {
     readonly reviewStore = inject(ReviewStore);
 
     readonly activeMatterId = this.reviewStore.activeMatterId;
-    readonly matterOptions = MATTERS.map((m) => ({ label: `${m.id} — ${m.name}`, value: m.id }));
 
     // Derived
     readonly matter = computed(
@@ -89,9 +84,4 @@ export class Overview {
             sha256: event.hash,
         })),
     );
-
-    // Handlers
-    onMatterChange(id: string): void {
-        this.reviewStore.setActiveMatter(id);
-    }
 }

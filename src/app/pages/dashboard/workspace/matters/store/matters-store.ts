@@ -7,7 +7,7 @@
 */
 
 import { Injectable, inject, signal } from '@angular/core';
-import { ReviewStore } from '../../document-review/store/review-store';
+import { ReviewStore } from '@app/stores/review-store';
 import { MOCK_CUSTODIANS, MOCK_MATTERS } from '../data/mock-matters.data';
 import { LegalHoldCustodian, MatterRecord } from '../models/matters.models';
 

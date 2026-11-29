@@ -15,7 +15,7 @@ import { Select } from 'primeng/select';
 import { Tag } from 'primeng/tag';
 import { Toast } from 'primeng/toast';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { ByokProvider } from '../../models/byok.models';
 import { ByokVaultStore } from '../../store/byok-vault-store';
 

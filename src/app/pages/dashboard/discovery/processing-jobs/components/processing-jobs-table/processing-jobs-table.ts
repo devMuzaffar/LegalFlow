@@ -14,7 +14,7 @@ import { SelectButton } from 'primeng/selectbutton';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { JobStage, JobStatus, JobStatusFilter } from '../../models/processing.models';
 import { ProcessingStore } from '../../store/processing-store';
 

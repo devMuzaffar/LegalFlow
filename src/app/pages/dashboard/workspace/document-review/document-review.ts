@@ -11,8 +11,8 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Splitter, SplitterPanel } from 'primeng/splitter';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '../../components/app-card/app-card';
-import { DashboardPageHeader } from '../../components/dashboard-page-header/dashboard-page-header';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
+import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
 import { FALLBACK_MATTER, MATTERS } from '../overview/data/matters';
 import { DocumentListPane } from './components/document-list-pane/document-list-pane';
 import { EvidenceReaderPane } from './components/evidence-reader-pane/evidence-reader-pane';
@@ -24,7 +24,7 @@ import {
     ReviewDocument,
     SearchMode,
 } from './models/review.models';
-import { ReviewStore } from './store/review-store';
+import { ReviewStore } from '@app/stores/review-store';
 
 // Constants
 const PAGE_SIZE = 5;

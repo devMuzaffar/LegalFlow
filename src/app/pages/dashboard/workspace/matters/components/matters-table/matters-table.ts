@@ -10,7 +10,7 @@ import { ChangeDetectionStrategy, Component, computed, input, output } from '@an
 import { ButtonDirective } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '../../../../components/app-card/app-card';
+import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { MatterRecord, MatterStatus } from '../../models/matters.models';
 
 @Component({

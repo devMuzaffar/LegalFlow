@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { Tag } from 'primeng/tag';
-import { DashboardPageHeader } from '../../components/dashboard-page-header/dashboard-page-header';
+import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
 import { DiscoveryStatCard } from '../components/discovery-stat-card/discovery-stat-card';
 import { ProcessingJobsTable } from './components';
 import { ProcessingStore } from './store/processing-store';

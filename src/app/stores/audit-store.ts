@@ -7,14 +7,14 @@
 */
 
 import { Injectable, computed, signal } from '@angular/core';
-import { buildSeedAuditEvents } from '../data/mock-audit-chain.data';
+import { buildSeedAuditEvents } from '../pages/dashboard/governance/audit-logs/data/mock-audit-chain.data';
 import {
     AuditAction,
     AuditActorRole,
     AuditEvent,
     ChainVerification,
-} from '../models/audit.models';
-import { GENESIS_HASH, chainPayload, computeEventHash } from '../utils/crypto-hash.util';
+} from '../pages/dashboard/governance/audit-logs/models/audit.models';
+import { GENESIS_HASH, chainPayload, computeEventHash } from '../pages/dashboard/governance/audit-logs/utils/crypto-hash.util';
 
 @Injectable({ providedIn: 'root' })
 export class AuditStore {

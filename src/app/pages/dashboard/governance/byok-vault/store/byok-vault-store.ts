@@ -6,7 +6,7 @@
 */
 
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { AuditStore } from '../../audit-logs/store/audit-store';
+import { AuditStore } from '@app/stores/audit-store';
 import { ByokProvider, VaultEntry } from '../models/byok.models';
 import { ByokCryptoService } from '../services/byok-crypto.service';
 

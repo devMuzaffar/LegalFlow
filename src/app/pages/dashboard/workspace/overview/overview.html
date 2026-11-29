@@ -1,19 +1,6 @@
 <!-- Page Header -->
 <div>
-  <dashboard-page-header
-    title="ECA Command Center"
-    subtitle="Ingestion, review and governance at a glance."
-  >
-    <p-select
-      class="w-full sm:w-64"
-      [options]="matterOptions"
-      optionLabel="label"
-      optionValue="value"
-      [ngModel]="activeMatterId()"
-      (ngModelChange)="onMatterChange($event)"
-      placeholder="Select matter"
-    />
-  </dashboard-page-header>
+  <dashboard-page-header title="ECA Command Center" subtitle="Ingestion, review and governance at a glance." />
 </div>
 
 <!-- Matter Context -->
@@ -23,35 +10,19 @@
 
 <!-- KPI Cards -->
 <div class="sm:col-span-6 lg:col-span-3">
-  <app-kpi-ingestion
-    [uploaded]="matter().uploaded"
-    [reviewReady]="matter().reviewReady"
-    [dedupPct]="dedupPct()"
-  />
+  <app-kpi-ingestion [uploaded]="matter().uploaded" [reviewReady]="matter().reviewReady" [dedupPct]="dedupPct()" />
 </div>
 
 <div class="sm:col-span-6 lg:col-span-3">
-  <app-kpi-review-velocity
-    [codedPct]="codedPct()"
-    [coded]="matter().coded"
-    [pending]="matter().pending"
-  />
+  <app-kpi-review-velocity [codedPct]="codedPct()" [coded]="matter().coded" [pending]="matter().pending" />
 </div>
 
 <div class="sm:col-span-6 lg:col-span-3">
-  <app-kpi-risk-flags
-    [privilege]="matter().privilegeFlags"
-    [pii]="matter().piiFlags"
-    [reversed]="humanReversed()"
-  />
+  <app-kpi-risk-flags [privilege]="matter().privilegeFlags" [pii]="matter().piiFlags" [reversed]="humanReversed()" />
 </div>
 
 <div class="sm:col-span-6 lg:col-span-3">
-  <app-kpi-byok
-    [vaultGb]="matter().vaultGb"
-    [tokensM]="tokensM()"
-    [perDocFee]="matter().perDocFee"
-  />
+  <app-kpi-byok [vaultGb]="matter().vaultGb" [tokensM]="tokensM()" [perDocFee]="matter().perDocFee" />
 </div>
 
 <!-- Processing Pipeline -->

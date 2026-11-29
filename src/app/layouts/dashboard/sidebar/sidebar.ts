@@ -13,8 +13,8 @@ import { MenuItem } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { Menu } from 'primeng/menu';
 import { SidebarModule } from 'primeng/sidebar';
-import { AuditActorRole } from '../../../pages/dashboard/governance/audit-logs/models/audit.models';
-import { AuditStore } from '../../../pages/dashboard/governance/audit-logs/store/audit-store';
+import { AuditActorRole } from '@app/pages/dashboard/governance/audit-logs/models/audit.models';
+import { AuditStore } from '@app/stores/audit-store';
 import { NAV_GROUPS } from '../menu-list';
 
 // Constants

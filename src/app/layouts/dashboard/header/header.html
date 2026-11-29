@@ -1,19 +1,38 @@
-<header class="border-surface bg-surface-0 flex h-12 shrink-0 items-center justify-between border-b px-4">
-  <!-- Collapse Button -->
-  <button
-    pButton
-    pSidebarTrigger
-    target="dashboard-sidebar"
-    severity="secondary"
-    [text]="true"
-    size="small"
-    class="h-8! w-8! p-0!"
-  >
-    <svg data-p-icon="sidebar" class="size-4"></svg>
-  </button>
+<header class="border-surface bg-surface-0 flex h-12 shrink-0 items-center justify-between gap-2 border-b px-4">
+  <!-- Left: Collapse Button + Matter Switcher -->
+  <div class="flex min-w-0 items-center gap-2.5">
+    <button
+      pButton
+      pSidebarTrigger
+      target="dashboard-sidebar"
+      severity="secondary"
+      [text]="true"
+      size="small"
+      class="h-8! w-8! shrink-0 p-0!"
+    >
+      <svg data-p-icon="sidebar" class="size-4"></svg>
+    </button>
+
+    <div class="bg-surface-200 hidden h-4 w-px sm:block"></div>
+
+    <p-select
+      size="small"
+      class="w-48 sm:w-64"
+      [options]="matterOptions"
+      optionLabel="label"
+      optionValue="value"
+      [filter]="true"
+      filterBy="label"
+      filterPlaceholder="Filter matters..."
+      [ngModel]="activeMatterId()"
+      (ngModelChange)="onMatterChange($event)"
+      placeholder="Select matter"
+      appendTo="body"
+    />
+  </div>
 
   <!-- Reviewer Role -->
-  <div class="border-surface bg-surface-50 text-surface-700 flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium">
+  <div class="border-surface bg-surface-50 text-surface-700 flex shrink-0 items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium">
     <i class="pi pi-user text-muted-color text-[11px]"></i>
     <span>{{ role() }}</span>
   </div>
