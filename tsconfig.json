@@ -15,14 +15,33 @@
     "target": "ES2022",
     "module": "preserve",
     "paths": {
-      "@app/*": ["./src/app/*"],
-      "@components/*": ["./src/app/components/*"],
-      "@data/*": ["./src/app/data/*"],
-      "@layouts/*": ["./src/app/layouts/*"],
-      "@models/*": ["./src/app/models/*"],
-      "@pages/*": ["./src/app/pages/*"],
-      "@stores/*": ["./src/app/stores/*"],
-      "@utils/*": ["./src/app/utils/*"]
+      "@app/*": [
+        "./src/app/*"
+      ],
+      "@core/*": [
+        "./src/app/core/*"
+      ],
+      "@components/*": [
+        "./src/app/components/*"
+      ],
+      "@data/*": [
+        "./src/app/data/*"
+      ],
+      "@layouts/*": [
+        "./src/app/layouts/*"
+      ],
+      "@models/*": [
+        "./src/app/models/*"
+      ],
+      "@pages/*": [
+        "./src/app/pages/*"
+      ],
+      "@stores/*": [
+        "./src/app/stores/*"
+      ],
+      "@utils/*": [
+        "./src/app/utils/*"
+      ]
     }
   },
   "angularCompilerOptions": {

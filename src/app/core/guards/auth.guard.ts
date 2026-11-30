@@ -1,0 +1,21 @@
+/* 
+   Main Auth Guard Method for Dashboard
+*/
+
+import { inject } from '@angular/core';
+import { CanActivateFn, Router } from '@angular/router';
+import { AuthStore } from '../auth/auth.store';
+
+export const authGuard: CanActivateFn = () => {
+    const auth = inject(AuthStore);
+    const router = inject(Router);
+
+    return auth.isAuthenticated() ? true : router.createUrlTree(['/login']);
+};
+
+export const guestGuard: CanActivateFn = () => {
+    const auth = inject(AuthStore);
+    const router = inject(Router);
+
+    return auth.isAuthenticated() ? router.createUrlTree(['/overview']) : true;
+};
