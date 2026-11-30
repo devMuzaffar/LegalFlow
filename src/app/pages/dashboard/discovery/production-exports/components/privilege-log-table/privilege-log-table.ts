@@ -7,12 +7,12 @@
 
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
+import { PrivilegeType } from '@models/productions.models';
+import { ProductionsStore } from '@stores/dashboard/productions-store';
 import { ButtonDirective } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
-import { PrivilegeType } from '../../models/productions.models';
-import { ProductionsStore } from '@app/stores/productions-store';
 
 @Component({
     selector: 'app-privilege-log-table',

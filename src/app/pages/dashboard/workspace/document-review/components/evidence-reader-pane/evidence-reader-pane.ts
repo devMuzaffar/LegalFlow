@@ -8,11 +8,11 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MockAIFinding, ReviewDocument } from '@models/review.models';
+import { buildSegments } from '@utils/text-segments';
 import { Avatar } from 'primeng/avatar';
 import { ToggleSwitch } from 'primeng/toggleswitch';
 import { Tooltip } from 'primeng/tooltip';
-import { MockAIFinding, ReviewDocument } from '../../models/review.models';
-import { buildSegments } from '../../utils/text-segments';
 
 @Component({
     selector: 'app-evidence-reader-pane',

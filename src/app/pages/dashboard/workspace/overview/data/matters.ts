@@ -7,7 +7,7 @@
 */
 
 // Types
-import type { AuditAction } from '@app/pages/dashboard/governance/audit-logs/models/audit.models';
+import type { AuditAction } from '@models/audit.models';
 
 export type { AuditAction };
 

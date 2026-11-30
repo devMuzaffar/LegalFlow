@@ -7,10 +7,10 @@
 
 import { Component, computed, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AppCard } from '@components/dashboard/app-card/app-card';
 import { ProgressBar } from 'primeng/progressbar';
 import { Tag } from 'primeng/tag';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { PipelineStep } from '../../data/matters';
 
 @Component({

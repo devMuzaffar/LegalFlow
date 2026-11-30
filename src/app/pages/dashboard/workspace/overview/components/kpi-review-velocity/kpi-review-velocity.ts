@@ -7,8 +7,8 @@
 
 import { DecimalPipe } from '@angular/common';
 import { Component, input } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
 import { ProgressBar } from 'primeng/progressbar';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 
 @Component({
     selector: 'app-kpi-review-velocity',

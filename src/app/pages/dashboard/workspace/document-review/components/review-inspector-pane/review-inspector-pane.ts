@@ -7,11 +7,6 @@
 
 import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { ButtonDirective } from 'primeng/button';
-import { Select } from 'primeng/select';
-import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
-import { Tag } from 'primeng/tag';
-import { Textarea } from 'primeng/textarea';
 import {
     DocumentCoding,
     MockAIFinding,
@@ -19,7 +14,12 @@ import {
     Responsiveness,
     ReviewDocument,
     ReviewerRole,
-} from '../../models/review.models';
+} from '@models/review.models';
+import { ButtonDirective } from 'primeng/button';
+import { Select } from 'primeng/select';
+import { Tab, TabList, TabPanel, TabPanels, Tabs } from 'primeng/tabs';
+import { Tag } from 'primeng/tag';
+import { Textarea } from 'primeng/textarea';
 
 @Component({
     selector: 'app-review-inspector-pane',

@@ -14,8 +14,8 @@ import {
     Responsiveness,
     ReviewDocument,
     SourceType,
-} from '../models/review.models';
-import { mockSha256, offsetsOf } from '../utils/text-segments';
+} from '@models/review.models';
+import { mockSha256, offsetsOf } from '@utils/text-segments';
 
 // Types
 interface FindingSeed {

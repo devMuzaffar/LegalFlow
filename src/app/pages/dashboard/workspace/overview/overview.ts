@@ -7,8 +7,8 @@
 
 // Imports
 import { Component, computed, inject } from '@angular/core';
-import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
-import { ReviewStore } from '@app/stores/review-store';
+import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
+import { ReviewStore } from '@stores/dashboard/review-store';
 import {
     AuditFeed,
     CustodianRisk,

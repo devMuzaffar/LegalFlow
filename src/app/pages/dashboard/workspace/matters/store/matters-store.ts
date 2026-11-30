@@ -7,7 +7,7 @@
 */
 
 import { Injectable, inject, signal } from '@angular/core';
-import { ReviewStore } from '@app/stores/review-store';
+import { ReviewStore } from '@stores/dashboard/review-store';
 import { MOCK_CUSTODIANS, MOCK_MATTERS } from '../data/mock-matters.data';
 import { LegalHoldCustodian, MatterRecord } from '../models/matters.models';
 
@@ -55,10 +55,10 @@ export class MattersStore {
             list.map((c) =>
                 c.id === custodianId
                     ? {
-                          ...c,
-                          lastRemindedAt: 'Just now',
-                          ackStatus: c.ackStatus === 'OVERDUE' ? 'PENDING' : c.ackStatus,
-                      }
+                        ...c,
+                        lastRemindedAt: 'Just now',
+                        ackStatus: c.ackStatus === 'OVERDUE' ? 'PENDING' : c.ackStatus,
+                    }
                     : c,
             ),
         );

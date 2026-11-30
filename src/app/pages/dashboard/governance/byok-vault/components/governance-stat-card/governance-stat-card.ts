@@ -6,8 +6,8 @@
 */
 
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 
 @Component({
     selector: 'app-governance-stat-card',

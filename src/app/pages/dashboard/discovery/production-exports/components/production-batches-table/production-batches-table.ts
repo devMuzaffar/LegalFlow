@@ -7,14 +7,14 @@
 
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
+import { ProductionBatch, ProductionStatus } from '@models/productions.models';
+import { ProductionsStore } from '@stores/dashboard/productions-store';
 import { ButtonDirective } from 'primeng/button';
 import { Drawer } from 'primeng/drawer';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
-import { ProductionBatch, ProductionStatus } from '../../models/productions.models';
-import { ProductionsStore } from '@app/stores/productions-store';
 
 @Component({
     selector: 'app-production-batches-table',

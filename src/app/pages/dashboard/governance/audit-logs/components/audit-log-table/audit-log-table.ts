@@ -7,12 +7,12 @@
 
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
+import { AuditEvent } from '@models/audit.models';
 import { ButtonDirective } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
-import { AuditEvent } from '../../models/audit.models';
 import { actionLabel, actionSeverity, roleSeverity } from '../../utils/audit-label.util';
 
 @Component({

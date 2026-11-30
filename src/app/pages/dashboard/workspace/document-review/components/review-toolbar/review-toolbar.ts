@@ -7,13 +7,13 @@
 
 import { Component, DestroyRef, inject, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AppCard } from '@components/dashboard/app-card/app-card';
+import { FilterChip, SearchMode } from '@models/review.models';
 import { ButtonDirective } from 'primeng/button';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
-import { FilterChip, SearchMode } from '../../models/review.models';
 
 @Component({
     selector: 'app-review-toolbar',

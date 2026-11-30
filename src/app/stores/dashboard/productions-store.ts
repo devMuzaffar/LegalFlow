@@ -7,10 +7,10 @@
 */
 
 import { Injectable, inject, signal } from '@angular/core';
-import { downloadTextFile } from '../pages/dashboard/discovery/utils/download';
-import { ReviewStore } from '@app/stores/review-store';
-import { MOCK_PRIVILEGE_LOG, MOCK_PRODUCTION_BATCHES } from '../pages/dashboard/discovery/production-exports/data/mock-productions.data';
-import { PrivilegeLogEntry, ProductionBatch } from '../pages/dashboard/discovery/production-exports/models/productions.models';
+import { MOCK_PRIVILEGE_LOG, MOCK_PRODUCTION_BATCHES } from '@data/mock-productions.data';
+import { PrivilegeLogEntry, ProductionBatch } from '@models/productions.models';
+import { ReviewStore } from '@stores/dashboard/review-store';
+import { downloadTextFile } from '@utils/download';
 
 // Helpers
 function cloneBatches(): ProductionBatch[] {

@@ -7,14 +7,14 @@
 
 import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AppCard } from '@components/dashboard/app-card/app-card';
+import { AuditAction, AuditActorRole } from '@models/audit.models';
 import { ButtonDirective } from 'primeng/button';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputText } from 'primeng/inputtext';
 import { Select } from 'primeng/select';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
-import { AuditAction, AuditActorRole } from '../../models/audit.models';
 import { ACTION_OPTIONS, ROLE_OPTIONS } from '../../utils/audit-label.util';
 
 @Component({

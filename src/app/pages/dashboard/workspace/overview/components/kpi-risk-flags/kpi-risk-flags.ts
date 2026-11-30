@@ -6,8 +6,8 @@
 */
 
 import { Component, computed, input } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 
 // Constants
 const numberFormat = new Intl.NumberFormat('en-US');

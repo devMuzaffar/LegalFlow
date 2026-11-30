@@ -8,13 +8,13 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AppCard } from '@components/dashboard/app-card/app-card';
 import { ButtonDirective } from 'primeng/button';
 import { ProgressBar } from 'primeng/progressbar';
 import { SelectButton } from 'primeng/selectbutton';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { JobStage, JobStatus, JobStatusFilter } from '../../models/processing.models';
 import { ProcessingStore } from '../../store/processing-store';
 

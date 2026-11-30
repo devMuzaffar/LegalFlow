@@ -7,10 +7,10 @@
 
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
 import { ButtonDirective } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { MatterRecord, MatterStatus } from '../../models/matters.models';
 
 @Component({

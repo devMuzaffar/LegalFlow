@@ -7,14 +7,14 @@
 
 import { Component, computed, inject } from '@angular/core';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { AuditActorRole } from '@models/audit.models';
 import { ChevronDown } from '@primeicons/angular/chevron-down';
 import { PIcon } from '@primeicons/angular/p-icon';
+import { AuditStore } from '@stores/dashboard/audit-store';
 import { MenuItem } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { Menu } from 'primeng/menu';
 import { SidebarModule } from 'primeng/sidebar';
-import { AuditActorRole } from '@app/pages/dashboard/governance/audit-logs/models/audit.models';
-import { AuditStore } from '@app/stores/audit-store';
 import { NAV_GROUPS } from '../menu-list';
 
 // Constants

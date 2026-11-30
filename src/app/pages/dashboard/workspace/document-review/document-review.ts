@@ -9,22 +9,22 @@ import { DecimalPipe } from '@angular/common';
 import { Component, computed, inject, linkedSignal, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
-import { Splitter, SplitterPanel } from 'primeng/splitter';
-import { Tag } from 'primeng/tag';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
-import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
-import { FALLBACK_MATTER, MATTERS } from '../overview/data/matters';
-import { DocumentListPane } from './components/document-list-pane/document-list-pane';
-import { EvidenceReaderPane } from './components/evidence-reader-pane/evidence-reader-pane';
-import { ReviewInspectorPane } from './components/review-inspector-pane/review-inspector-pane';
-import { ReviewToolbar } from './components/review-toolbar/review-toolbar';
+import { AppCard } from '@components/dashboard/app-card/app-card';
+import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
 import {
     DocumentCoding,
     FilterChip,
     ReviewDocument,
     SearchMode,
-} from './models/review.models';
-import { ReviewStore } from '@app/stores/review-store';
+} from '@models/review.models';
+import { ReviewStore } from '@stores/dashboard/review-store';
+import { Splitter, SplitterPanel } from 'primeng/splitter';
+import { Tag } from 'primeng/tag';
+import { FALLBACK_MATTER, MATTERS } from '@pages/dashboard/workspace/overview/data/matters';
+import { DocumentListPane } from './components/document-list-pane/document-list-pane';
+import { EvidenceReaderPane } from './components/evidence-reader-pane/evidence-reader-pane';
+import { ReviewInspectorPane } from './components/review-inspector-pane/review-inspector-pane';
+import { ReviewToolbar } from './components/review-toolbar/review-toolbar';
 
 // Constants
 const PAGE_SIZE = 5;

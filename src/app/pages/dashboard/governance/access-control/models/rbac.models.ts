@@ -5,7 +5,7 @@
    capability categories and one permission row per capability.
 */
 
-import { AuditActorRole } from '@app/pages/dashboard/governance/audit-logs/models/audit.models';
+import { AuditActorRole } from '@models/audit.models';
 
 // Types
 export type AppRole = AuditActorRole;

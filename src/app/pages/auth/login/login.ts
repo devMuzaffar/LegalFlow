@@ -8,6 +8,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthPageHeader } from '@components/auth/auth-page-header';
 import { Eye } from '@primeicons/angular/eye';
 import { EyeSlash } from '@primeicons/angular/eye-slash';
 import { ButtonDirective } from 'primeng/button';
@@ -15,7 +16,6 @@ import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
 import { InputPassword } from 'primeng/inputpassword';
 import { InputText } from 'primeng/inputtext';
-import { AuthPageHeader } from '../components/auth-page-header';
 
 /** Seed accounts available on the demo login screen. */
 export interface DemoRole {

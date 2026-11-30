@@ -6,7 +6,7 @@
    init; timestamps are relative to load so the overview feed reads "12m ago".
 */
 
-import { AuditEvent } from '../models/audit.models';
+import { AuditEvent } from '@models/audit.models';
 
 // Types
 interface SeedEvent {

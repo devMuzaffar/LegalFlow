@@ -8,6 +8,7 @@
 
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AppCard } from '@components/dashboard/app-card/app-card';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
 import { Password } from 'primeng/password';
@@ -15,7 +16,6 @@ import { Select } from 'primeng/select';
 import { Tag } from 'primeng/tag';
 import { Toast } from 'primeng/toast';
 import { Tooltip } from 'primeng/tooltip';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { ByokProvider } from '../../models/byok.models';
 import { ByokVaultStore } from '../../store/byok-vault-store';
 

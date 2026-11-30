@@ -6,8 +6,8 @@
 */
 
 import { Component, computed, input } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
 import { MeterGroup, MeterItem } from 'primeng/metergroup';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
 import { FileType } from '../../data/matters';
 
 // Constants

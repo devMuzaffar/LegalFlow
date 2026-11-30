@@ -6,7 +6,7 @@
    entries tied to review documents.
 */
 
-import { PrivilegeLogEntry, ProductionBatch } from '../models/productions.models';
+import { PrivilegeLogEntry, ProductionBatch } from '@models/productions.models';
 
 // Production Batches
 export const MOCK_PRODUCTION_BATCHES: readonly ProductionBatch[] = [

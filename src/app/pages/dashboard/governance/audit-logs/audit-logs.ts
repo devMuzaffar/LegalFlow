@@ -7,18 +7,18 @@
 */
 
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { MessageService } from 'primeng/api';
-import { ButtonDirective } from 'primeng/button';
-import { Toast } from 'primeng/toast';
-import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
-import { downloadTextFile } from '@app/pages/dashboard/discovery/utils/download';
-import { AuditChainBanner, AuditFilters, AuditLogTable } from './components';
+import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
 import {
     AuditAction,
     AuditActorRole,
     ChainVerification,
-} from './models/audit.models';
-import { AuditStore } from '@app/stores/audit-store';
+} from '@models/audit.models';
+import { AuditStore } from '@stores/dashboard/audit-store';
+import { downloadTextFile } from '@utils/download';
+import { MessageService } from 'primeng/api';
+import { ButtonDirective } from 'primeng/button';
+import { Toast } from 'primeng/toast';
+import { AuditChainBanner, AuditFilters, AuditLogTable } from './components';
 import { actionLabel } from './utils/audit-label.util';
 
 @Component({

@@ -6,24 +6,24 @@
    offers a tamper simulation that leaves the stored hash untouched.
 */
 
-import { Injectable, computed, signal } from '@angular/core';
-import { buildSeedAuditEvents } from '../pages/dashboard/governance/audit-logs/data/mock-audit-chain.data';
+import { computed, Injectable, signal } from '@angular/core';
+import { buildSeedAuditEvents } from '@data/mock-audit-chain.data';
 import {
     AuditAction,
     AuditActorRole,
     AuditEvent,
     ChainVerification,
-} from '../pages/dashboard/governance/audit-logs/models/audit.models';
-import { GENESIS_HASH, chainPayload, computeEventHash } from '../pages/dashboard/governance/audit-logs/utils/crypto-hash.util';
+} from '@models/audit.models';
+import { chainPayload, computeEventHash, GENESIS_HASH } from '@utils/crypto-hash.util';
 
 @Injectable({ providedIn: 'root' })
 export class AuditStore {
     // Vars
-    private readonly seeds = buildSeedAuditEvents();
-    private readonly _events = signal<AuditEvent[]>(this.newestFirst(this.seeds));
-    private readonly _actorRole = signal<AuditActorRole>('Lead Reviewer');
-    private sequence = this.seeds.length;
-    private queue: Promise<void> = Promise.resolve();
+    readonly seeds = buildSeedAuditEvents();
+    readonly _events = signal<AuditEvent[]>(this.newestFirst(this.seeds));
+    readonly _actorRole = signal<AuditActorRole>('Lead Reviewer');
+    sequence = this.seeds.length;
+    queue: Promise<void> = Promise.resolve();
 
     // Read
     /** Newest first, which is the order every feed renders. */
@@ -131,16 +131,16 @@ export class AuditStore {
     }
 
     // Helpers
-    private newestFirst(events: readonly AuditEvent[]): AuditEvent[] {
+    newestFirst(events: readonly AuditEvent[]): AuditEvent[] {
         return [...events].reverse();
     }
 
-    private scheduleSeal(): void {
+    scheduleSeal(): void {
         this.queue = this.queue.then(() => this.sealPending()).catch(() => undefined);
     }
 
     /** Seals unhashed events onto the tail of the existing chain. */
-    private async sealPending(): Promise<void> {
+    async sealPending(): Promise<void> {
         const chronological = this.chronological();
 
         if (!chronological.some((event) => !event.hash)) {

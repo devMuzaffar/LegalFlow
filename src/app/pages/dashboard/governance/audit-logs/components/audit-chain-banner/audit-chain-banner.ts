@@ -7,9 +7,9 @@
 */
 
 import { ChangeDetectionStrategy, Component, computed, input } from '@angular/core';
+import { AppCard } from '@components/dashboard/app-card/app-card';
+import { ChainStatus } from '@models/audit.models';
 import { Tag } from 'primeng/tag';
-import { AppCard } from '@app/pages/dashboard/components/app-card/app-card';
-import { ChainStatus } from '../../models/audit.models';
 
 @Component({
     selector: 'app-audit-chain-banner',

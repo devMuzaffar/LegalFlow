@@ -6,7 +6,7 @@
    to the first finding that claims a character range.
 */
 
-import { MockAIFinding, TextSegment } from '../models/review.models';
+import { MockAIFinding, TextSegment } from '@models/review.models';
 
 // Helpers
 /** Deterministic 64-char hex digest for mock checksums. */

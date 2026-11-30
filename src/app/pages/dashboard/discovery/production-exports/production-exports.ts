@@ -6,11 +6,11 @@
 */
 
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
+import { ProductionsStore } from '@stores/dashboard/productions-store';
 import { Tag } from 'primeng/tag';
-import { DashboardPageHeader } from '@app/pages/dashboard/components/dashboard-page-header/dashboard-page-header';
 import { DiscoveryStatCard } from '../components/discovery-stat-card/discovery-stat-card';
 import { PrivilegeLogTable, ProductionBatchesTable } from './components';
-import { ProductionsStore } from '@app/stores/productions-store';
 
 @Component({
     selector: 'app-production-exports',

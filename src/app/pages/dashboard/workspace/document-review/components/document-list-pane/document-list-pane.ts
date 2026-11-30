@@ -8,11 +8,11 @@
 import { DatePipe } from '@angular/common';
 import { Component, computed, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { ReviewDocument } from '@models/review.models';
 import { ButtonDirective } from 'primeng/button';
 import { Paginator, PaginatorState } from 'primeng/paginator';
 import { Select } from 'primeng/select';
 import { Tag } from 'primeng/tag';
-import { ReviewDocument } from '../../models/review.models';
 
 @Component({
     selector: 'app-document-list-pane',

@@ -5,7 +5,7 @@
    by the chain filters and the write-once event table.
 */
 
-import { AuditAction, AuditActorRole } from '../models/audit.models';
+import { AuditAction, AuditActorRole } from '@models/audit.models';
 
 // Constants
 export const ACTION_LABEL: Record<AuditAction, string> = {

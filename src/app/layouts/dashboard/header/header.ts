@@ -7,12 +7,12 @@
 
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { MATTERS } from '@pages/dashboard/workspace/overview/data/matters';
+import { ReviewStore } from '@stores/dashboard/review-store';
 import { Sidebar } from '@primeicons/angular/sidebar';
 import { ButtonModule } from 'primeng/button';
 import { Select } from 'primeng/select';
 import { SidebarModule } from 'primeng/sidebar';
-import { MATTERS } from '@app/pages/dashboard/workspace/overview/data/matters';
-import { ReviewStore } from '@app/stores/review-store';
 
 @Component({
   selector: 'app-header',
