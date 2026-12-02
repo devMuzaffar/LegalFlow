@@ -1,5 +1,8 @@
-/* 
-   Main Auth Guard Method for Dashboard
+/*
+   Auth Guard
+
+   Route guards enforcing authenticated sessions for dashboard routes and
+   redirecting signed-in users away from auth pages.
 */
 
 import { inject } from '@angular/core';
@@ -10,7 +13,7 @@ export const authGuard: CanActivateFn = () => {
     const auth = inject(AuthStore);
     const router = inject(Router);
 
-    return auth.isAuthenticated() ? true : router.createUrlTree(['/login']);
+    return auth.isAuthenticated() ? true : router.createUrlTree(['/auth/login']);
 };
 
 export const guestGuard: CanActivateFn = () => {

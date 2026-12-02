@@ -1,26 +1,30 @@
-/* 
-    RBAC Permission directive for components(buttons, table, etc)
-*/
+/*
+   Has Permission Directive
 
+   Structural directive that shows or hides host templates based on the active
+   role's read or write access for a feature (e.g. `*hasPermission="'vault'"`
+   or `*hasPermission="'review:write'"`).
+*/
 
 import { Directive, TemplateRef, ViewContainerRef, effect, inject, input } from '@angular/core';
 import { AuthStore } from '../auth/auth.store';
-import { Permission } from '../auth/rbac.config';
+import { PermissionRequirement } from '../auth/rbac.config';
 
 @Directive({
     selector: '[hasPermission]',
 })
 export class HasPermissionDirective {
+    // Vars
     private readonly auth = inject(AuthStore);
     private readonly tpl = inject(TemplateRef<unknown>);
     private readonly vcr = inject(ViewContainerRef);
     private hasView = false;
 
-    readonly permission = input.required<Permission>({ alias: 'hasPermission' });
+    readonly requirement = input.required<PermissionRequirement>({ alias: 'hasPermission' });
 
     constructor() {
         effect(() => {
-            const allowed = this.auth.can(this.permission());
+            const allowed = this.auth.can(this.requirement());
 
             if (allowed && !this.hasView) {
                 this.vcr.createEmbeddedView(this.tpl);

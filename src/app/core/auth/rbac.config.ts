@@ -1,51 +1,32 @@
-/* 
-   Main RBAC File
+/*
+   RBAC Config
 
-   Add / Remove Role
-   Add / Remove Role's Permissions
-   Add / Remove Role's Name
+   Role-by-feature access matrix. Each role maps every dashboard feature to
+   none, read or write access.
 */
 
-// Roles
+// Types
 export type Role = 'MATTER_ADMIN' | 'LEAD_REVIEWER' | 'COMPLIANCE_AUDITOR';
+export type Feature = 'matters' | 'review' | 'processing' | 'productions' | 'audit' | 'vault';
+export type Access = 'none' | 'read' | 'write';
+export type RequiredAccess = Exclude<Access, 'none'>;
+export type PermissionRequirement = Feature | `${Feature}:${RequiredAccess}`;
 
-// Permissions
-export type Permission =
-    | 'doc:code'
-    | 'doc:reverse_ai'
-    | 'hold:remind'
-    | 'hold:release'
-    | 'production:create'
-    | 'audit:verify'
-    | 'vault:read'
-    | 'vault:write';
-
-// Role Names
+// Constants
 export const ROLE_LABELS: Record<Role, string> = {
     MATTER_ADMIN: 'Matter Admin',
     LEAD_REVIEWER: 'Lead Reviewer',
     COMPLIANCE_AUDITOR: 'Compliance Auditor',
 };
 
-// Role's Permissions
-export const ROLE_PERMISSIONS: Record<Role, readonly Permission[]> = {
-    MATTER_ADMIN: [
-        'doc:code',
-        'doc:reverse_ai',
-        'hold:remind',
-        'hold:release',
-        'production:create',
-        'audit:verify',
-        'vault:read',
-        'vault:write',
-    ],
-    LEAD_REVIEWER: [
-        'doc:code',
-        'doc:reverse_ai',
-        'hold:remind',
-        'production:create',
-        'audit:verify',
-        'vault:read',
-    ],
-    COMPLIANCE_AUDITOR: ['audit:verify'],
+export const ROLE_ACCESS: Record<Role, Record<Feature, Access>> = {
+    MATTER_ADMIN:       { matters: 'write', review: 'write', processing: 'write', productions: 'write', audit: 'write', vault: 'write' },
+    LEAD_REVIEWER:      { matters: 'read',  review: 'write', processing: 'read',  productions: 'write', audit: 'read',  vault: 'read'  },
+    COMPLIANCE_AUDITOR: { matters: 'read',  review: 'read',  processing: 'read',  productions: 'read',  audit: 'read',  vault: 'none'  },
 };
+
+// Helpers
+export function parseRequirement(req: PermissionRequirement): { feature: Feature; level: RequiredAccess } {
+    const [feature, level] = req.split(':') as [Feature, RequiredAccess | undefined];
+    return { feature, level: level ?? 'read' };
+}
