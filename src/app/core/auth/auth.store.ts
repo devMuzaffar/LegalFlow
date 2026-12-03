@@ -5,6 +5,7 @@
    checks backed by sessionStorage.
 */
 
+// Imports
 import { Injectable, computed, signal } from '@angular/core';
 import {
     Access,
@@ -17,9 +18,10 @@ import {
 } from './rbac.config';
 
 // Constants
-const STORAGE_KEY = 'lexio_role';
+const STORAGE_KEY = 'legal_flow_role';
 
 @Injectable({ providedIn: 'root' })
+
 export class AuthStore {
     // Vars
     private readonly _role = signal<Role | null>(this.readStoredRole());
@@ -29,22 +31,18 @@ export class AuthStore {
     readonly isAuthenticated = computed(() => this._role() !== null);
 
     // Mutations
-    login(role: Role): void {
+    login(role: Role) {
         this._role.set(role);
-        if (typeof sessionStorage !== 'undefined') {
-            sessionStorage.setItem(STORAGE_KEY, role);
-        }
+        sessionStorage.setItem(STORAGE_KEY, role);
     }
 
-    switchRole(role: Role): void {
+    switchRole(role: Role) {
         this.login(role);
     }
 
-    logout(): void {
+    logout() {
         this._role.set(null);
-        if (typeof sessionStorage !== 'undefined') {
-            sessionStorage.removeItem(STORAGE_KEY);
-        }
+        sessionStorage.removeItem(STORAGE_KEY);
     }
 
     // Checks
@@ -69,12 +67,8 @@ export class AuthStore {
         return this.can(feature, 'write');
     }
 
-    // Helpers
+    // Read the current role from Storage if its does not exist
     private readStoredRole(): Role | null {
-        if (typeof sessionStorage === 'undefined') {
-            return null;
-        }
-
         const saved = sessionStorage.getItem(STORAGE_KEY);
         return saved && saved in ROLE_ACCESS ? (saved as Role) : null;
     }

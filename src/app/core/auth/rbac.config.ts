@@ -3,6 +3,11 @@
 
    Role-by-feature access matrix. Each role maps every dashboard feature to
    none, read or write access.
+
+   Access Types:
+   Read - READ Only
+   Write - CREATE + READ + UPDATE + DELETE
+   none - None
 */
 
 // Types
@@ -20,9 +25,30 @@ export const ROLE_LABELS: Record<Role, string> = {
 };
 
 export const ROLE_ACCESS: Record<Role, Record<Feature, Access>> = {
-    MATTER_ADMIN:       { matters: 'write', review: 'write', processing: 'write', productions: 'write', audit: 'write', vault: 'write' },
-    LEAD_REVIEWER:      { matters: 'read',  review: 'write', processing: 'read',  productions: 'write', audit: 'read',  vault: 'read'  },
-    COMPLIANCE_AUDITOR: { matters: 'read',  review: 'read',  processing: 'read',  productions: 'read',  audit: 'read',  vault: 'none'  },
+    MATTER_ADMIN: {
+        matters: 'write',
+        review: 'write',
+        processing: 'write',
+        productions: 'write',
+        audit: 'write',
+        vault: 'write'
+    },
+    LEAD_REVIEWER: {
+        matters: 'read',
+        review: 'write',
+        processing: 'read',
+        productions: 'write',
+        audit: 'read',
+        vault: 'read'
+    },
+    COMPLIANCE_AUDITOR: {
+        matters: 'read',
+        review: 'read',
+        processing: 'read',
+        productions: 'read',
+        audit: 'read',
+        vault: 'none'
+    },
 };
 
 // Helpers
