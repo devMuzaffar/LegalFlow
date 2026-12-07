@@ -32,16 +32,16 @@ export class AuthStore {
     readonly isAuthenticated = computed(() => this._role() !== null);
 
     // Mutations
-    private login(role: Role) {
+    login(role: Role): void {
         this._role.set(role);
         sessionStorage.setItem(STORAGE_KEY, role);
     }
 
-    private switchRole(role: Role) {
+    switchRole(role: Role): void {
         this.login(role);
     }
 
-    private logout() {
+    logout(): void {
         this._role.set(null);
         sessionStorage.removeItem(STORAGE_KEY);
     }

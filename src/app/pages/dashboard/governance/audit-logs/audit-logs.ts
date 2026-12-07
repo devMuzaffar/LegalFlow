@@ -17,15 +17,13 @@ import { AuditStore } from '@stores/dashboard/audit-store';
 import { downloadTextFile } from '@utils/download';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
-import { Toast } from 'primeng/toast';
 import { AuditChainBanner, AuditFilters, AuditLogTable } from './components';
 import { actionLabel } from './utils/audit-label.util';
 
 @Component({
     selector: 'app-audit-logs',
-    imports: [ButtonDirective, Toast, DashboardPageHeader, AuditChainBanner, AuditFilters, AuditLogTable],
+    imports: [ButtonDirective, DashboardPageHeader, AuditChainBanner, AuditFilters, AuditLogTable],
     templateUrl: './audit-logs.html',
-    providers: [MessageService],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class AuditLogs {

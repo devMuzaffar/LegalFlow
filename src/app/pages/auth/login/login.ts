@@ -9,9 +9,12 @@
 import { Component, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
+import { AuthStore } from '@app/core/auth/auth.store';
+import { ROLE_LABELS, Role } from '@app/core/auth/rbac.config';
 import { AuthPageHeader } from '@components/auth/auth-page-header';
 import { Eye } from '@primeicons/angular/eye';
 import { EyeSlash } from '@primeicons/angular/eye-slash';
+import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
 import { IconField } from 'primeng/iconfield';
 import { InputIcon } from 'primeng/inputicon';
@@ -21,7 +24,7 @@ import { Message } from 'primeng/message';
 
 // Types
 export interface DemoRole {
-  id: string;
+  id: Role;
   label: string;
   description: string;
 }
@@ -47,6 +50,8 @@ type LoginField = 'email' | 'password';
 export class Login {
   // Vars
   readonly router = inject(Router);
+  readonly auth = inject(AuthStore);
+  readonly toast = inject(MessageService);
 
   readonly loginForm = new FormGroup({
     email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
@@ -60,11 +65,11 @@ export class Login {
   protected readonly formSubmitted = signal(false);
 
   readonly demoRoles: readonly DemoRole[] = [
-    { id: 'matter-admin', label: 'Matter Admin', description: 'Full workspace access' },
-    { id: 'lead-reviewer', label: 'Lead Reviewer', description: 'Document review and coding' },
+    { id: 'MATTER_ADMIN', label: ROLE_LABELS.MATTER_ADMIN, description: 'Full workspace access' },
+    { id: 'LEAD_REVIEWER', label: ROLE_LABELS.LEAD_REVIEWER, description: 'Document review and coding' },
     {
-      id: 'compliance-auditor',
-      label: 'Compliance Auditor',
+      id: 'COMPLIANCE_AUDITOR',
+      label: ROLE_LABELS.COMPLIANCE_AUDITOR,
       description: 'Read-only access and audit verification',
     },
   ];
@@ -91,17 +96,23 @@ export class Login {
   }
 
   // Handlers
-  onSubmit() {
+  onSubmit(): void {
     this.formSubmitted.set(true);
 
     if (this.loginForm.valid) {
-      alert('Your Successful form');
+      this.toast.add({
+        severity: 'success',
+        summary: 'Login Success',
+        detail: `You have successfully logged in`,
+      });
+      this.auth.login('LEAD_REVIEWER');
       void this.router.navigate(['/overview']);
     }
   }
 
   /** Signs in as the selected demo role, then enters the dashboard. */
-  onDemoLogin(_roleId: string) {
-    this.router.navigate(['/overview']);
+  onDemoLogin(role: Role): void {
+    this.auth.login(role);
+    void this.router.navigate(['/overview']);
   }
 }

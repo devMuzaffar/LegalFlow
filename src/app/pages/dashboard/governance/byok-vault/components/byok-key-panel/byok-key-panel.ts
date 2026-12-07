@@ -14,7 +14,6 @@ import { ButtonDirective } from 'primeng/button';
 import { Password } from 'primeng/password';
 import { Select } from 'primeng/select';
 import { Tag } from 'primeng/tag';
-import { Toast } from 'primeng/toast';
 import { Tooltip } from 'primeng/tooltip';
 import { ByokProvider } from '../../models/byok.models';
 import { ByokVaultStore } from '../../store/byok-vault-store';
@@ -34,10 +33,9 @@ const PROVIDER_LABEL: Record<ByokProvider, string> = {
 
 @Component({
     selector: 'app-byok-key-panel',
-    imports: [FormsModule, AppCard, ButtonDirective, Password, Select, Tag, Toast, Tooltip],
+    imports: [FormsModule, AppCard, ButtonDirective, Password, Select, Tag, Tooltip],
     templateUrl: './byok-key-panel.html',
     host: { class: 'block h-full' },
-    providers: [MessageService],
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ByokKeyPanel {
