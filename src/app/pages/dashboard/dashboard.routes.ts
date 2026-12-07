@@ -2,6 +2,7 @@
    Dashboard Routes
 */
 
+// Imports
 import { Routes } from '@angular/router';
 
 // Dashboard routes (mounted under DashboardLayout)

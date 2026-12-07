@@ -1,19 +1,20 @@
 /*
    Auth Store
 
-   Root-level signal store for the active RBAC role and feature-level access
+   Root-level signal store for the active RBAC role and route-level access
    checks backed by sessionStorage.
+
 */
 
 // Imports
 import { Injectable, computed, signal } from '@angular/core';
 import {
     Access,
-    Feature,
     PermissionRequirement,
     ROLE_ACCESS,
     RequiredAccess,
     Role,
+    Routes,
     parseRequirement,
 } from './rbac.config';
 
@@ -27,49 +28,52 @@ export class AuthStore {
     private readonly _role = signal<Role | null>(this.readStoredRole());
 
     // Read
-    readonly role = this._role.asReadonly();
+    readonly currentRole = this._role.asReadonly();
     readonly isAuthenticated = computed(() => this._role() !== null);
 
     // Mutations
-    login(role: Role) {
+    private login(role: Role) {
         this._role.set(role);
         sessionStorage.setItem(STORAGE_KEY, role);
     }
 
-    switchRole(role: Role) {
+    private switchRole(role: Role) {
         this.login(role);
     }
 
-    logout() {
+    private logout() {
         this._role.set(null);
         sessionStorage.removeItem(STORAGE_KEY);
     }
 
     // Checks
-    access(feature: Feature): Access {
-        const current = this._role();
-        return current ? ROLE_ACCESS[current][feature] : 'none';
-    }
-
-    can(requirement: PermissionRequirement, level?: RequiredAccess): boolean {
-        const parsed = parseRequirement(requirement);
-        const required = level ?? parsed.level;
-        const current = this.access(parsed.feature);
-
-        return required === 'write' ? current === 'write' : current !== 'none';
-    }
-
-    canRead(feature: Feature): boolean {
-        return this.can(feature, 'read');
-    }
-
-    canWrite(feature: Feature): boolean {
-        return this.can(feature, 'write');
-    }
 
     // Read the current role from Storage if its does not exist
     private readStoredRole(): Role | null {
         const saved = sessionStorage.getItem(STORAGE_KEY);
         return saved && saved in ROLE_ACCESS ? (saved as Role) : null;
     }
+
+    // Returns Access Type String based on Role Name and Page
+    access(route: Routes): Access {
+        const current = this._role();
+        return current ? ROLE_ACCESS[current][route] : 'none';
+    }
+
+    can(requirement: PermissionRequirement, level?: RequiredAccess): boolean {
+        const parsed = parseRequirement(requirement);
+        const required = level ?? parsed.level;
+        const current = this.access(parsed.route);
+
+        return required === 'write' ? current === 'write' : current !== 'none';
+    }
+
+    canRead(route: Routes): boolean {
+        return this.can(route, 'read');
+    }
+
+    canWrite(route: Routes): boolean {
+        return this.can(route, 'write');
+    }
+
 }

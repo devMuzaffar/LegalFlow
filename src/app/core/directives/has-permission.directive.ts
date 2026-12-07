@@ -2,8 +2,10 @@
    Has Permission Directive
 
    Structural directive that shows or hides host templates based on the active
-   role's read or write access for a feature (e.g. `*hasPermission="'vault'"`
+   role's read or write access for a route (e.g. `*hasPermission="'vault'"`
    or `*hasPermission="'review:write'"`).
+
+   Use this on Feature Buttons of Pages
 */
 
 import { Directive, TemplateRef, ViewContainerRef, effect, inject, input } from '@angular/core';
@@ -20,6 +22,7 @@ export class HasPermissionDirective {
     private readonly vcr = inject(ViewContainerRef);
     private hasView = false;
 
+    // Input
     readonly requirement = input.required<PermissionRequirement>({ alias: 'hasPermission' });
 
     constructor() {

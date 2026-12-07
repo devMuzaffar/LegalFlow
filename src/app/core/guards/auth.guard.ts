@@ -5,10 +5,12 @@
    redirecting signed-in users away from auth pages.
 */
 
+// Imports
 import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { AuthStore } from '../auth/auth.store';
 
+// For Dashboard Pages
 export const authGuard: CanActivateFn = () => {
     const auth = inject(AuthStore);
     const router = inject(Router);
@@ -16,6 +18,7 @@ export const authGuard: CanActivateFn = () => {
     return auth.isAuthenticated() ? true : router.createUrlTree(['/auth/login']);
 };
 
+// For Guest Role of Dashboard
 export const guestGuard: CanActivateFn = () => {
     const auth = inject(AuthStore);
     const router = inject(Router);

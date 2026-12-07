@@ -2,12 +2,14 @@
    App Config
 */
 
+import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
 import { provideRouter } from '@angular/router';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
+import { mockAuthInterceptor } from './core/interceptors/mock-auth.interceptor';
 
 const LegalFlowPreset = definePreset(Aura, {
   components: {
@@ -27,6 +29,7 @@ const LegalFlowPreset = definePreset(Aura, {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    provideHttpClient(withInterceptors([mockAuthInterceptor])),
     provideRouter(routes),
     providePrimeNG({
       theme: {

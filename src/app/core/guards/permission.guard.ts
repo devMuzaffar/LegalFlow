@@ -12,20 +12,24 @@ import { AuthStore } from '../auth/auth.store';
 import { PermissionRequirement, parseRequirement } from '../auth/rbac.config';
 
 export const permissionGuard: CanActivateFn = (route) => {
+    // Vars
     const auth = inject(AuthStore);
     const router = inject(Router);
     const toast = inject(MessageService);
 
     const required = route.data['permission'] as PermissionRequirement | undefined;
+
+    // Route is not public OR User is authenticated -> Let user In
     if (!required || auth.can(required)) {
         return true;
     }
 
-    const { feature, level } = parseRequirement(required);
+    const { route: routeKey, level } = parseRequirement(required);
+
     toast.add({
         severity: 'warn',
         summary: 'Access Restricted',
-        detail: `Current role lacks ${level} access to "${feature}".`,
+        detail: `Current role lacks ${level} access to "${routeKey}".`,
     });
 
     return router.createUrlTree(['/overview']);

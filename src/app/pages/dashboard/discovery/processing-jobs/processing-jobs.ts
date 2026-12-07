@@ -8,7 +8,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
 import { Tag } from 'primeng/tag';
-import { DiscoveryStatCard } from '../components/discovery-stat-card/discovery-stat-card';
+import { DiscoveryStatCard } from '../_components/discovery-stat-card/discovery-stat-card';
 import { ProcessingJobsTable } from './components';
 import { ProcessingStore } from './store/processing-store';
 
