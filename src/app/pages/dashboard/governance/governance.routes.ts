@@ -8,10 +8,12 @@ import { Routes } from '@angular/router';
 export const governanceRoutes: Routes = [
     {
         path: 'audit-logs',
+        data: { permission: 'audit.read' },
         loadComponent: () => import('./audit-logs/audit-logs').then((m) => m.AuditLogs),
     },
     {
         path: 'byok-vault',
+        data: { permission: 'vault.read' },
         loadComponent: () => import('./byok-vault/byok-vault').then((m) => m.ByokVault),
     },
     {

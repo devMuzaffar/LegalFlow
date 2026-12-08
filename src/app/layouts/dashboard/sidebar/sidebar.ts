@@ -6,11 +6,11 @@
 */
 
 import { Component, computed, inject } from '@angular/core';
-import { Router, RouterLink, RouterLinkActive } from '@angular/router';
-import { AuditActorRole } from '@models/audit.models';
+import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthStore } from '@app/core/auth/auth.store';
+import { ROLE_LABELS, Role } from '@app/core/auth/rbac.config';
 import { ChevronDown } from '@primeicons/angular/chevron-down';
 import { PIcon } from '@primeicons/angular/p-icon';
-import { AuditStore } from '@stores/dashboard/audit-store';
 import { MenuItem } from 'primeng/api';
 import { AvatarModule } from 'primeng/avatar';
 import { Menu } from 'primeng/menu';
@@ -18,7 +18,7 @@ import { SidebarModule } from 'primeng/sidebar';
 import { NAV_GROUPS } from '../menu-list';
 
 // Constants
-const ROLES: readonly AuditActorRole[] = ['Matter Admin', 'Lead Reviewer', 'Compliance Auditor'];
+const ROLES: readonly Role[] = ['MATTER_ADMIN', 'LEAD_REVIEWER', 'COMPLIANCE_AUDITOR'];
 
 @Component({
   selector: 'app-sidebar',
@@ -32,30 +32,52 @@ const ROLES: readonly AuditActorRole[] = ['Matter Admin', 'Lead Reviewer', 'Comp
 })
 export class DashboardSidebar {
   // Vars
-  readonly audit = inject(AuditStore);
-  readonly router = inject(Router);
-  protected readonly navGroups = NAV_GROUPS;
-  readonly activeRole = this.audit.actorRole;
+  readonly auth = inject(AuthStore);
 
   // Derived
+  readonly activeRole = computed(() => {
+    const role = this.auth.currentRole();
+
+    return role ? ROLE_LABELS[role] : 'Signed out';
+  });
+
+  readonly navGroups = computed(() =>
+    NAV_GROUPS.map((group) => ({
+      ...group,
+      items: group.items.filter(
+        (item) =>
+          item.permission === 'authenticated' || this.auth.can(item.permission),
+      ),
+    })).filter((group) => group.items.length > 0),
+  );
+
   readonly userMenuItems = computed<MenuItem[]>(() => {
-    const current = this.activeRole();
+    const current = this.auth.currentRole();
 
     return [
       {
         label: 'Switch Role',
         items: ROLES.map((role) => ({
-          label: role,
+          label: ROLE_LABELS[role],
           icon: current === role ? 'pi pi-check' : 'pi pi-user',
-          command: () => this.audit.setActorRole(role),
+          command: () => this.onSwitchRole(role),
         })),
       },
       { separator: true },
       {
         label: 'Sign out',
         icon: 'pi pi-sign-out',
-        command: () => void this.router.navigate(['/auth/login']),
+        command: () => this.onLogout(),
       },
     ];
   });
+
+  // Handlers
+  onSwitchRole(role: Role): void {
+    this.auth.switchRole(role);
+  }
+
+  onLogout(): void {
+    this.auth.logout();
+  }
 }

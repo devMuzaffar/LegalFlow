@@ -78,6 +78,7 @@
           <div class="inline-flex flex-wrap items-center justify-end gap-1">
             <button
               pButton
+              *hasPermission="'matters.write'"
               type="button"
               [text]="true"
               severity="secondary"
@@ -89,6 +90,7 @@
 
             <button
               pButton
+              *hasPermission="'matters.write'"
               type="button"
               [text]="true"
               [severity]="c.holdActive ? 'warn' : 'info'"

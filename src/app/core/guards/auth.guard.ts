@@ -14,11 +14,10 @@ import { AuthStore } from '../auth/auth.store';
 export const authGuard: CanActivateFn = () => {
     const auth = inject(AuthStore);
     const router = inject(Router);
-
     return auth.isAuthenticated() ? true : router.createUrlTree(['/auth/login']);
 };
 
-// For Guest Role of Dashboard
+// For Auth Pages if User is already Logged in
 export const guestGuard: CanActivateFn = () => {
     const auth = inject(AuthStore);
     const router = inject(Router);

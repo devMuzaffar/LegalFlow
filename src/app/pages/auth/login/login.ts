@@ -63,6 +63,7 @@ export class Login {
 
   protected isPasswordMasked = true;
   protected readonly formSubmitted = signal(false);
+  protected readonly isSubmitting = signal(false);
 
   readonly demoRoles: readonly DemoRole[] = [
     { id: 'MATTER_ADMIN', label: ROLE_LABELS.MATTER_ADMIN, description: 'Full workspace access' },
@@ -100,19 +101,39 @@ export class Login {
     this.formSubmitted.set(true);
 
     if (this.loginForm.valid) {
-      this.toast.add({
-        severity: 'success',
-        summary: 'Login Success',
-        detail: `You have successfully logged in`,
+      this.isSubmitting.set(true);
+      const { email, password } = this.loginForm.getRawValue();
+
+      this.auth.login(email, password).subscribe({
+        next: (response) => {
+          this.toast.add({
+            severity: 'success',
+            summary: 'Login Success',
+            detail: response.message,
+          });
+          this.isSubmitting.set(false);
+          void this.router.navigate(['/overview']);
+        },
+        error: () => {
+          this.isSubmitting.set(false);
+          this.toast.add({
+            severity: 'error',
+            summary: 'Login Failed',
+            detail: 'Invalid email or password.',
+          });
+        },
       });
-      this.auth.login('LEAD_REVIEWER');
-      void this.router.navigate(['/overview']);
     }
   }
 
   /** Signs in as the selected demo role, then enters the dashboard. */
   onDemoLogin(role: Role): void {
-    this.auth.login(role);
+    this.auth.switchRole(role);
+    this.toast.add({
+      severity: 'success',
+      summary: 'Demo Login Success',
+      detail: `Signed in as ${ROLE_LABELS[role]}.`,
+    });
     void this.router.navigate(['/overview']);
   }
 }

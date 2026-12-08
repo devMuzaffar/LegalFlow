@@ -6,7 +6,9 @@
    offers a tamper simulation that leaves the stored hash untouched.
 */
 
-import { computed, Injectable, signal } from '@angular/core';
+import { computed, Injectable, signal, inject } from '@angular/core';
+import { AuthStore } from '@app/core/auth/auth.store';
+import { Role } from '@app/core/auth/rbac.config';
 import { buildSeedAuditEvents } from '@data/mock-audit-chain.data';
 import {
     AuditAction,
@@ -19,16 +21,16 @@ import { chainPayload, computeEventHash, GENESIS_HASH } from '@utils/crypto-hash
 @Injectable({ providedIn: 'root' })
 export class AuditStore {
     // Vars
+    private readonly auth = inject(AuthStore);
     readonly seeds = buildSeedAuditEvents();
     readonly _events = signal<AuditEvent[]>(this.newestFirst(this.seeds));
-    readonly _actorRole = signal<AuditActorRole>('Lead Reviewer');
     sequence = this.seeds.length;
     queue: Promise<void> = Promise.resolve();
 
     // Read
     /** Newest first, which is the order every feed renders. */
     readonly events = this._events.asReadonly();
-    readonly actorRole = this._actorRole.asReadonly();
+    readonly actorRole = computed(() => this.toAuditRole(this.auth.currentRole()));
 
     readonly eventCount = computed(() => this._events().length);
 
@@ -39,11 +41,15 @@ export class AuditStore {
     }
 
     // Mutations
+    setActorRole(role: AuditActorRole): void {
+        this.auth.switchRole(this.toAuthRole(role));
+    }
+
     append(action: AuditAction, docId: string, detail: string): void {
         const event: AuditEvent = {
             id: `EVT-${String(++this.sequence).padStart(4, '0')}`,
             timestamp: new Date().toISOString(),
-            actorRole: this._actorRole(),
+            actorRole: this.actorRole(),
             action,
             docId,
             detail,
@@ -53,10 +59,6 @@ export class AuditStore {
 
         this._events.update((events) => [event, ...events]);
         this.scheduleSeal();
-    }
-
-    setActorRole(role: AuditActorRole): void {
-        this._actorRole.set(role);
     }
 
     /** Alters one detail string in place, leaving the stored hash stale. */
@@ -131,6 +133,30 @@ export class AuditStore {
     }
 
     // Helpers
+    private toAuthRole(role: AuditActorRole): Role {
+        switch (role) {
+            case 'Matter Admin':
+                return 'MATTER_ADMIN';
+            case 'Compliance Auditor':
+                return 'COMPLIANCE_AUDITOR';
+            case 'Lead Reviewer':
+            default:
+                return 'LEAD_REVIEWER';
+        }
+    }
+
+    private toAuditRole(role: Role | null): AuditActorRole {
+        switch (role) {
+            case 'MATTER_ADMIN':
+                return 'Matter Admin';
+            case 'COMPLIANCE_AUDITOR':
+                return 'Compliance Auditor';
+            case 'LEAD_REVIEWER':
+            default:
+                return 'Lead Reviewer';
+        }
+    }
+
     newestFirst(events: readonly AuditEvent[]): AuditEvent[] {
         return [...events].reverse();
     }

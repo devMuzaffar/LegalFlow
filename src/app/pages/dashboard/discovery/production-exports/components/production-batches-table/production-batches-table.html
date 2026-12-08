@@ -68,6 +68,7 @@
           <div class="inline-flex items-center justify-end">
             <button
               pButton
+              *hasPermission="'productions.write'"
               type="button"
               [text]="true"
               severity="secondary"
@@ -130,6 +131,7 @@
 
       <button
         pButton
+        *hasPermission="'productions.write'"
         type="button"
         [disabled]="batch.status === 'DRAFT'"
         (click)="onExportManifest(batch.id)"

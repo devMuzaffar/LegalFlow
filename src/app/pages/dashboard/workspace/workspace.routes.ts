@@ -12,10 +12,12 @@ export const workspaceRoutes: Routes = [
     },
     {
         path: 'matters',
+        data: { permission: 'matters.read' },
         loadComponent: () => import('./matters/matters').then((m) => m.Matters),
     },
     {
         path: 'document-review',
+        data: { permission: 'review.read' },
         loadComponent: () =>
             import('./document-review/document-review').then((m) => m.DocumentReview),
     },

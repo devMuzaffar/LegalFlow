@@ -5,18 +5,32 @@
     subtitle="Cryptographically hash-chained record of all review, legal hold and governance events."
   >
     <div class="flex flex-wrap items-center justify-end gap-2">
-      <button pButton type="button" (click)="onVerify()">
+      <button pButton *hasPermission="'audit.read'" type="button" (click)="onVerify()">
         <i class="pi pi-check-circle text-xs"></i>
         Verify Chain Integrity
       </button>
 
-      <button pButton type="button" [outlined]="true" severity="danger" (click)="onTamper()">
+      <button
+        pButton
+        *hasPermission="'audit.write'"
+        type="button"
+        [outlined]="true"
+        severity="danger"
+        (click)="onTamper()"
+      >
         <i class="pi pi-pencil text-xs"></i>
         Simulate Tamper
       </button>
 
       @if (status() === 'BROKEN') {
-        <button pButton type="button" [outlined]="true" severity="secondary" (click)="onReset()">
+        <button
+          pButton
+          *hasPermission="'audit.write'"
+          type="button"
+          [outlined]="true"
+          severity="secondary"
+          (click)="onReset()"
+        >
           <i class="pi pi-replay text-xs"></i>
           Reset Chain
         </button>

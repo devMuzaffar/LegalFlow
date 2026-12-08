@@ -42,13 +42,20 @@
 
       <!-- Actions -->
       <div class="flex flex-wrap items-center gap-2">
-        <button pButton type="button" [disabled]="isDemo() || busy()" (click)="onSave()">
+        <button
+          pButton
+          *hasPermission="'vault.write'"
+          type="button"
+          [disabled]="isDemo() || busy()"
+          (click)="onSave()"
+        >
           <i class="pi pi-lock text-xs"></i>
           Encrypt &amp; Save to Vault
         </button>
 
         <button
           pButton
+          *hasPermission="'vault.write'"
           type="button"
           [outlined]="true"
           severity="danger"

@@ -1,16 +1,28 @@
 <div>
   <!-- Header -->
-  <auth-page-header title="Welcome back" subtitle="Please enter your details to sign in to your account." />
+  <auth-page-header
+    title="Welcome back"
+    subtitle="Please enter your details to sign in to your account."
+  />
 
   <!-- Login Form -->
   <form (ngSubmit)="onSubmit()" [formGroup]="loginForm" class="flex flex-col gap-5">
     <!-- Email Field -->
     <div class="flex flex-col gap-2">
       <label for="email" class="text-surface-900 text-sm font-medium">Email address</label>
-      <input id="email" type="email" pInputText formControlName="email" placeholder="name@company.com" class="w-full"
-        [invalid]="isInvalid('email')" />
+      <input
+        id="email"
+        type="email"
+        pInputText
+        formControlName="email"
+        placeholder="name@company.com"
+        class="w-full"
+        [invalid]="isInvalid('email')"
+      />
       @if (isInvalid('email')) {
-      <p-message severity="error" size="small" variant="simple">{{ fieldError('email') }}</p-message>
+        <p-message severity="error" size="small" variant="simple">{{
+          fieldError('email')
+        }}</p-message>
       }
     </div>
 
@@ -18,20 +30,29 @@
     <div class="flex flex-col gap-2">
       <label for="password" class="text-surface-900 text-sm font-medium">Password</label>
       <p-iconfield class="w-full">
-        <input id="password" pInputPassword [(mask)]="isPasswordMasked" formControlName="password"
-          placeholder="Enter your password" class="w-full" [invalid]="isInvalid('password')" />
+        <input
+          id="password"
+          pInputPassword
+          [(mask)]="isPasswordMasked"
+          formControlName="password"
+          placeholder="Enter your password"
+          class="w-full"
+          [invalid]="isInvalid('password')"
+        />
 
         <!-- Eye Icon -->
         <p-inputicon class="cursor-pointer" (click)="isPasswordMasked = !isPasswordMasked">
           @if (isPasswordMasked) {
-          <svg data-p-icon="eye" class="text-surface-500"></svg>
+            <svg data-p-icon="eye" class="text-surface-500"></svg>
           } @else {
-          <svg data-p-icon="eye-slash" class="text-surface-500"></svg>
+            <svg data-p-icon="eye-slash" class="text-surface-500"></svg>
           }
         </p-inputicon>
       </p-iconfield>
       @if (isInvalid('password')) {
-      <p-message severity="error" size="small" variant="simple">{{ fieldError('password') }}</p-message>
+        <p-message severity="error" size="small" variant="simple">{{
+          fieldError('password')
+        }}</p-message>
       }
     </div>
 
@@ -51,13 +72,21 @@
   <!-- Demo Roles -->
   <div class="grid grid-cols-3 items-stretch gap-3">
     @for (role of demoRoles; track role.id) {
-    <button pButton type="button" severity="secondary" [outlined]="true" class="h-full w-full justify-start! py-3!"
-      (click)="onDemoLogin(role.id)">
-      <span class="flex min-w-0 flex-col items-start gap-0.5 text-left leading-tight whitespace-normal">
-        <span class="font-semibold">{{ role.label }}</span>
-        <span class="text-muted-color text-xs font-normal">{{ role.description }}</span>
-      </span>
-    </button>
+      <button
+        pButton
+        type="button"
+        severity="secondary"
+        [outlined]="true"
+        class="h-full w-full justify-start! py-3!"
+        (click)="onDemoLogin(role.id)"
+      >
+        <span
+          class="flex min-w-0 flex-col items-start gap-0.5 text-left leading-tight whitespace-normal"
+        >
+          <span class="font-semibold">{{ role.label }}</span>
+          <span class="text-muted-color text-xs font-normal">{{ role.description }}</span>
+        </span>
+      </button>
     }
   </div>
 </div>

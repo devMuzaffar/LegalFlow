@@ -10,6 +10,7 @@ import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { HasPermissionDirective } from '@app/core/directives/has-permission.directive';
 import { AppCard } from '@components/dashboard/app-card/app-card';
 import { ButtonDirective } from 'primeng/button';
 import { SelectButton } from 'primeng/selectbutton';
@@ -24,6 +25,7 @@ import { AckFilter, HoldAckStatus, LegalHoldCustodian, MatterRecord } from '../.
         DatePipe,
         FormsModule,
         RouterLink,
+        HasPermissionDirective,
         AppCard,
         TableModule,
         Tag,

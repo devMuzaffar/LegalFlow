@@ -103,6 +103,7 @@
           @if (j.status === 'EXCEPTION') {
             <button
               pButton
+              *hasPermission="'processing.write'"
               type="button"
               [text]="true"
               severity="warn"

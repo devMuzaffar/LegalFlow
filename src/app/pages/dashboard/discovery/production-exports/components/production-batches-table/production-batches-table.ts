@@ -7,6 +7,7 @@
 
 import { DatePipe, DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { HasPermissionDirective } from '@app/core/directives/has-permission.directive';
 import { AppCard } from '@components/dashboard/app-card/app-card';
 import { ProductionBatch, ProductionStatus } from '@models/productions.models';
 import { ProductionsStore } from '@stores/dashboard/productions-store';
@@ -18,7 +19,7 @@ import { Tooltip } from 'primeng/tooltip';
 
 @Component({
     selector: 'app-production-batches-table',
-    imports: [DatePipe, DecimalPipe, AppCard, TableModule, Tag, ButtonDirective, Drawer, Tooltip],
+    imports: [DatePipe, DecimalPipe, HasPermissionDirective, AppCard, TableModule, Tag, ButtonDirective, Drawer, Tooltip],
     templateUrl: './production-batches-table.html',
     host: { class: 'block h-full' },
     changeDetection: ChangeDetectionStrategy.OnPush,

@@ -7,6 +7,7 @@
 
 import { Component, computed, input, linkedSignal, output, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { HasPermissionDirective } from '@app/core/directives/has-permission.directive';
 import {
     DocumentCoding,
     MockAIFinding,
@@ -25,6 +26,7 @@ import { Textarea } from 'primeng/textarea';
     selector: 'app-review-inspector-pane',
     imports: [
         FormsModule,
+        HasPermissionDirective,
         ButtonDirective,
         Select,
         Tag,

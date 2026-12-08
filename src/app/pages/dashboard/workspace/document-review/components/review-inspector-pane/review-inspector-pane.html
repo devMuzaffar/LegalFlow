@@ -64,6 +64,7 @@
                         <div class="flex items-center gap-1">
                           <button
                             pButton
+                            *hasPermission="'review.write'"
                             type="button"
                             severity="danger"
                             [disabled]="!canSubmitReversal()"
@@ -86,6 +87,7 @@
                       <div class="mt-2 flex items-center gap-1">
                         <button
                           pButton
+                          *hasPermission="'review.write'"
                           type="button"
                           severity="success"
                           [outlined]="true"
@@ -96,6 +98,7 @@
                         </button>
                         <button
                           pButton
+                          *hasPermission="'review.write'"
                           type="button"
                           severity="danger"
                           [outlined]="true"
@@ -159,7 +162,13 @@
               ></textarea>
             </div>
 
-            <button pButton type="button" [disabled]="!canSave()" (click)="onSave()">
+            <button
+              pButton
+              *hasPermission="'review.write'"
+              type="button"
+              [disabled]="!canSave()"
+              (click)="onSave()"
+            >
               <i class="pi pi-save"></i>
               Save Coding
             </button>

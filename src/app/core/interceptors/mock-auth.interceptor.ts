@@ -1,5 +1,9 @@
 /* 
    Interceptor that checks the Email & Password then returns Response
+
+   This method runs and returns reponse to auth store to store the authenticated User
+
+   Consider this an Real API /api/auth/login
 */
 
 

@@ -5,8 +5,10 @@
    switcher and the active reviewer role badge.
 */
 
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { AuthStore } from '@app/core/auth/auth.store';
+import { ROLE_LABELS } from '@app/core/auth/rbac.config';
 import { MATTERS } from '@pages/dashboard/workspace/overview/data/matters';
 import { ReviewStore } from '@stores/dashboard/review-store';
 import { Sidebar } from '@primeicons/angular/sidebar';
@@ -23,9 +25,14 @@ import { SidebarModule } from 'primeng/sidebar';
 export class Header {
   // Vars
   readonly reviewStore = inject(ReviewStore);
+  readonly auth = inject(AuthStore);
 
   readonly activeMatterId = this.reviewStore.activeMatterId;
-  readonly role = this.reviewStore.activeRole;
+  readonly role = computed(() => {
+    const currentRole = this.auth.currentRole();
+
+    return currentRole ? ROLE_LABELS[currentRole] : 'Signed out';
+  });
   readonly matterOptions = MATTERS.map((m) => ({ label: `${m.id} — ${m.name}`, value: m.id }));
 
   // Handlers

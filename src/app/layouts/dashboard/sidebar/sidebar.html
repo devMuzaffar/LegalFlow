@@ -23,7 +23,7 @@
 <!-- Sidebar Menu (scrolling area) -->
 <p-sidebar-content>
   <!-- Group: e.g. Workspace / Discovery / Governance -->
-  @for (group of navGroups; track group.label) {
+  @for (group of navGroups(); track group.label) {
     <p-sidebar-group>
       <!-- Group label: the small uppercase heading -->
       <p-sidebar-group-label>{{ group.label }}</p-sidebar-group-label>

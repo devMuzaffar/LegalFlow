@@ -7,7 +7,10 @@
 */
 
 // Imports
-import { Injectable, computed, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { Router } from '@angular/router';
+import { Observable, tap } from 'rxjs';
 import {
     Access,
     PermissionRequirement,
@@ -21,29 +24,42 @@ import {
 // Constants
 const STORAGE_KEY = 'legal_flow_role';
 
+interface LoginResponse {
+    message: string;
+    role: Role;
+}
+
 @Injectable({ providedIn: 'root' })
 
 export class AuthStore {
     // Vars
     private readonly _role = signal<Role | null>(this.readStoredRole());
+    private readonly router = inject(Router);
+    private readonly http = inject(HttpClient);
 
     // Read
-    readonly currentRole = this._role.asReadonly();
+    currentRole = this._role.asReadonly();
     readonly isAuthenticated = computed(() => this._role() !== null);
 
     // Mutations
-    login(role: Role): void {
-        this._role.set(role);
-        sessionStorage.setItem(STORAGE_KEY, role);
+    login(email: string, password: string): Observable<LoginResponse> {
+        return this.http.post<LoginResponse>('/api/auth/login', { email, password }).pipe(
+            tap(({ role }) => {
+                this._role.set(role);
+                sessionStorage.setItem(STORAGE_KEY, role);
+            }),
+        );
     }
 
     switchRole(role: Role): void {
-        this.login(role);
+        this._role.set(role);
+        sessionStorage.setItem(STORAGE_KEY, role);
     }
 
     logout(): void {
         this._role.set(null);
         sessionStorage.removeItem(STORAGE_KEY);
+        this.router.navigate(['/auth/login']);
     }
 
     // Checks

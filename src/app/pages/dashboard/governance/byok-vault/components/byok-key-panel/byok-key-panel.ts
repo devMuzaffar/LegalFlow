@@ -8,6 +8,7 @@
 
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { HasPermissionDirective } from '@app/core/directives/has-permission.directive';
 import { AppCard } from '@components/dashboard/app-card/app-card';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
@@ -33,7 +34,7 @@ const PROVIDER_LABEL: Record<ByokProvider, string> = {
 
 @Component({
     selector: 'app-byok-key-panel',
-    imports: [FormsModule, AppCard, ButtonDirective, Password, Select, Tag, Tooltip],
+    imports: [FormsModule, HasPermissionDirective, AppCard, ButtonDirective, Password, Select, Tag, Tooltip],
     templateUrl: './byok-key-panel.html',
     host: { class: 'block h-full' },
     changeDetection: ChangeDetectionStrategy.OnPush,

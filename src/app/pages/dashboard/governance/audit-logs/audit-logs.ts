@@ -7,6 +7,7 @@
 */
 
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { HasPermissionDirective } from '@app/core/directives/has-permission.directive';
 import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
 import {
     AuditAction,
@@ -22,7 +23,7 @@ import { actionLabel } from './utils/audit-label.util';
 
 @Component({
     selector: 'app-audit-logs',
-    imports: [ButtonDirective, DashboardPageHeader, AuditChainBanner, AuditFilters, AuditLogTable],
+    imports: [HasPermissionDirective, ButtonDirective, DashboardPageHeader, AuditChainBanner, AuditFilters, AuditLogTable],
     templateUrl: './audit-logs.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })

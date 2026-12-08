@@ -8,6 +8,7 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
+import { HasPermissionDirective } from '@app/core/directives/has-permission.directive';
 import { AppCard } from '@components/dashboard/app-card/app-card';
 import { ButtonDirective } from 'primeng/button';
 import { ProgressBar } from 'primeng/progressbar';
@@ -23,6 +24,7 @@ import { ProcessingStore } from '../../store/processing-store';
     imports: [
         DecimalPipe,
         FormsModule,
+        HasPermissionDirective,
         AppCard,
         TableModule,
         Tag,
