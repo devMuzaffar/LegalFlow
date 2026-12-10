@@ -36,5 +36,5 @@ export const permissionGuard: CanActivateChildFn = (route) => {
         detail: `Current role lacks ${level} access to "${routeKey}".`,
     });
 
-    return router.createUrlTree(['/overview']);
+    return router.createUrlTree(['/forbidden']);
 };

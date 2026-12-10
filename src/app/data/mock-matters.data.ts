@@ -5,7 +5,7 @@
    records. MTR-2026-01 custodians match /overview and /document-review slugs.
 */
 
-import { LegalHoldCustodian, MatterRecord } from '../models/matters.models';
+import { LegalHoldCustodian, MatterRecord } from '@pages/dashboard/workspace/matters/models/matters.models';
 
 // Matters
 export const MOCK_MATTERS: readonly MatterRecord[] = [

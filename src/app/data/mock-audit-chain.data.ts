@@ -59,7 +59,7 @@ const SEEDS: readonly SeedEvent[] = [
         action: 'LEGAL_HOLD_ISSUED',
         actorRole: 'Matter Admin',
         docId: 'c-2011',
-        detail: 'Preservation notice re-issued for Halcyon IP Dispute source set',
+        detail: 'Preservation notice re-issued for Apex Antitrust Inquiry source set',
         minutesAgo: 184,
     },
     {

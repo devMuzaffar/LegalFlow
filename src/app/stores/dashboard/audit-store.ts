@@ -6,7 +6,8 @@
    offers a tamper simulation that leaves the stored hash untouched.
 */
 
-import { computed, Injectable, signal, inject } from '@angular/core';
+// Imports
+import { computed, inject, Injectable, signal } from '@angular/core';
 import { AuthStore } from '@app/core/auth/auth.store';
 import { Role } from '@app/core/auth/rbac.config';
 import { buildSeedAuditEvents } from '@data/mock-audit-chain.data';
@@ -86,7 +87,6 @@ export class AuditStore {
 
     async reset(): Promise<void> {
         await this.queue;
-
         this.sequence = this.seeds.length;
         this._events.set(this.newestFirst(this.seeds));
         this.scheduleSeal();

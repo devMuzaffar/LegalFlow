@@ -1,0 +1,28 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+:host ::ng-deep om-aurora.auth-aurora-host {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+:host ::ng-deep .auth-aurora .om-aurora-lights {
+  --aurora: repeating-linear-gradient(
+    100deg,
+    #75a985 10%,
+    #b7d6a1 15%,
+    #d5e6bd 20%,
+    #4d7d59 25%,
+    #8dbb86 30%
+  );
+  opacity: 0.32;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host ::ng-deep .auth-aurora .om-aurora-lights::after {
+    animation: none;
+  }
+}

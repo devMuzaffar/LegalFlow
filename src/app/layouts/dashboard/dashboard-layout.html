@@ -28,12 +28,31 @@
     <!-- Body -->
     <!-- Scroll container: page grid + footer live here so the footer scrolls away -->
     <div class="flex min-h-0 flex-1 flex-col overflow-auto">
-      <!-- Grid: router-outlet hidden, page host dissolved, children span 12 by default -->
-      <main
-        class="grid shrink-0 grid-cols-12 content-start gap-4 p-4 [&>*:not(router-outlet)]:contents [&>router-outlet]:hidden [:where(&)>*>*]:col-span-12"
-      >
-        <router-outlet />
-      </main>
+      <div class="relative flex-1" [attr.aria-busy]="isNavigating()">
+        <!-- Navigation Skeleton -->
+        @if (isNavigating()) {
+          <div
+            class="bg-surface-0/95 absolute inset-0 z-40 p-4 backdrop-blur-[1px]"
+            role="status"
+            aria-label="Loading page"
+          >
+            <div class="grid grid-cols-12 content-start gap-4">
+              <p-skeleton class="col-span-12" height="3.5rem" />
+              <p-skeleton class="col-span-12 sm:col-span-4" height="7rem" />
+              <p-skeleton class="col-span-12 sm:col-span-4" height="7rem" />
+              <p-skeleton class="col-span-12 sm:col-span-4" height="7rem" />
+              <p-skeleton class="col-span-12" height="20rem" />
+            </div>
+          </div>
+        }
+
+        <!-- Route Content -->
+        <main
+          class="grid shrink-0 grid-cols-12 content-start gap-4 p-4 [&>*:not(router-outlet)]:contents [&>router-outlet]:hidden [:where(&)>*>*]:col-span-12"
+        >
+          <router-outlet />
+        </main>
+      </div>
 
       <!-- Footer -->
       <!-- mt-auto pins it to the bottom on short pages, flows after content on tall ones -->

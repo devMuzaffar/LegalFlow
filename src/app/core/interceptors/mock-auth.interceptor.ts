@@ -9,23 +9,14 @@
 
 // Imports
 import { HttpErrorResponse, HttpInterceptorFn, HttpResponse } from '@angular/common/http';
+import { MOCK_ACCOUNTS } from '@app/data/mock-accounts';
 import { delay, of, switchMap, throwError, timer } from 'rxjs';
-import { Role } from '../auth/rbac.config';
-
-// Dummy Users
-const MOCK_USERS = [
-    { email: 'admin@lexio.demo', password: 'password123', role: 'MATTER_ADMIN' as Role },
-    { email: 'reviewer@lexio.demo', password: 'password123', role: 'LEAD_REVIEWER' as Role },
-    { email: 'auditor@lexio.demo', password: 'password123', role: 'COMPLIANCE_AUDITOR' as Role },
-];
 
 export const mockAuthInterceptor: HttpInterceptorFn = (req, next) => {
-
-    // Endpoint is Login & Method is type POST
+    // If Endpoint is Login & Method is type POST
     if (req.url === '/api/auth/login' && req.method === 'POST') {
-
         const { email, password } = req.body as { email: string; password: string };
-        const user = MOCK_USERS.find((u) => u.email === email && u.password === password);
+        const user = MOCK_ACCOUNTS.find((u) => u.email === email && u.password === password);
 
         if (!user) {
             return timer(300).pipe(

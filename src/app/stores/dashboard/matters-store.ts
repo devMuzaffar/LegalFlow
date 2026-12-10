@@ -7,25 +7,17 @@
 */
 
 import { Injectable, inject, signal } from '@angular/core';
+import { MATTERS_REPOSITORY } from '@core/repositories/matters.repository';
+import { LegalHoldCustodian, MatterRecord } from '@pages/dashboard/workspace/matters/models/matters.models';
 import { ReviewStore } from '@stores/dashboard/review-store';
-import { MOCK_CUSTODIANS, MOCK_MATTERS } from '../data/mock-matters.data';
-import { LegalHoldCustodian, MatterRecord } from '../models/matters.models';
-
-// Helpers
-function cloneMatters(): MatterRecord[] {
-    return MOCK_MATTERS.map((m) => ({ ...m }));
-}
-
-function cloneCustodians(): LegalHoldCustodian[] {
-    return MOCK_CUSTODIANS.map((c) => ({ ...c, sources: [...c.sources] }));
-}
 
 @Injectable({ providedIn: 'root' })
 export class MattersStore {
     // Vars
+    private readonly repository = inject(MATTERS_REPOSITORY);
     private readonly reviewStore = inject(ReviewStore);
-    private readonly _matters = signal<MatterRecord[]>(cloneMatters());
-    private readonly _custodians = signal<LegalHoldCustodian[]>(cloneCustodians());
+    private readonly _matters = signal<MatterRecord[]>([...this.repository.getMatters()]);
+    private readonly _custodians = signal<LegalHoldCustodian[]>([...this.repository.getCustodians()]);
     private readonly _inspectedMatterId = signal<string>(this.reviewStore.activeMatterId());
 
     // Read

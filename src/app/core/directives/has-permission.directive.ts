@@ -18,8 +18,13 @@ import { PermissionRequirement } from '../auth/rbac.config';
 export class HasPermissionDirective {
     // Vars
     private readonly auth = inject(AuthStore);
+
+    // Blueprint of current Element
     private readonly tpl = inject(TemplateRef<unknown>);
+
+    // Reference to insertion location to render element dynamically
     private readonly vcr = inject(ViewContainerRef);
+
     private hasView = false;
 
     // Input

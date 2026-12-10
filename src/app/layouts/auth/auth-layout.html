@@ -1,42 +1,52 @@
 <div class="grid min-h-screen lg:grid-cols-2">
-
-  <!-- Left: Auth pages -->
-  <section class="flex min-h-screen items-center justify-center bg-white p-6 sm:p-12">
+  <!-- Sign-in Forms -->
+  <section class="bg-surface-50 flex min-h-screen items-center justify-center p-6 sm:p-12">
     <div class="w-full max-w-md">
       <router-outlet />
     </div>
   </section>
 
-  <!-- Right: Static branding panel -->
-  <aside class="relative hidden overflow-hidden bg-[#183D32] lg:flex lg:items-center lg:justify-center">
-    <div class="absolute inset-0 bg-linear-to-br from-[#183D32] via-[#245B43] to-[#102A22]"></div>
+  <!-- Brand Panel -->
+  <aside
+    class="relative hidden min-h-screen overflow-hidden bg-[#102A22] lg:flex lg:items-center lg:justify-center"
+  >
+    <om-aurora class="auth-aurora-host" styleClass="auth-aurora" [versionTwo]="true" />
+    <div
+      class="pointer-events-none absolute inset-0 bg-linear-to-br from-[#183D32]/65 via-[#245B43]/15 to-[#102A22]/70"
+    ></div>
 
     <div class="relative z-10 max-w-lg space-y-6 p-12 text-white">
       <div class="flex items-center gap-2.5">
-        <div class="flex size-9 items-center justify-center rounded-lg bg-white/15 font-bold text-white shadow-md">
+        <div
+          class="flex size-9 items-center justify-center rounded-lg border border-white/15 bg-white/10 font-bold text-white"
+        >
           LF
         </div>
-        <span class="text-xs font-semibold tracking-wider text-white/75 uppercase">Enterprise eDiscovery Platform</span>
+        <span class="text-xs font-semibold tracking-wider text-white/75 uppercase"
+          >Enterprise eDiscovery Platform</span
+        >
       </div>
 
-      <h2 class="text-4xl font-bold tracking-tight text-white">
-        LegalFlow
-      </h2>
+      <h2 class="text-4xl font-bold tracking-tight text-white">LegalFlow</h2>
 
       <p class="text-lg leading-relaxed text-white/75">
-        Court-grade document discovery, evidence redactions, and AI-accelerated privilege review for litigation teams.
+        Court-grade document discovery, evidence redactions, and AI-accelerated privilege review for
+        litigation teams.
       </p>
 
       <div class="border-t border-white/15 pt-6">
-        <div class="flex items-center gap-4 text-xs text-white/70">
-          <span class="flex items-center gap-1.5"><i class="pi pi-shield text-emerald-300"></i> BYOK Vault</span>
-          <span>·</span>
-          <span class="flex items-center gap-1.5"><i class="pi pi-lock text-emerald-300"></i> SOC2 Type II</span>
-          <span>·</span>
-          <span class="flex items-center gap-1.5"><i class="pi pi-check text-emerald-300"></i> Audit Sealed</span>
+        <div class="flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-white/70">
+          <span class="flex items-center gap-1.5"
+            ><i class="pi pi-shield text-lime-300"></i> BYOK Vault</span
+          >
+          <span class="flex items-center gap-1.5"
+            ><i class="pi pi-lock text-lime-300"></i> SOC2 Type II</span
+          >
+          <span class="flex items-center gap-1.5"
+            ><i class="pi pi-check text-lime-300"></i> Audit Sealed</span
+          >
         </div>
       </div>
     </div>
   </aside>
-
 </div>

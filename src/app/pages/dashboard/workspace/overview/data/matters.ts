@@ -8,6 +8,7 @@
 
 // Types
 import type { AuditAction } from '@models/audit.models';
+import { MOCK_MATTERS } from '@data/mock-matters.data';
 
 export type { AuditAction };
 
@@ -61,9 +62,7 @@ export interface Matter {
 }
 
 // Matters
-const FINCORP: Matter = {
-    id: 'MTR-2026-01',
-    name: 'FinCorp Data Breach',
+const FINCORP: Omit<Matter, 'id' | 'name'> = {
     legalHold: true,
     uploaded: 12480,
     reviewReady: 7610,
@@ -99,9 +98,7 @@ const FINCORP: Matter = {
     ],
 };
 
-const HALCYON: Matter = {
-    id: 'MTR-2026-02',
-    name: 'Halcyon IP Dispute',
+const APEX: Omit<Matter, 'id' | 'name'> = {
     legalHold: true,
     uploaded: 3240,
     reviewReady: 2180,
@@ -137,8 +134,20 @@ const HALCYON: Matter = {
     ],
 };
 
-/** Matters available in the demo workspace. */
-export const MATTERS: readonly Matter[] = [FINCORP, HALCYON];
+// Matter Overview Metrics
+const OVERVIEW_METRICS: Readonly<Record<string, Omit<Matter, 'id' | 'name'>>> = {
+    'MTR-2026-01': FINCORP,
+    'MTR-2026-02': APEX,
+};
+
+// Joined Matter Views
+export const MATTERS: readonly Matter[] = Object.entries(OVERVIEW_METRICS).flatMap(
+    ([id, metrics]) => {
+        const matter = MOCK_MATTERS.find((record) => record.id === id);
+
+        return matter ? [{ id, name: matter.name, ...metrics }] : [];
+    },
+);
 
 /** Fallback matter so lookups are always defined. */
-export const FALLBACK_MATTER: Matter = FINCORP;
+export const FALLBACK_MATTER: Matter = MATTERS[0];

@@ -1,0 +1,30 @@
+<div class="bg-surface-50 flex min-h-screen flex-col items-center justify-center gap-6 p-6">
+  <!-- Brand -->
+  <div class="flex items-center gap-2">
+    <div
+      class="bg-primary text-primary-contrast flex h-8 w-8 items-center justify-center rounded-lg text-xs font-bold"
+    >
+      LF
+    </div>
+    <span class="text-surface-900 text-sm font-semibold">LegalFlow</span>
+  </div>
+
+  <!-- Access Denied -->
+  <section
+    class="border-surface bg-surface-0 flex w-full max-w-lg flex-col items-center gap-4 rounded-xl border p-8 text-center"
+  >
+    <p class="text-primary font-mono text-5xl leading-none font-bold tracking-tight">403</p>
+
+    <div class="flex flex-col gap-1.5">
+      <h1 class="text-surface-900 text-xl font-semibold">Access denied</h1>
+      <p class="text-muted-color text-sm leading-6">
+        Your current role does not have permission to open this page.
+      </p>
+    </div>
+
+    <a pButton routerLink="/overview" class="mt-2">
+      <i class="pi pi-chart-pie text-xs"></i>
+      Back to Overview
+    </a>
+  </section>
+</div>

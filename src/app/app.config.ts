@@ -11,7 +11,9 @@ import Aura from '@primeuix/themes/aura';
 import { MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
+import { MATTERS_REPOSITORY } from './core/repositories/matters.repository';
 import { mockAuthInterceptor } from './core/interceptors/mock-auth.interceptor';
+import { MockMattersRepository } from './data/mock-matters.repository';
 
 // PrimeNg Style Config
 const LegalFlowPreset = definePreset(Aura, {
@@ -34,6 +36,7 @@ export const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideHttpClient(withInterceptors([mockAuthInterceptor])),
     provideRouter(routes),
+    { provide: MATTERS_REPOSITORY, useClass: MockMattersRepository },
     MessageService,
     providePrimeNG({
       theme: {

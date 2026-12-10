@@ -14,6 +14,11 @@ export const routes: Routes = [
         loadComponent: () => import('@layouts/auth/auth-layout').then(m => m.AuthLayout),
         loadChildren: () => import('@pages/auth/auth.routes').then(m => m.authRoutes),
     },
+    {
+        path: 'forbidden',
+        canActivate: [authGuard],
+        loadComponent: () => import('@pages/forbidden/forbidden').then(m => m.Forbidden),
+    },
     // Dashboard Pages
     { path: '', pathMatch: 'full', redirectTo: 'overview' },
     {
