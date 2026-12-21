@@ -4,15 +4,16 @@
 
 // Imports
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
-import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { ApplicationConfig, inject, provideAppInitializer, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter, withViewTransitions } from '@angular/router';
 import { definePreset } from '@primeuix/themes';
 import Aura from '@primeuix/themes/aura';
 import { MessageService } from 'primeng/api';
 import { providePrimeNG } from 'primeng/config';
 import { routes } from './app.routes';
-import { MATTERS_REPOSITORY } from './core/repositories/matters.repository';
+import { AuthStore } from './core/auth/auth.store';
 import { mockAuthInterceptor } from './core/interceptors/mock-auth.interceptor';
+import { MATTERS_REPOSITORY } from './core/repositories/matters.repository';
 import { MockMattersRepository } from './data/mock-matters.repository';
 
 // PrimeNg Style Config
@@ -34,8 +35,9 @@ const LegalFlowPreset = definePreset(Aura, {
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
+    provideAppInitializer(() => inject(AuthStore).init()),
     provideHttpClient(withInterceptors([mockAuthInterceptor])),
-    provideRouter(routes),
+    provideRouter(routes, withViewTransitions({ skipInitialTransition: false })),
     { provide: MATTERS_REPOSITORY, useClass: MockMattersRepository },
     MessageService,
     providePrimeNG({

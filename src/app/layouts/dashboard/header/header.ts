@@ -29,7 +29,7 @@ export class Header {
 
   readonly activeMatterId = this.reviewStore.activeMatterId;
   readonly role = computed(() => {
-    const currentRole = this.auth.currentRole();
+    const currentRole = this.auth.role();
 
     return currentRole ? ROLE_LABELS[currentRole] : 'Signed out';
   });

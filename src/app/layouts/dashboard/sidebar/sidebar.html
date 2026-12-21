@@ -41,6 +41,7 @@
                 #rla="routerLinkActive"
                 [routerLinkActiveOptions]="{ exact: item.route === '/' }"
                 [isActive]="rla.isActive"
+                (click)="onNavSelect(!!item.subItems)"
               >
                 <svg [pIcon]="item.icon"></svg>
                 <span>{{ item.label }}</span>
@@ -65,6 +66,7 @@
                         routerLinkActive
                         #subRla="routerLinkActive"
                         [isActive]="subRla.isActive"
+                        (click)="onNavSelect()"
                       >
                         <span>{{ sub.label }}</span>
                       </button>
@@ -87,10 +89,10 @@
       <!-- Button: user row (avatar + name) -->
       <button pSidebarMenuButton class="px-2!" (click)="userMenu.toggle($event)">
         <div class="relative shrink-0">
-          <p-avatar label="AK" shape="circle" class="size-7! text-xs font-semibold" />
+          <p-avatar [label]="userInitials()" shape="circle" class="size-7! text-xs font-semibold" />
         </div>
         <div class="flex flex-col text-left leading-tight">
-          <span class="text-surface-900 text-xs font-semibold">Asif Khan</span>
+          <span class="text-surface-900 text-xs font-semibold">{{ userName() }}</span>
           <span class="text-muted-color text-[10px]">{{ activeRole() }}</span>
         </div>
         <svg data-p-icon="chevron-down" class="ml-auto"></svg>

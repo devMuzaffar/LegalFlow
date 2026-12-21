@@ -11,7 +11,11 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-code, kbd, samp, pre, .font-mono {
+code,
+kbd,
+samp,
+pre,
+.font-mono {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -40,7 +44,7 @@ p-table .p-datatable-table {
   border-spacing: 0;
 }
 
-p-table .p-datatable-thead > tr > th {
+p-table .p-datatable-thead>tr>th {
   font-size: 0.6875rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -52,17 +56,17 @@ p-table .p-datatable-thead > tr > th {
   white-space: nowrap;
 }
 
-p-table .p-datatable-tbody > tr > td {
+p-table .p-datatable-tbody>tr>td {
   padding: 0.625rem 0.75rem;
   font-size: 0.8125rem;
   border-bottom: 1px solid var(--p-surface-100, #f1f5f9);
 }
 
-p-table .p-datatable-tbody > tr:last-child > td {
+p-table .p-datatable-tbody>tr:last-child>td {
   border-bottom: none;
 }
 
-p-table .p-datatable-tbody > tr:hover {
+p-table .p-datatable-tbody>tr:hover {
   background-color: var(--p-surface-50, #f8fafc) !important;
 }
 

@@ -5,7 +5,7 @@
    active state comes from `routerLinkActive`, not the data.
 */
 
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, output } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthStore } from '@app/core/auth/auth.store';
 import { ROLE_LABELS, Role } from '@app/core/auth/rbac.config';
@@ -33,10 +33,26 @@ const ROLES: readonly Role[] = ['MATTER_ADMIN', 'LEAD_REVIEWER', 'COMPLIANCE_AUD
 export class DashboardSidebar {
   // Vars
   readonly auth = inject(AuthStore);
+  readonly navSelected = output<void>();
 
   // Derived
+  readonly userName = computed(() => {
+    const user = this.auth.user();
+    return user?.full_name?.trim() || user?.email || 'Signed out';
+  });
+
+  readonly userInitials = computed(() => {
+    const name = this.userName();
+    if (name === 'Signed out') return '?';
+
+    const parts = name.split(/\s+/).filter(Boolean);
+    return parts.length >= 2
+      ? `${parts[0][0]}${parts[1][0]}`.toUpperCase()
+      : name.slice(0, 2).toUpperCase();
+  });
+
   readonly activeRole = computed(() => {
-    const role = this.auth.currentRole();
+    const role = this.auth.role();
 
     return role ? ROLE_LABELS[role] : 'Signed out';
   });
@@ -52,7 +68,7 @@ export class DashboardSidebar {
   );
 
   readonly userMenuItems = computed<MenuItem[]>(() => {
-    const current = this.auth.currentRole();
+    const current = this.auth.role();
 
     return [
       {
@@ -73,11 +89,17 @@ export class DashboardSidebar {
   });
 
   // Handlers
+  onNavSelect(hasSubItems = false): void {
+    if (!hasSubItems) {
+      this.navSelected.emit();
+    }
+  }
+
   onSwitchRole(role: Role): void {
-    this.auth.switchRole(role);
+    void this.auth.switchDemoRole(role);
   }
 
   onLogout(): void {
-    this.auth.logout();
+    void this.auth.logout();
   }
 }

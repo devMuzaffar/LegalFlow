@@ -31,7 +31,7 @@ export class AuditStore {
     // Read
     /** Newest first, which is the order every feed renders. */
     readonly events = this._events.asReadonly();
-    readonly actorRole = computed(() => this.toAuditRole(this.auth.currentRole()));
+    readonly actorRole = computed(() => this.toAuditRole(this.auth.role()));
 
     readonly eventCount = computed(() => this._events().length);
 
@@ -43,7 +43,7 @@ export class AuditStore {
 
     // Mutations
     setActorRole(role: AuditActorRole): void {
-        this.auth.switchRole(this.toAuthRole(role));
+        void this.auth.switchDemoRole(this.toAuthRole(role));
     }
 
     append(action: AuditAction, docId: string, detail: string): void {

@@ -1,21 +1,17 @@
 <p-sidebar-layout class="h-screen overflow-hidden">
   <!-- Mobile backdrop -->
   @if (isMobile() && open()) {
-    <p-sidebar-backdrop />
+  <p-sidebar-backdrop />
   }
 
   <!-- Sidebar -->
-  <p-sidebar
-    id="dashboard-sidebar"
-    [collapsible]="isMobile() ? 'offcanvas' : 'icon'"
-    [overlay]="isMobile()"
-    [(open)]="open"
-  >
+  <p-sidebar id="dashboard-sidebar" [collapsible]="isMobile() ? 'offcanvas' : 'icon'" [overlay]="isMobile()"
+    [(open)]="open">
     <p-sidebar-spacer />
 
     <p-sidebar-aside>
       <p-sidebar-panel>
-        <app-sidebar />
+        <app-sidebar (navSelected)="onNavSelected()" />
       </p-sidebar-panel>
     </p-sidebar-aside>
   </p-sidebar>
@@ -28,31 +24,11 @@
     <!-- Body -->
     <!-- Scroll container: page grid + footer live here so the footer scrolls away -->
     <div class="flex min-h-0 flex-1 flex-col overflow-auto">
-      <div class="relative flex-1" [attr.aria-busy]="isNavigating()">
-        <!-- Navigation Skeleton -->
-        @if (isNavigating()) {
-          <div
-            class="bg-surface-0/95 absolute inset-0 z-40 p-4 backdrop-blur-[1px]"
-            role="status"
-            aria-label="Loading page"
-          >
-            <div class="grid grid-cols-12 content-start gap-4">
-              <p-skeleton class="col-span-12" height="3.5rem" />
-              <p-skeleton class="col-span-12 sm:col-span-4" height="7rem" />
-              <p-skeleton class="col-span-12 sm:col-span-4" height="7rem" />
-              <p-skeleton class="col-span-12 sm:col-span-4" height="7rem" />
-              <p-skeleton class="col-span-12" height="20rem" />
-            </div>
-          </div>
-        }
-
-        <!-- Route Content -->
-        <main
-          class="grid shrink-0 grid-cols-12 content-start gap-4 p-4 [&>*:not(router-outlet)]:contents [&>router-outlet]:hidden [:where(&)>*>*]:col-span-12"
-        >
-          <router-outlet />
-        </main>
-      </div>
+      <!-- Route Content -->
+      <main
+        class="grid flex-1 shrink-0 grid-cols-12 content-start gap-4 p-4 [&>*:not(router-outlet)]:contents [&>router-outlet]:hidden [:where(&)>*>*]:col-span-12">
+        <router-outlet />
+      </main>
 
       <!-- Footer -->
       <!-- mt-auto pins it to the bottom on short pages, flows after content on tall ones -->

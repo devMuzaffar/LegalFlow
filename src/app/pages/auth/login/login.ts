@@ -97,43 +97,63 @@ export class Login {
   }
 
   // Handlers
-  onSubmit(): void {
+  async onSubmit(): Promise<void> {
     this.formSubmitted.set(true);
 
-    if (this.loginForm.valid) {
-      this.isSubmitting.set(true);
-      const { email, password } = this.loginForm.getRawValue();
+    if (!this.loginForm.valid || this.isSubmitting()) {
+      return;
+    }
 
-      this.auth.login(email, password).subscribe({
-        next: (response) => {
-          this.toast.add({
-            severity: 'success',
-            summary: 'Login Success',
-            detail: response.message,
-          });
-          this.isSubmitting.set(false);
-          void this.router.navigate(['/overview']);
-        },
-        error: () => {
-          this.isSubmitting.set(false);
-          this.toast.add({
-            severity: 'error',
-            summary: 'Login Failed',
-            detail: 'Invalid email or password.',
-          });
-        },
+    this.isSubmitting.set(true);
+    this.loginForm.disable();
+    const { email, password } = this.loginForm.getRawValue();
+
+    try {
+      await this.auth.login(email, password);
+      this.toast.add({
+        severity: 'success',
+        summary: 'Login Success',
+        detail: 'Signed in successfully.',
       });
+      void this.router.navigate(['/overview']);
+    } catch {
+      this.toast.add({
+        severity: 'error',
+        summary: 'Login Failed',
+        detail: 'Invalid email or password.',
+      });
+    } finally {
+      this.loginForm.enable();
+      this.isSubmitting.set(false);
     }
   }
 
   /** Signs in as the selected demo role, then enters the dashboard. */
-  onDemoLogin(role: Role): void {
-    this.auth.switchRole(role);
-    this.toast.add({
-      severity: 'success',
-      summary: 'Demo Login Success',
-      detail: `Signed in as ${ROLE_LABELS[role]}.`,
-    });
-    void this.router.navigate(['/overview']);
+  async onDemoLogin(role: Role): Promise<void> {
+    if (this.isSubmitting()) {
+      return;
+    }
+
+    this.isSubmitting.set(true);
+    this.loginForm.disable();
+
+    try {
+      await this.auth.switchDemoRole(role);
+      this.toast.add({
+        severity: 'success',
+        summary: 'Demo Login Success',
+        detail: `Signed in as ${ROLE_LABELS[role]}.`,
+      });
+      void this.router.navigate(['/overview']);
+    } catch {
+      this.toast.add({
+        severity: 'error',
+        summary: 'Demo Login Failed',
+        detail: `Unable to sign in as ${ROLE_LABELS[role]}.`,
+      });
+    } finally {
+      this.loginForm.enable();
+      this.isSubmitting.set(false);
+    }
   }
 }
