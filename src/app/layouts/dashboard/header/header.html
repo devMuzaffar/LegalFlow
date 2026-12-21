@@ -18,7 +18,7 @@
     <p-select
       size="small"
       class="w-48 sm:w-64"
-      [options]="matterOptions"
+      [options]="matterOptions()"
       optionLabel="label"
       optionValue="value"
       [filter]="true"
@@ -26,6 +26,7 @@
       filterPlaceholder="Filter matters..."
       [ngModel]="activeMatterId()"
       (ngModelChange)="onMatterChange($event)"
+      [loading]="legalFlow.loading()"
       placeholder="Select matter"
       appendTo="body"
     />

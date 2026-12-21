@@ -1,13 +1,15 @@
 /*
    Productions Store
 
-   Root-level signal store for Bates-numbered production batches and the
-   withheld privilege log. Builds manifest JSON and CSV exports and appends
-   events to ReviewStore.
+   Root-level signal store for Bates-numbered production batches (mocked) and
+   the withheld privilege log derived live from Supabase documents where
+   privilege !== 'NONE'.
 */
 
-import { Injectable, inject, signal } from '@angular/core';
-import { MOCK_PRIVILEGE_LOG, MOCK_PRODUCTION_BATCHES } from '@data/mock-productions.data';
+// Imports
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { LegalFlowStore } from '@core/stores/legal-flow.store';
+import { MOCK_PRODUCTION_BATCHES } from '@data/mock-productions.data';
 import { PrivilegeLogEntry, ProductionBatch } from '@models/productions.models';
 import { ReviewStore } from '@stores/dashboard/review-store';
 import { downloadTextFile } from '@utils/download';
@@ -17,10 +19,6 @@ function cloneBatches(): ProductionBatch[] {
     return MOCK_PRODUCTION_BATCHES.map((b) => ({ ...b }));
 }
 
-function clonePrivilegeLog(): PrivilegeLogEntry[] {
-    return MOCK_PRIVILEGE_LOG.map((entry) => ({ ...entry }));
-}
-
 function escapeCsvCell(value: string): string {
     return `"${value.replace(/"/g, '""')}"`;
 }
@@ -28,14 +26,28 @@ function escapeCsvCell(value: string): string {
 @Injectable({ providedIn: 'root' })
 export class ProductionsStore {
     // Vars
+    private readonly legalFlow = inject(LegalFlowStore);
     private readonly reviewStore = inject(ReviewStore);
     private readonly _batches = signal<ProductionBatch[]>(cloneBatches());
-    private readonly _privilegeLog = signal<PrivilegeLogEntry[]>(clonePrivilegeLog());
 
     // Read
     readonly batches = this._batches.asReadonly();
-    readonly privilegeLog = this._privilegeLog.asReadonly();
     readonly activeMatterId = this.reviewStore.activeMatterId;
+
+    /** Derived live from loaded documents marked privileged. */
+    readonly privilegeLog = computed<PrivilegeLogEntry[]>(() =>
+        this.legalFlow.privilegedDocuments().map((doc, index) => ({
+            docId: doc.doc_code ?? doc.id,
+            batesControl: `PRIV-${String(index + 1).padStart(3, '0')}`,
+            date: (doc.received_at ?? doc.updated_at).slice(0, 10),
+            custodian: doc.custodian,
+            privilegeType:
+                doc.privilege === 'ATTORNEY_CLIENT' ? 'Attorney-Client' : 'Work Product',
+            basis:
+                doc.coding_notes.trim() ||
+                `Withheld under ${doc.privilege === 'ATTORNEY_CLIENT' ? 'Attorney-Client Privilege' : 'Work Product Doctrine'}.`,
+        })),
+    );
 
     // Helpers
     buildManifestPayload(batch: ProductionBatch): Record<string, unknown> {
@@ -78,8 +90,9 @@ export class ProductionsStore {
     }
 
     downloadPrivilegeCsv(): void {
+        const matterCode = this.activeMatterId() || 'matter';
         const header = ['Doc ID', 'Control #', 'Date', 'Custodian', 'Privilege Type', 'Withholding Basis'];
-        const rows = this._privilegeLog().map((entry) =>
+        const rows = this.privilegeLog().map((entry) =>
             [
                 entry.docId,
                 entry.batesControl,
@@ -93,12 +106,12 @@ export class ProductionsStore {
         );
 
         const csv = [header.map(escapeCsvCell).join(','), ...rows].join('\r\n');
-        downloadTextFile('MTR-2026-01-privilege-log.csv', csv, 'text/csv;charset=utf-8');
+        downloadTextFile(`${matterCode}-privilege-log.csv`, csv, 'text/csv;charset=utf-8');
 
         this.reviewStore.recordAuditEvent(
             'PRIVILEGE_LOG_EXPORTED',
-            'MTR-2026-01',
-            `Downloaded withheld privilege log CSV (${this._privilegeLog().length} entries)`,
+            matterCode,
+            `Downloaded withheld privilege log CSV (${this.privilegeLog().length} entries)`,
         );
     }
 }

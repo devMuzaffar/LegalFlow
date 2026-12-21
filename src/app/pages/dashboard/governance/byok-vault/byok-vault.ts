@@ -1,13 +1,15 @@
 /*
    BYOK Vault
 
-   Zero-knowledge key vault screen. Provider and encryption status come from the
-   ByokVaultStore; every save or purge lands in the hash-chained AuditStore.
+   Zero-knowledge key vault screen. Loads, saves and purges the `'default'` row
+   in Supabase `vault_keys` through ByokVaultStore; active matter telemetry
+   comes from LegalFlowStore.
 */
 
-import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+// Imports
+import { ChangeDetectionStrategy, Component, OnInit, computed, inject } from '@angular/core';
 import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
-import { FALLBACK_MATTER } from '@pages/dashboard/workspace/overview/data/matters';
+import { LegalFlowStore } from '@core/stores/legal-flow.store';
 import { Tag } from 'primeng/tag';
 import { ByokKeyPanel, ByokTelemetry } from './components';
 import { GovernanceStatCard } from './components/governance-stat-card/governance-stat-card';
@@ -19,18 +21,40 @@ import { ByokVaultStore } from './store/byok-vault-store';
     templateUrl: './byok-vault.html',
     changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class ByokVault {
+export class ByokVault implements OnInit {
     // Vars
     readonly store = inject(ByokVaultStore);
-    readonly matter = FALLBACK_MATTER;
+    readonly legalFlow = inject(LegalFlowStore);
 
     readonly providerLabel = this.store.providerLabel;
     readonly encryptionStatus = this.store.encryptionStatus;
     readonly isEncrypted = this.store.isEncrypted;
 
     // Derived
-    readonly tokensM = computed(() => (this.matter.aiTokens / 1_000_000).toFixed(1));
-    readonly matterId = this.matter.id;
-    readonly vaultGb = this.matter.vaultGb;
-    readonly perDocFee = `$${this.matter.perDocFee.toFixed(2)} / doc`;
+    readonly activeMatter = this.legalFlow.activeMatter;
+
+    readonly matterId = computed(() => this.activeMatter()?.code ?? '—');
+
+    readonly vaultGb = computed(() => {
+        const active = this.activeMatter();
+        const stats = active?.eca_stats ?? {};
+        return Number(active?.corpus_size_gb ?? stats.vault_gb ?? stats.vaultGb ?? 0);
+    });
+
+    readonly tokensM = computed(() => {
+        const stats = this.activeMatter()?.eca_stats ?? {};
+        const tokens = stats.ai_tokens ?? stats.aiTokens ?? 0;
+        return (tokens / 1_000_000).toFixed(1);
+    });
+
+    readonly perDocFee = computed(() => {
+        const stats = this.activeMatter()?.eca_stats ?? {};
+        const fee = stats.per_doc_fee ?? stats.perDocFee ?? 0;
+        return `$${fee.toFixed(2)} / doc`;
+    });
+
+    // Lifecycle
+    ngOnInit(): void {
+        void this.store.load();
+    }
 }

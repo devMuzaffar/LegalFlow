@@ -9,8 +9,7 @@ import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/c
 import { FormsModule } from '@angular/forms';
 import { AuthStore } from '@app/core/auth/auth.store';
 import { ROLE_LABELS } from '@app/core/auth/rbac.config';
-import { MATTERS } from '@pages/dashboard/workspace/overview/data/matters';
-import { ReviewStore } from '@stores/dashboard/review-store';
+import { LegalFlowStore } from '@core/stores/legal-flow.store';
 import { Sidebar } from '@primeicons/angular/sidebar';
 import { ButtonModule } from 'primeng/button';
 import { Select } from 'primeng/select';
@@ -24,19 +23,21 @@ import { SidebarModule } from 'primeng/sidebar';
 })
 export class Header {
   // Vars
-  readonly reviewStore = inject(ReviewStore);
+  readonly legalFlow = inject(LegalFlowStore);
   readonly auth = inject(AuthStore);
 
-  readonly activeMatterId = this.reviewStore.activeMatterId;
+  readonly activeMatterId = this.legalFlow.activeMatterId;
   readonly role = computed(() => {
     const currentRole = this.auth.role();
 
     return currentRole ? ROLE_LABELS[currentRole] : 'Signed out';
   });
-  readonly matterOptions = MATTERS.map((m) => ({ label: `${m.id} — ${m.name}`, value: m.id }));
+  readonly matterOptions = computed(() =>
+    this.legalFlow.matters().map((m) => ({ label: `${m.code} — ${m.name}`, value: m.id })),
+  );
 
   // Handlers
   onMatterChange(matterId: string): void {
-    this.reviewStore.setActiveMatter(matterId);
+    void this.legalFlow.selectMatter(matterId);
   }
 }

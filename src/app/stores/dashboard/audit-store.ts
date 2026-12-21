@@ -1,45 +1,58 @@
 /*
    Audit Store
 
-   Root-level owner of the immutable audit trail. Seals every event with a real
-   SHA-256 hash chained to its predecessor, verifies the chain on demand, and
-   offers a tamper simulation that leaves the stored hash untouched.
+   Root-level adapter over LegalFlowStore.auditLogs and AuditService. Maps Supabase
+   audit_logs rows into AuditEvent for existing dashboard views, verifies the
+   SHA-256 chain, simulates tampering in memory only, and resets from DB.
 */
 
 // Imports
-import { computed, inject, Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable } from '@angular/core';
 import { AuthStore } from '@app/core/auth/auth.store';
 import { Role } from '@app/core/auth/rbac.config';
-import { buildSeedAuditEvents } from '@data/mock-audit-chain.data';
+import { AuditLogRow } from '@core/models/legal-flow.models';
+import { AuditService } from '@core/services/audit.service';
+import { LegalFlowStore } from '@core/stores/legal-flow.store';
 import {
     AuditAction,
     AuditActorRole,
     AuditEvent,
     ChainVerification,
 } from '@models/audit.models';
-import { chainPayload, computeEventHash, GENESIS_HASH } from '@utils/crypto-hash.util';
+import { GENESIS_HASH } from '@utils/crypto-hash.util';
+
+// Constants
+const VALID_ACTIONS = new Set<AuditAction>([
+    'AI_CONFIRMED',
+    'AI_REVERSED',
+    'CODING_SAVED',
+    'PRIVILEGE_CODED',
+    'LEGAL_HOLD_REMINDER',
+    'LEGAL_HOLD_ISSUED',
+    'LEGAL_HOLD_RELEASED',
+    'PROCESSING_RETRIED',
+    'PRODUCTION_EXPORTED',
+    'PRIVILEGE_LOG_EXPORTED',
+    'BYOK_KEY_UPDATED',
+    'BYOK_KEY_PURGED',
+]);
 
 @Injectable({ providedIn: 'root' })
 export class AuditStore {
     // Vars
     private readonly auth = inject(AuthStore);
-    readonly seeds = buildSeedAuditEvents();
-    readonly _events = signal<AuditEvent[]>(this.newestFirst(this.seeds));
-    sequence = this.seeds.length;
-    queue: Promise<void> = Promise.resolve();
+    private readonly legalFlow = inject(LegalFlowStore);
+    private readonly auditService = inject(AuditService);
 
     // Read
     /** Newest first, which is the order every feed renders. */
-    readonly events = this._events.asReadonly();
+    readonly events = computed<AuditEvent[]>(() =>
+        this.legalFlow.auditLogs().map((row) => this.mapRowToEvent(row)),
+    );
+
     readonly actorRole = computed(() => this.toAuditRole(this.auth.role()));
-
-    readonly eventCount = computed(() => this._events().length);
-
-    readonly latestHash = computed(() => this._events()[0]?.hash ?? GENESIS_HASH);
-
-    constructor() {
-        this.scheduleSeal();
-    }
+    readonly eventCount = computed(() => this.events().length);
+    readonly latestHash = computed(() => this.events()[0]?.hash ?? GENESIS_HASH);
 
     // Mutations
     setActorRole(role: AuditActorRole): void {
@@ -47,92 +60,64 @@ export class AuditStore {
     }
 
     append(action: AuditAction, docId: string, detail: string): void {
-        const event: AuditEvent = {
-            id: `EVT-${String(++this.sequence).padStart(4, '0')}`,
-            timestamp: new Date().toISOString(),
-            actorRole: this.actorRole(),
-            action,
-            docId,
+        const matterId = this.legalFlow.activeMatterId();
+        void this.legalFlow.appendAuditLog(action, matterId, {
+            doc_id: docId,
             detail,
-            prevHash: '',
-            hash: '',
-        };
-
-        this._events.update((events) => [event, ...events]);
-        this.scheduleSeal();
+        }).catch(() => undefined);
     }
 
-    /** Alters one detail string in place, leaving the stored hash stale. */
+    /** Alters one detail string in local memory only (RLS blocks DB updates). */
     async tamper(): Promise<string | null> {
-        await this.queue;
-
-        const chronological = this.chronological();
-
-        if (chronological.length === 0) {
-            return null;
-        }
-
-        const targetIndex = Math.floor(chronological.length / 2);
-        const target = chronological[targetIndex];
-
-        chronological[targetIndex] = {
-            ...target,
-            detail: `${target.detail} · [record altered after signing]`,
-        };
-
-        this._events.set(this.newestFirst(chronological));
-
-        return target.id;
+        return this.legalFlow.tamperAuditLogInMemory();
     }
 
+    /** Re-fetches clean, unmodified rows from Supabase. */
     async reset(): Promise<void> {
-        await this.queue;
-        this.sequence = this.seeds.length;
-        this._events.set(this.newestFirst(this.seeds));
-        this.scheduleSeal();
+        await this.legalFlow.refreshAuditLogs();
     }
 
     // Verification
     async verify(): Promise<ChainVerification> {
-        await this.queue;
-
-        const chronological = this.chronological();
-        const brokenIds: string[] = [];
-        let firstBrokenIndex = -1;
-        let prevHash = GENESIS_HASH;
-
-        for (let index = 0; index < chronological.length; index++) {
-            const event = chronological[index];
-            const expectedHash = await computeEventHash(chainPayload(event, event.prevHash));
-            const linkBroken = event.prevHash !== prevHash;
-            const hashBroken = event.hash !== expectedHash;
-
-            if (linkBroken || hashBroken) {
-                brokenIds.push(event.id);
-
-                if (firstBrokenIndex < 0) {
-                    firstBrokenIndex = index;
-                }
-            }
-
-            prevHash = event.hash;
-        }
+        const logs = this.legalFlow.auditLogs();
+        const result = await this.auditService.verifyChain(logs);
 
         return {
-            status: brokenIds.length ? 'BROKEN' : 'VALID',
-            verifiedCount: chronological.length - brokenIds.length,
-            total: chronological.length,
-            brokenIds,
-            firstBrokenIndex,
+            status: result.valid ? 'VALID' : 'BROKEN',
+            verifiedCount: logs.length - result.brokenIds.length,
+            total: logs.length,
+            brokenIds: result.brokenIds,
+            firstBrokenIndex: result.firstBrokenIndex,
         };
     }
 
     /** Chronological snapshot, oldest first. */
     chronological(): AuditEvent[] {
-        return this.newestFirst(this._events());
+        return [...this.events()].reverse();
     }
 
     // Helpers
+    private mapRowToEvent(row: AuditLogRow): AuditEvent {
+        const payload = row.payload ?? {};
+        const rawAction = row.action as AuditAction;
+        const action: AuditAction = VALID_ACTIONS.has(rawAction)
+            ? rawAction
+            : 'CODING_SAVED';
+        const docId = String(payload['doc_id'] ?? row.matter_id ?? 'SYSTEM');
+        const detail = String(payload['detail'] ?? row.action);
+
+        return {
+            id: row.id,
+            timestamp: row.created_at,
+            actorRole: this.toAuditRole(row.actor_role as Role),
+            action,
+            docId,
+            detail,
+            prevHash: row.prev_hash,
+            hash: row.hash,
+        };
+    }
+
     private toAuthRole(role: AuditActorRole): Role {
         switch (role) {
             case 'Matter Admin':
@@ -145,50 +130,18 @@ export class AuditStore {
         }
     }
 
-    private toAuditRole(role: Role | null): AuditActorRole {
+    private toAuditRole(role: Role | string | null): AuditActorRole {
         switch (role) {
             case 'MATTER_ADMIN':
+            case 'Matter Admin':
                 return 'Matter Admin';
             case 'COMPLIANCE_AUDITOR':
+            case 'Compliance Auditor':
                 return 'Compliance Auditor';
             case 'LEAD_REVIEWER':
+            case 'Lead Reviewer':
             default:
                 return 'Lead Reviewer';
         }
-    }
-
-    newestFirst(events: readonly AuditEvent[]): AuditEvent[] {
-        return [...events].reverse();
-    }
-
-    scheduleSeal(): void {
-        this.queue = this.queue.then(() => this.sealPending()).catch(() => undefined);
-    }
-
-    /** Seals unhashed events onto the tail of the existing chain. */
-    async sealPending(): Promise<void> {
-        const chronological = this.chronological();
-
-        if (!chronological.some((event) => !event.hash)) {
-            return;
-        }
-
-        let prevHash = GENESIS_HASH;
-        const sealed: AuditEvent[] = [];
-
-        for (const event of chronological) {
-            if (event.hash) {
-                prevHash = event.hash;
-                sealed.push(event);
-                continue;
-            }
-
-            const hash = await computeEventHash(chainPayload(event, prevHash));
-
-            sealed.push({ ...event, prevHash, hash });
-            prevHash = hash;
-        }
-
-        this._events.set(this.newestFirst(sealed));
     }
 }

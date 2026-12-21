@@ -7,6 +7,8 @@
 
 import { Component, DestroyRef, OnInit, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { LegalFlowStore } from '@core/stores/legal-flow.store';
+import { MessageService } from 'primeng/api';
 import { SidebarModule } from 'primeng/sidebar';
 import { Header } from './header/header';
 import { DashboardSidebar } from './sidebar/sidebar';
@@ -19,12 +21,22 @@ import { DashboardSidebar } from './sidebar/sidebar';
 export class DashboardLayout implements OnInit {
   // Vars
   readonly destroyRef = inject(DestroyRef);
+  private readonly legalFlow = inject(LegalFlowStore);
+  private readonly toast = inject(MessageService);
   protected readonly isMobile = signal(false);
   protected readonly open = signal(true);
   protected readonly year = new Date().getFullYear();
 
   // Mobile Logic
   ngOnInit(): void {
+    void this.legalFlow.loadWorkspace().catch(() => {
+      this.toast.add({
+        severity: 'error',
+        summary: 'Workspace Load Failed',
+        detail: 'Could not load matters and audit logs from Supabase.',
+      });
+    });
+
     if (typeof window === 'undefined') return;
 
     const mql = window.matchMedia('(max-width: 1023px)');

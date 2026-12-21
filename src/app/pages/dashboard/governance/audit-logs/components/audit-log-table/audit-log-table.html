@@ -31,7 +31,7 @@
     <ng-template #body let-entry>
       <tr class="hover:bg-surface-100!" [class]="isBroken(entry.id) ? 'bg-rose-50' : ''">
         <td class="text-xs whitespace-nowrap tabular-nums">
-          {{ entry.timestamp | date: 'dd MMM HH:mm' }}
+          {{ entry.timestamp | date: 'dd MMM h:mm a' }}
         </td>
 
         <td>

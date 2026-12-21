@@ -8,7 +8,7 @@
           <span class="text-muted-color">·</span>
           <span class="text-muted-color">{{ doc.custodianName }}</span>
           <span class="text-muted-color">·</span>
-          <span class="text-muted-color">{{ doc.receivedAt | date: 'dd MMM yyyy, HH:mm' }}</span>
+          <span class="text-muted-color">{{ doc.receivedAt | date: 'dd MMM yyyy, h:mm a' }}</span>
           <span class="text-muted-color">·</span>
           <span
             class="text-muted-color cursor-help font-mono"
@@ -52,7 +52,7 @@
                     thread.message.sender
                   }}</span>
                   <span class="text-muted-color shrink-0">
-                    {{ thread.message.sentAt | date: 'dd MMM, HH:mm' }}
+                    {{ thread.message.sentAt | date: 'dd MMM, h:mm a' }}
                   </span>
                 </div>
                 <p class="text-muted-color mt-0.5 truncate text-[11px]">

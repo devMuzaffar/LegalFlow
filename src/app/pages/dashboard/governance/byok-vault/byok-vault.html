@@ -38,7 +38,7 @@
 <div class="sm:col-span-6 lg:col-span-4">
   <app-governance-stat-card
     title="Per-Doc AI Fee"
-    [value]="perDocFee"
+    [value]="perDocFee()"
     subtitle="vs $0.15/doc legacy eDiscovery markup"
     icon="pi-wallet"
     tone="emerald"
@@ -54,5 +54,5 @@
 
 <!-- Zone 3: Token & Cost Telemetry -->
 <div>
-  <app-byok-telemetry [matterId]="matterId" [tokensM]="tokensM()" [vaultGb]="vaultGb" />
+  <app-byok-telemetry [matterId]="matterId()" [tokensM]="tokensM()" [vaultGb]="vaultGb()" />
 </div>

@@ -115,7 +115,7 @@ export class AuditLogs {
         this.messages.add({
             severity: 'info',
             summary: 'Chain Reset',
-            detail: 'Trail restored to the sealed seed state.',
+            detail: 'Reloaded clean audit logs from Supabase.',
             life: 4000,
         });
     }

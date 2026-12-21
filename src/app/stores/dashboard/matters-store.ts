@@ -1,84 +1,118 @@
 /*
    Matters Store
 
-   Root-level signal store for litigation matters and custodian legal holds.
-   Shares activeMatterId and auditEvents with ReviewStore so Overview and
-   Document Review update live.
+   Root-level adapter over LegalFlowStore for litigation matters and custodian legal
+   holds. Computes active matter doc counts from loaded Supabase documents and
+   surfaces RLS errors via PrimeNG Toast.
 */
 
-import { Injectable, inject, signal } from '@angular/core';
-import { MATTERS_REPOSITORY } from '@core/repositories/matters.repository';
+// Imports
+import { formatDate } from '@angular/common';
+import { Injectable, computed, inject, linkedSignal } from '@angular/core';
+import { CustodianRow, MatterRow } from '@core/models/legal-flow.models';
+import { LegalFlowStore } from '@core/stores/legal-flow.store';
 import { LegalHoldCustodian, MatterRecord } from '@pages/dashboard/workspace/matters/models/matters.models';
-import { ReviewStore } from '@stores/dashboard/review-store';
+import { MessageService } from 'primeng/api';
 
 @Injectable({ providedIn: 'root' })
 export class MattersStore {
     // Vars
-    private readonly repository = inject(MATTERS_REPOSITORY);
-    private readonly reviewStore = inject(ReviewStore);
-    private readonly _matters = signal<MatterRecord[]>([...this.repository.getMatters()]);
-    private readonly _custodians = signal<LegalHoldCustodian[]>([...this.repository.getCustodians()]);
-    private readonly _inspectedMatterId = signal<string>(this.reviewStore.activeMatterId());
+    private readonly legalFlow = inject(LegalFlowStore);
+    private readonly toast = inject(MessageService);
 
     // Read
-    readonly matters = this._matters.asReadonly();
-    readonly custodians = this._custodians.asReadonly();
-    readonly activeMatterId = this.reviewStore.activeMatterId;
-    readonly inspectedMatterId = this._inspectedMatterId.asReadonly();
+    readonly matters = computed<MatterRecord[]>(() =>
+        this.legalFlow.matters().map((row) => this.mapMatter(row)),
+    );
+
+    readonly custodians = computed<LegalHoldCustodian[]>(() =>
+        this.legalFlow.custodians().map((row) => this.mapCustodian(row)),
+    );
+
+    readonly activeMatterId = computed(() => this.legalFlow.activeMatter()?.code ?? '');
+
+    readonly inspectedMatterId = linkedSignal<string>(() => this.activeMatterId());
 
     // Mutations
     selectInspectedMatter(matterId: string): void {
-        this._inspectedMatterId.set(matterId);
+        this.inspectedMatterId.set(matterId);
     }
 
-    switchActiveMatter(matterId: string): void {
-        this.reviewStore.setActiveMatter(matterId);
-        this._inspectedMatterId.set(matterId);
+    switchActiveMatter(matterCodeOrId: string): void {
+        const match = this.legalFlow
+            .matters()
+            .find((m) => m.code === matterCodeOrId || m.id === matterCodeOrId);
+
+        if (!match) {
+            return;
+        }
+
+        this.inspectedMatterId.set(match.code);
+        void this.legalFlow.selectMatter(match.id).catch(() => {
+            this.toast.add({
+                severity: 'error',
+                summary: 'Matter Load Failed',
+                detail: `Could not load documents for ${match.code}.`,
+            });
+        });
     }
 
     sendReminder(custodianId: string): void {
-        const target = this._custodians().find((c) => c.id === custodianId);
-
-        if (!target || target.ackStatus === 'ACKNOWLEDGED' || !target.holdActive) {
-            return;
-        }
-
-        this._custodians.update((list) =>
-            list.map((c) =>
-                c.id === custodianId
-                    ? {
-                        ...c,
-                        lastRemindedAt: 'Just now',
-                        ackStatus: c.ackStatus === 'OVERDUE' ? 'PENDING' : c.ackStatus,
-                    }
-                    : c,
-            ),
-        );
-
-        this.reviewStore.recordAuditEvent(
-            'LEGAL_HOLD_REMINDER',
-            target.matterId,
-            `Preservation reminder sent to ${target.name}`,
-        );
+        void this.legalFlow.sendCustodianReminder(custodianId).catch((err: Error) => {
+            this.toast.add({
+                severity: 'error',
+                summary: 'Action Denied',
+                detail: err?.message || 'Unable to send preservation reminder.',
+            });
+        });
     }
 
     toggleLegalHold(custodianId: string): void {
-        const target = this._custodians().find((c) => c.id === custodianId);
+        void this.legalFlow.toggleCustodianLegalHold(custodianId).catch((err: Error) => {
+            this.toast.add({
+                severity: 'error',
+                summary: 'Action Denied',
+                detail: err?.message || 'Unable to update legal hold status.',
+            });
+        });
+    }
 
-        if (!target) {
-            return;
-        }
+    // Helpers
+    private mapMatter(row: MatterRow): MatterRecord {
+        const isActive = row.id === this.legalFlow.activeMatterId();
+        const stats = row.eca_stats ?? {};
+        const docCount = isActive
+            ? this.legalFlow.docCount()
+            : (stats.uploaded ?? stats.review_ready ?? stats.reviewReady ?? 0);
 
-        const nextHoldActive = !target.holdActive;
+        return {
+            id: row.code,
+            name: row.name,
+            status: row.status,
+            leadCounsel: row.lead_counsel ?? '—',
+            openedAt: row.opened_at ?? row.created_at.slice(0, 10),
+            corpusSizeGb: Number(row.corpus_size_gb ?? stats.vault_gb ?? stats.vaultGb ?? 0),
+            docCount,
+        };
+    }
 
-        this._custodians.update((list) =>
-            list.map((c) => (c.id === custodianId ? { ...c, holdActive: nextHoldActive } : c)),
-        );
+    private mapCustodian(row: CustodianRow): LegalHoldCustodian {
+        const matterCode =
+            this.legalFlow.matters().find((m) => m.id === row.matter_id)?.code ?? row.matter_id;
 
-        this.reviewStore.recordAuditEvent(
-            nextHoldActive ? 'LEGAL_HOLD_ISSUED' : 'LEGAL_HOLD_RELEASED',
-            target.matterId,
-            `${nextHoldActive ? 'Legal hold issued for' : 'Legal hold released for'} ${target.name}`,
-        );
+        return {
+            id: row.id,
+            matterId: matterCode,
+            name: row.name,
+            department: row.department,
+            sources: row.sources ?? [],
+            issuedAt: row.issued_at,
+            holdActive: row.hold_active,
+            ackStatus: row.ack_status,
+            noticeSnippet: row.notice_snippet,
+            lastRemindedAt: row.last_reminded_at
+                ? formatDate(row.last_reminded_at, 'dd MMM h:mm a', 'en-US')
+                : undefined,
+        };
     }
 }

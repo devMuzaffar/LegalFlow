@@ -6,6 +6,7 @@
    reported through a PrimeNG toast.
 */
 
+import { formatDate } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { HasPermissionDirective } from '@app/core/directives/has-permission.directive';
@@ -77,12 +78,7 @@ export class ByokKeyPanel {
             return 'Mock provider in use · no ciphertext stored';
         }
 
-        const sealedAt = new Date(entry.updatedAt).toLocaleString('en-GB', {
-            day: '2-digit',
-            month: 'short',
-            hour: '2-digit',
-            minute: '2-digit',
-        });
+        const sealedAt = formatDate(entry.updatedAt, 'dd MMM h:mm a', 'en-US');
 
         return `${PROVIDER_LABEL[entry.provider]} · sealed ${sealedAt}`;
     });
@@ -112,13 +108,7 @@ export class ByokKeyPanel {
             {
                 label: 'Sealed At',
                 value: entry
-                    ? new Date(entry.updatedAt).toLocaleString('en-GB', {
-                        day: '2-digit',
-                        month: 'short',
-                        year: 'numeric',
-                        hour: '2-digit',
-                        minute: '2-digit',
-                    })
+                    ? formatDate(entry.updatedAt, 'dd MMM yyyy, h:mm a', 'en-US')
                     : '—',
             },
         ];
@@ -134,8 +124,17 @@ export class ByokKeyPanel {
     }
 
     async onSave(): Promise<void> {
-        const saved = await this.store.saveKey(this.provider(), this.apiKey());
+        if (this.provider() === 'MOCK' || !this.apiKey().trim()) {
+            this.messages.add({
+                severity: 'warn',
+                summary: 'No API Key',
+                detail: 'Select OpenAI or Google Gemini and enter an API key first.',
+                life: 4000,
+            });
+            return;
+        }
 
+        const saved = await this.store.saveKey(this.provider(), this.apiKey());
         this.apiKey.set('');
 
         if (saved) {
@@ -145,26 +144,20 @@ export class ByokKeyPanel {
                 detail: 'Key encrypted with AES-256-GCM and sealed in the vault.',
                 life: 4000,
             });
-            return;
         }
-
-        this.messages.add({
-            severity: 'warn',
-            summary: 'No API Key',
-            detail: 'Select OpenAI or Google Gemini and enter an API key first.',
-            life: 4000,
-        });
     }
 
-    onPurge(): void {
-        this.store.purge();
+    async onPurge(): Promise<void> {
+        const purged = await this.store.purge();
         this.apiKey.set('');
 
-        this.messages.add({
-            severity: 'info',
-            summary: 'Vault Purged',
-            detail: 'Ciphertext wiped. Vault reverted to demo mode.',
-            life: 4000,
-        });
+        if (purged) {
+            this.messages.add({
+                severity: 'info',
+                summary: 'Vault Purged',
+                detail: 'Ciphertext wiped. Vault reverted to demo mode.',
+                life: 4000,
+            });
+        }
     }
 }

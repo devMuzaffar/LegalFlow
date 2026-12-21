@@ -17,10 +17,10 @@ import {
     ReviewDocument,
     SearchMode,
 } from '@models/review.models';
+import { LegalFlowStore } from '@core/stores/legal-flow.store';
 import { ReviewStore } from '@stores/dashboard/review-store';
 import { Splitter, SplitterPanel } from 'primeng/splitter';
 import { Tag } from 'primeng/tag';
-import { FALLBACK_MATTER, MATTERS } from '@pages/dashboard/workspace/overview/data/matters';
 import { DocumentListPane } from './components/document-list-pane/document-list-pane';
 import { EvidenceReaderPane } from './components/evidence-reader-pane/evidence-reader-pane';
 import { ReviewInspectorPane } from './components/review-inspector-pane/review-inspector-pane';
@@ -64,6 +64,7 @@ export class DocumentReview {
     readonly route = inject(ActivatedRoute);
     readonly router = inject(Router);
     readonly store = inject(ReviewStore);
+    readonly legalFlow = inject(LegalFlowStore);
 
     readonly pageSize = signal(PAGE_SIZE);
     readonly role = this.store.activeRole;
@@ -95,11 +96,11 @@ export class DocumentReview {
         return match?.custodianName ?? key;
     });
 
-    readonly corpusSize = computed(
-        () =>
-            MATTERS.find((matter) => matter.id === this.store.activeMatterId())?.reviewReady ??
-            FALLBACK_MATTER.reviewReady,
-    );
+    readonly corpusSize = computed(() => {
+        const active = this.legalFlow.activeMatter();
+        const stats = active?.eca_stats ?? {};
+        return this.legalFlow.docCount() || (stats.review_ready ?? stats.reviewReady ?? 0);
+    });
 
     readonly filteredDocuments = computed(() => {
         const { query, mode, filter, custodian } = this.filters();
