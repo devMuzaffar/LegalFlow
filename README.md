@@ -1,195 +1,83 @@
-LegalFlow
+# LegalFlow — Enterprise eDiscovery & Legal Governance Dashboard
 
-Enterprise eDiscovery & Legal Governance Dashboard
+An enterprise **Angular 21** dashboard for managing litigation matters, custodian legal holds, AI-assisted document review, and tamper-evident audit logs, backed by **Supabase Auth**, **PostgreSQL**, and **Row Level Security (RLS)**.
 
-LegalFlow is an enterprise-grade eDiscovery and legal governance platform designed to manage litigation matters, enforce custodian legal holds, streamline AI-assisted document review, and maintain tamper-evident audit trails.
+---
 
-Built with Angular 21, Supabase, and modern browser cryptography, LegalFlow combines secure access control, document discovery workflows, and governance tools in one unified workspace.
+## ✨ Key Features
 
-Features
-1. Authentication & Role-Based Access Control (RBAC)
+### 🔐 Supabase Auth & Role-Based Access Control (RBAC)
 
-Secure authentication and permission management powered by Supabase.
+* **JWT session authentication** with 3 roles: **Matter Admin**, **Lead Reviewer**, and **Compliance Auditor**.
+* Enforced across routes (`authGuard`, `permissionGuard`), UI actions (`*hasPermission` structural directive), and **PostgreSQL RLS policies**.
+* Includes **1-click demo role sign-in** and **live role switching**.
 
-JWT-based session authentication.
-Three predefined roles:
-Matter Admin
-Lead Reviewer
-Compliance Auditor
-Route protection using authGuard and permissionGuard.
-Permission-based UI rendering using *hasPermission structural directive.
-PostgreSQL Row Level Security (RLS) enforcement.
-One-click demo role sign-in.
-Live role switching for testing access permissions.
-2. ECA Command Center
+### 📊 ECA Command Center (`/overview`)
 
-Route: /overview
+* Live matter context bar and KPI cards for ingestion, review, risk, and BYOK status.
+* Automated processing pipeline progress tracking.
+* Per-custodian risk breakdown table, file-type mix visualization, and a real-time audit feed.
 
-Centralized dashboard providing real-time visibility into eDiscovery operations.
+### ⚖️ Matters & Legal Hold Tracker (`/matters`)
 
-Live litigation matter context.
-Ingestion, review, risk, and BYOK KPI cards.
-Automated document processing pipeline progress.
-Per-custodian risk breakdown.
-File-type distribution visualization.
-Real-time audit activity feed.
-3. Matters & Legal Hold Tracker
+* Switch active litigation matters workspace-wide.
+* Inspect custodians per matter and filter by acknowledgement status (`Acknowledged`, `Pending`, `Overdue`).
+* Send preservation reminders and issue/release legal holds persisted directly to Supabase.
 
-Route: /matters
+### 🔍 3-Pane Document Review & Search (`/document-review`)
 
-Manage litigation matters, custodians, and preservation obligations.
+* Resizable split-pane workspace with URL-synced filters (`q`, `mode`, `filter`, `custodian`, `docId`).
+* Supports semantic and boolean search workflows.
+* Inline **PII/PHI/Privilege** span highlighting with a redaction toggle.
+* Confirm or reverse AI findings (with required reversal reasons) and persist responsiveness/privilege coding to PostgreSQL.
 
-Switch active litigation matters across workspace.
-Inspect custodians associated with each matter.
-Filter custodians by acknowledgement status:
-Acknowledged
-Pending
-Overdue
-Send preservation reminders.
-Issue and release legal holds.
-Persist legal hold changes in Supabase.
-4. Document Review & Search
+### 🛡️ Tamper-Evident Audit Trail (`/audit-logs`)
 
-Route: /document-review
+* Append-only **SHA-256 hash-chained log** stored in Supabase (using `stableStringify` for Postgres `jsonb` integrity).
+* On-demand chain verification, in-memory tamper simulation with DB reload reset, filtering, and JSON export.
 
-Three-pane document review workspace designed for efficient discovery and legal analysis.
+### 🔑 Zero-Knowledge BYOK AI Vault (`/byok-vault`)
 
-Resizable split-pane interface.
-URL-synchronized search and filter state:
-q
-mode
-filter
-custodian
-docId
-Semantic and Boolean search.
-Inline PII, PHI, and privilege span highlighting.
-Interactive redaction toggle.
-Confirm or reverse AI-generated findings.
-Mandatory reversal reason capture.
-Persist responsiveness and privilege coding in PostgreSQL.
-5. Tamper-Evident Audit Trail
+* Client-side **Web Crypto AES-256-GCM** encryption for OpenAI/Gemini API keys.
+* Only ciphertext, IV, and fingerprint are stored in Supabase (`vault_keys`) — plaintext keys never leave the browser.
+* Role-restricted access enforced via RLS.
 
-Route: /audit-logs
+### 📦 Productions & Privilege Log (`/production-exports`)
 
-Append-only audit logging with cryptographic integrity verification.
+* Live withheld privilege log derived from coded privileged documents with **CSV export**.
+* Bates-numbered production batch manifest **JSON export**.
 
-SHA-256 hash-chained audit records.
-Supabase-backed audit storage.
-stableStringify for consistent PostgreSQL jsonb integrity.
-On-demand audit chain verification.
-In-memory tamper simulation.
-Database reload to reset tamper simulation.
-Audit log filtering.
-JSON export.
-6. Zero-Knowledge BYOK AI Vault
+### ⚙️ Processing & Deduplication Monitor (`/processing-jobs`)
 
-Route: /byok-vault
+* Ingestion stage tracking (`Extract`, `Dedup`, `OCR`, `Threading`, `AI Pre-Scan`).
+* Includes OCR exception retry logging.
 
-Secure client-side storage for Bring Your Own Key (BYOK) AI credentials.
+### 🧩 Access Control Matrix (`/access-control`)
 
-Supports OpenAI and Gemini API keys.
-Client-side encryption using Web Crypto API.
-AES-256-GCM encryption.
-Only ciphertext, initialization vector (IV), and key fingerprint stored in Supabase.
-Plaintext API keys never leave the browser during vault storage.
-Role-restricted access enforced through PostgreSQL RLS.
-7. Productions & Privilege Log
+* Interactive role-by-permission overview across all workspace, discovery, and governance capabilities.
 
-Route: /production-exports
+---
 
-Manage document production and privilege-related exports.
+## 🛠️ Tech Stack
 
-Live privilege log derived from coded privileged documents.
-CSV export for withheld privilege records.
-Bates-numbered production batch manifest.
-JSON export for production manifests.
-8. Processing & Deduplication Monitor
+| Layer | Technologies |
+| :--- | :--- |
+| **Frontend** | Angular 21 (zoneless, standalone, Signals), TypeScript (strict), Angular View Transitions |
+| **UI & Styling** | PrimeNG 22, Tailwind CSS v4 |
+| **Backend & Security** | Supabase (Auth, PostgreSQL, Row Level Security) |
+| **Cryptography** | Web Crypto API (`SHA-256`, `AES-256-GCM`) |
 
-Route: /processing-jobs
+---
 
-Monitor ingestion workflows and processing exceptions.
+## 🗺️ Application Routes
 
-Track document processing stages:
-Extract
-Dedup
-OCR
-Threading
-AI Pre-Scan
-Monitor ingestion progress.
-Log OCR exceptions.
-Retry OCR processing failures.
-9. Access Control Matrix
-
-Route: /access-control
-
-Interactive overview of workspace permissions and governance capabilities.
-
-Role-by-permission matrix.
-Matter Admin, Lead Reviewer, and Compliance Auditor comparison.
-Workspace capability visibility.
-Discovery permission visibility.
-Governance permission visibility.
-Technology Stack
-Technology	Purpose
-Angular 21	Frontend framework
-TypeScript	Strictly typed application development
-Angular Signals	Reactive state management
-Angular Zoneless	Zone-free change detection
-Angular Standalone APIs	Component architecture
-PrimeNG 22	UI component library
-Tailwind CSS v4	Utility-first styling
-Supabase Auth	Authentication and JWT sessions
-PostgreSQL	Relational database
-Supabase RLS	Database-level authorization
-Web Crypto API	Client-side cryptographic operations
-SHA-256	Audit integrity and hash chaining
-AES-256-GCM	API key encryption
-Angular View Transitions	Smooth navigation transitions
-Security & Governance
-
-LegalFlow incorporates multiple layers of application and data security.
-
-Authentication: Supabase JWT-based sessions.
-Authorization: Role-based permissions enforced across routes, UI, and database.
-Database Security: PostgreSQL Row Level Security policies.
-Credential Protection: Client-side AES-256-GCM encryption for BYOK credentials.
-Audit Integrity: SHA-256 hash-chained, append-only audit records.
-Review Accountability: Explicit confirmation and reversal reasons for AI findings.
-Application Modules
-Route	Module	Purpose
-/overview	ECA Command Center	Operational overview
-/matters	Matter Management	Litigation and legal holds
-/document-review	Document Review	Search, review, and coding
-/audit-logs	Audit Trail	Audit integrity and verification
-/byok-vault	BYOK Vault	Encrypted AI credentials
-/production-exports	Production Exports	Privilege logs and manifests
-/processing-jobs	Processing Monitor	Ingestion and deduplication
-/access-control	Access Control	Role and permission matrix
-Architecture Highlights
-
-LegalFlow follows a layered security and application architecture:
-
-Frontend Layer: Angular standalone components, Signals, and PrimeNG.
-Authentication Layer: Supabase Auth and JWT session management.
-Authorization Layer: Angular route guards, permission directives, and PostgreSQL RLS.
-Data Layer: Supabase PostgreSQL database.
-Cryptography Layer: Browser-native Web Crypto API.
-Governance Layer: Legal hold management, document coding, and cryptographic audit trails.
-Project Goals
-
-LegalFlow aims to provide a unified platform for:
-
-Litigation and matter lifecycle management.
-Custodian preservation and legal hold tracking.
-AI-assisted document discovery and review.
-Sensitive information identification and redaction.
-Privilege review and production management.
-Secure AI credential management.
-Auditable, permission-controlled legal workflows.
-Disclaimer
-
-LegalFlow is an eDiscovery and legal governance software project. Its features demonstrate technical approaches to document review, access control, cryptographic protection, and audit integrity.
-
-Security and compliance claims should be validated through independent testing before production deployment. Cryptographic audit chaining does not independently guarantee tamper resistance against privileged database administrators or compromised application infrastructure.
-
-LegalFlow — Secure Discovery. Intelligent Review. Accountable Governance.
+| Route | Module |
+| :--- | :--- |
+| `/overview` | ECA Command Center |
+| `/matters` | Matters & Legal Hold Tracker |
+| `/document-review` | 3-Pane Document Review & Search |
+| `/audit-logs` | Tamper-Evident Audit Trail |
+| `/byok-vault` | Zero-Knowledge BYOK AI Vault |
+| `/production-exports` | Productions & Privilege Log |
+| `/processing-jobs` | Processing & Deduplication Monitor |
+| `/access-control` | Access Control Matrix |
