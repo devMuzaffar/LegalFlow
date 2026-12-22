@@ -12,6 +12,9 @@ import { AuthStore } from '../auth/auth.store';
 import { AuditLogRow } from '../models/legal-flow.models';
 import { SupabaseService } from './supabase.service';
 
+// Constants
+export const GENESIS_HASH = 'GENESIS';
+
 @Injectable({ providedIn: 'root' })
 export class AuditService {
     private readonly supabase = inject(SupabaseService).client;
@@ -47,7 +50,7 @@ export class AuditService {
             .limit(1)
             .maybeSingle();
 
-        const prev_hash = latest?.hash ?? 'GENESIS';
+        const prev_hash = latest?.hash ?? GENESIS_HASH;
         const hash = await this.computeHash(
             prev_hash,
             user.email,
@@ -86,7 +89,7 @@ export class AuditService {
 
         const brokenIds: string[] = [];
         let firstBrokenIndex = -1;
-        let expectedPrev = 'GENESIS';
+        let expectedPrev = GENESIS_HASH;
 
         for (let index = 0; index < ordered.length; index++) {
             const log = ordered[index];

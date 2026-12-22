@@ -11,7 +11,7 @@ import { Injectable, computed, inject, signal } from '@angular/core';
 import { AuthStore } from '@core/auth/auth.store';
 import { VaultKeyRow } from '@core/models/legal-flow.models';
 import { SupabaseService } from '@core/services/supabase.service';
-import { AuditStore } from '@stores/dashboard/audit-store';
+import { AuditStore } from '@stores/audit-store';
 import { MessageService } from 'primeng/api';
 import { ByokProvider, VaultEntry } from '../models/byok.models';
 import { ByokCryptoService } from '../services/byok-crypto.service';

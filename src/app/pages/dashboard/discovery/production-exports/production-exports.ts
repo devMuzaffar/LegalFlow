@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
-import { ProductionsStore } from '@stores/dashboard/productions-store';
+import { ProductionsStore } from './store/productions-store';
 import { Tag } from 'primeng/tag';
 import { DiscoveryStatCard } from '../_components/discovery-stat-card/discovery-stat-card';
 import { PrivilegeLogTable, ProductionBatchesTable } from './components';

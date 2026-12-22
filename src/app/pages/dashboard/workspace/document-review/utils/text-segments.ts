@@ -9,30 +9,6 @@
 import { MockAIFinding, TextSegment } from '@models/review.models';
 
 // Helpers
-/** Deterministic 64-char hex digest for mock checksums. */
-export function mockSha256(seed: string): string {
-    let hash = 0x811c9dc5;
-    let out = '';
-
-    for (let i = 0; i < 64; i++) {
-        hash = Math.imul(hash ^ seed.charCodeAt(i % seed.length), 16777619) >>> 0;
-        out += (hash & 0xf).toString(16);
-    }
-
-    return out;
-}
-
-/** Resolves a phrase to its exact character range, failing loudly if absent. */
-export function offsetsOf(body: string, phrase: string): { start: number; end: number } {
-    const start = body.indexOf(phrase);
-
-    if (start === -1) {
-        throw new Error(`Phrase not found in body: "${phrase}"`);
-    }
-
-    return { start, end: start + phrase.length };
-}
-
 /** Builds the segment list for one message, findings sorted by offset. */
 export function buildSegments(
     body: string,

@@ -8,8 +8,9 @@
 // Imports
 import { Component, computed, inject } from '@angular/core';
 import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
+import { DbEcaFileType, DbEcaPipeline } from '@core/models/legal-flow.models';
 import { LegalFlowStore } from '@core/stores/legal-flow.store';
-import { ReviewStore } from '@stores/dashboard/review-store';
+import { ReviewStore } from '@stores/review-store';
 import {
     AuditFeed,
     CustodianRisk,
@@ -22,7 +23,6 @@ import {
     PipelineStrip,
 } from './components';
 import { Custodian, FileType, Matter, PipelineStep } from './data/matters';
-import { DbEcaFileType, DbEcaPipeline } from '@core/models/legal-flow.models';
 
 // Helpers
 const PIPELINE_LABELS: Record<string, string> = {

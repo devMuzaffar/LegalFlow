@@ -9,9 +9,9 @@
 // Imports
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { LegalFlowStore } from '@core/stores/legal-flow.store';
-import { MOCK_PRODUCTION_BATCHES } from '@data/mock-productions.data';
-import { PrivilegeLogEntry, ProductionBatch } from '@models/productions.models';
-import { ReviewStore } from '@stores/dashboard/review-store';
+import { MOCK_PRODUCTION_BATCHES } from '../data/mock-productions.data';
+import { PrivilegeLogEntry, ProductionBatch } from '../models/productions.models';
+import { ReviewStore } from '@stores/review-store';
 import { downloadTextFile } from '@utils/download';
 
 // Helpers

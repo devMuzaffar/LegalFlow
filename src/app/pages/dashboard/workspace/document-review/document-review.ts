@@ -11,14 +11,14 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { AppCard } from '@components/dashboard/app-card/app-card';
 import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
+import { LegalFlowStore } from '@core/stores/legal-flow.store';
 import {
     DocumentCoding,
     FilterChip,
     ReviewDocument,
     SearchMode,
 } from '@models/review.models';
-import { LegalFlowStore } from '@core/stores/legal-flow.store';
-import { ReviewStore } from '@stores/dashboard/review-store';
+import { ReviewStore } from '@stores/review-store';
 import { Splitter, SplitterPanel } from 'primeng/splitter';
 import { Tag } from 'primeng/tag';
 import { DocumentListPane } from './components/document-list-pane/document-list-pane';

@@ -24,17 +24,30 @@
       <!-- API key -->
       <div class="flex flex-col gap-1">
         <label for="byok-api-key" class="text-surface-900 text-xs font-medium"> API Key </label>
-        <p-password
-          inputId="byok-api-key"
-          [fluid]="true"
-          [toggleMask]="true"
-          [feedback]="false"
-          [placeholder]="isDemo() ? 'Demo mode — no key required' : placeholder()"
-          [disabled]="isDemo()"
-          [ngModel]="apiKey()"
-          (ngModelChange)="onKeyChange($event)"
-          autocomplete="off"
-        />
+        <p-iconfield class="w-full">
+          <input
+            id="byok-api-key"
+            pInputPassword
+            [(mask)]="isKeyMasked"
+            class="w-full"
+            [placeholder]="isDemo() ? 'Demo mode — no key required' : placeholder()"
+            [disabled]="isDemo() || busy()"
+            [ngModel]="apiKey()"
+            (ngModelChange)="onKeyChange($event)"
+            autocomplete="off"
+          />
+
+          <p-inputicon
+            [class]="isDemo() || busy() ? 'pointer-events-none opacity-50' : 'cursor-pointer'"
+            (click)="!(isDemo() || busy()) && (isKeyMasked = !isKeyMasked)"
+          >
+            @if (isKeyMasked) {
+              <svg data-p-icon="eye" class="text-surface-500"></svg>
+            } @else {
+              <svg data-p-icon="eye-slash" class="text-surface-500"></svg>
+            }
+          </p-inputicon>
+        </p-iconfield>
         <p class="text-muted-color text-[11px] leading-4">
           Encrypted with AES-256-GCM before it touches storage. The plaintext never leaves this tab.
         </p>

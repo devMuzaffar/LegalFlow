@@ -11,7 +11,7 @@ import { computed, inject, Injectable } from '@angular/core';
 import { AuthStore } from '@app/core/auth/auth.store';
 import { Role } from '@app/core/auth/rbac.config';
 import { AuditLogRow } from '@core/models/legal-flow.models';
-import { AuditService } from '@core/services/audit.service';
+import { AuditService, GENESIS_HASH } from '@core/services/audit.service';
 import { LegalFlowStore } from '@core/stores/legal-flow.store';
 import {
     AuditAction,
@@ -19,7 +19,6 @@ import {
     AuditEvent,
     ChainVerification,
 } from '@models/audit.models';
-import { GENESIS_HASH } from '@utils/crypto-hash.util';
 
 // Constants
 const VALID_ACTIONS = new Set<AuditAction>([

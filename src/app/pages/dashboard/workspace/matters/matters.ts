@@ -7,7 +7,7 @@
 
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
-import { MattersStore } from '@stores/dashboard/matters-store';
+import { MattersStore } from './store/matters-store';
 import { LegalHoldTracker, MatterStatCard, MattersTable } from './components';
 import { AckFilter } from './models/matters.models';
 

@@ -7,7 +7,7 @@
 */
 
 import { Injectable, inject, signal } from '@angular/core';
-import { ReviewStore } from '@stores/dashboard/review-store';
+import { ReviewStore } from '@stores/review-store';
 import { MOCK_PROCESSING_JOBS } from '../data/mock-processing.data';
 import { ProcessingJob } from '../models/processing.models';
 

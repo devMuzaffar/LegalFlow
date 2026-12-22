@@ -11,9 +11,13 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { FormsModule } from '@angular/forms';
 import { HasPermissionDirective } from '@app/core/directives/has-permission.directive';
 import { AppCard } from '@components/dashboard/app-card/app-card';
+import { Eye } from '@primeicons/angular/eye';
+import { EyeSlash } from '@primeicons/angular/eye-slash';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
-import { Password } from 'primeng/password';
+import { IconField } from 'primeng/iconfield';
+import { InputIcon } from 'primeng/inputicon';
+import { InputPassword } from 'primeng/inputpassword';
 import { Select } from 'primeng/select';
 import { Tag } from 'primeng/tag';
 import { Tooltip } from 'primeng/tooltip';
@@ -35,7 +39,20 @@ const PROVIDER_LABEL: Record<ByokProvider, string> = {
 
 @Component({
     selector: 'app-byok-key-panel',
-    imports: [FormsModule, HasPermissionDirective, AppCard, ButtonDirective, Password, Select, Tag, Tooltip],
+    imports: [
+        FormsModule,
+        HasPermissionDirective,
+        AppCard,
+        ButtonDirective,
+        IconField,
+        InputIcon,
+        InputPassword,
+        Eye,
+        EyeSlash,
+        Select,
+        Tag,
+        Tooltip,
+    ],
     templateUrl: './byok-key-panel.html',
     host: { class: 'block h-full' },
     changeDetection: ChangeDetectionStrategy.OnPush,
@@ -50,6 +67,7 @@ export class ByokKeyPanel {
     readonly busy = this.store.busy;
 
     readonly apiKey = signal('');
+    protected isKeyMasked = true;
 
     readonly providerOptions: { label: string; value: ByokProvider }[] = [
         { label: 'Mock AI Demo', value: 'MOCK' },

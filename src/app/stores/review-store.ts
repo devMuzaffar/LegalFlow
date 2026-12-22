@@ -18,7 +18,7 @@ import {
     ReviewDocument,
     ReviewerRole,
 } from '@models/review.models';
-import { AuditStore } from '@stores/dashboard/audit-store';
+import { AuditStore } from '@stores/audit-store';
 import { MessageService } from 'primeng/api';
 
 @Injectable({ providedIn: 'root' })

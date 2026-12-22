@@ -8,8 +8,8 @@
 import { DatePipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { AppCard } from '@components/dashboard/app-card/app-card';
-import { PrivilegeType } from '@models/productions.models';
-import { ProductionsStore } from '@stores/dashboard/productions-store';
+import { PrivilegeType } from '../../models/productions.models';
+import { ProductionsStore } from '../../store/productions-store';
 import { ButtonDirective } from 'primeng/button';
 import { TableModule } from 'primeng/table';
 import { Tag } from 'primeng/tag';

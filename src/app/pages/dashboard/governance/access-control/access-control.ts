@@ -8,7 +8,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { DashboardPageHeader } from '@components/dashboard/dashboard-page-header/dashboard-page-header';
-import { AuditStore } from '@stores/dashboard/audit-store';
+import { AuditStore } from '@stores/audit-store';
 import { SelectButton } from 'primeng/selectbutton';
 import { AccessRoleCard, PermissionMatrix } from './components';
 import { PERMISSION_MATRIX } from './data/rbac-matrix.data';

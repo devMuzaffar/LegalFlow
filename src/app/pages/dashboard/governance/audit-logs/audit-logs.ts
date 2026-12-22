@@ -14,7 +14,7 @@ import {
     AuditActorRole,
     ChainVerification,
 } from '@models/audit.models';
-import { AuditStore } from '@stores/dashboard/audit-store';
+import { AuditStore } from '@stores/audit-store';
 import { downloadTextFile } from '@utils/download';
 import { MessageService } from 'primeng/api';
 import { ButtonDirective } from 'primeng/button';
